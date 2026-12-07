@@ -146,7 +146,7 @@ Identifiers:
   - ✅ **iOS 1.0.7 build 33 live** (32 + iOS keyboard fix for the
     Mystery word fields; released automatically on approval). What's New
     covers 1.0.6 + 1.0.7 in all 78 listings.
-- ⏳ 2026-12-07 **1.0.8 (in progress)**: lighter welcome screen (big
+- ⏳ 2026-12-07 **1.0.8 submitted to both stores**: lighter welcome screen (big
   gameplay preview, PLAY NOW, Apple full width on iOS, Google | Email), the
   intro greets returning players by name and tags the way in they used last
   ("LAST USED"); one Email button that checks the address first (password
@@ -154,7 +154,14 @@ Identifiers:
   server `POST /api/auth/email/check`, live 2026-12-07); sign-up offers Apple
   (iOS) and Google; R8 for Android (Play vitals flagged DEX optimization as
   "Bad behavior", fix by Feb 2027). Review notes: welcome → Email → enter
-  the email → Continue → password → Sign in.
+  the email → Continue → password → Sign in. What's New in all 78 listings
+  (044bc0b). Built locally.
+  - iOS build 35 (34 failed to sign, same cause as 20): Waiting for Review
+    since 11:03Z, releases automatically on approval.
+  - Android versionCode 28: production track, full rollout, release notes
+    in 80 Play languages (`store-assets/localized/release-play.cjs`), in
+    Google's review. After approval press **Publish** in Play Console →
+    Publishing overview.
 - ✅ 2026-11-15: **Updates live on both stores.** iOS 1.0.2 (build 14) released
   ("Ready for Sale"); Play published Android 1.0.1 (7) at full rollout plus the
   title "WordWar: 1v1 Word Game". Existing users get them as normal store

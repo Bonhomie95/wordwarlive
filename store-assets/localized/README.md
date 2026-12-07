@@ -41,8 +41,14 @@ node store-assets/localized/check.cjs
 node store-assets/localized/push-play.cjs
 ```
 
+```bash
+node store-assets/localized/release-play.cjs path/to/app.aab
+```
+
 `push-play.cjs` uploads every listing to Google Play in one edit (needs
-`mobile/play-service-account.json`). App Store listings can only change with a
+`mobile/play-service-account.json`). `release-play.cjs` uploads a bundle to
+the production track with each listing's `whatsNew` as release notes
+(`--dry` only checks the notes). App Store listings can only change with a
 new app version (name, description and keywords are locked on a live
 version), so they are entered in App Store Connect when a version is
 submitted.
