@@ -143,11 +143,18 @@ Identifiers:
   end against production (19/19).
   - ✅ **Android 1.0.7 (27) live:** Google approved it 2026-11-27 18:23Z;
     published 19:47Z at full rollout (Play listing "Updated on Nov 27").
-  - ⏳ **iOS 1.0.7 build 33 in review** (32 + iOS keyboard fix for the
-    Mystery word fields; same App Store version renamed from 1.0.6;
-    submitted 17:47Z, releases automatically on approval). What's New
-    covers 1.0.6 + 1.0.7 in all 78 listings; review notes describe
-    challenges and the Wiktionary lookup.
+  - ✅ **iOS 1.0.7 build 33 live** (32 + iOS keyboard fix for the
+    Mystery word fields; released automatically on approval). What's New
+    covers 1.0.6 + 1.0.7 in all 78 listings.
+- ⏳ 2026-12-07 **1.0.8 (in progress)**: lighter welcome screen (big
+  gameplay preview, PLAY NOW, Apple full width on iOS, Google | Email), the
+  intro greets returning players by name and tags the way in they used last
+  ("LAST USED"); one Email button that checks the address first (password
+  step for an account, sign-up with the address filled in for a new one;
+  server `POST /api/auth/email/check`, live 2026-12-07); sign-up offers Apple
+  (iOS) and Google; R8 for Android (Play vitals flagged DEX optimization as
+  "Bad behavior", fix by Feb 2027). Review notes: welcome → Email → enter
+  the email → Continue → password → Sign in.
 - ✅ 2026-11-15: **Updates live on both stores.** iOS 1.0.2 (build 14) released
   ("Ready for Sale"); Play published Android 1.0.1 (7) at full rollout plus the
   title "WordWar: 1v1 Word Game". Existing users get them as normal store
@@ -251,7 +258,17 @@ Identifiers:
 Done 2026-11-10: the `joe` password was rotated and the new connection
 string is on Render (server reconnected, readiness green).
 
-#### 2. ✅ Hosting: free plan kept awake
+#### 2. ⚠️ Hosting: free plan kept awake — ran out of hours
+2026-11-29 05:17Z → 2026-12-01 01:24Z Render suspended the whole workspace
+("Free Tier Usage Exceeded", ~44 h; AdMob shows the gap). The 750 free hours
+a month are shared by every free web service in the workspace; WordWar alone
+uses ~24 h a day, and since Dec 1 ambodo-api (~9 h/day) and manendi-api
+(~5 h/day) run too, so December's pool empties around **Dec 19–22** and
+everything stays down until Jan 1. Moving `wordwar-server` to Starter
+(~$7/mo, same URL) takes it out of the free pool and leaves the others well
+inside it.
+
+Earlier notes:
 You kept Render's free plan. The server pings its own public URL every 10
 minutes (`server/src/index.ts`, only when `RENDER_EXTERNAL_URL` is set) so App
 Review never hits a 50 s cold start; `.github/workflows/keep-awake.yml` is a
@@ -262,10 +279,12 @@ upgrade the web service to Starter (~$7/mo), move Redis off the shared
 (10.x), so all players shared the per-IP rate limits; measured with a
 temporary echo endpoint (client, edge, internal LB), spoof-proof at 3.
 
-#### 3. ⬜ Tax form → Paid Apps agreement
-App Store Connect → Business → Tax forms: W-8BEN (foreign owner of a
-single-member LLC). In-app purchases can't be bought, even in TestFlight
-sandbox, until the Paid Apps agreement is active.
+#### 3. ⬜ Tax form → Paid Apps agreement (still open 2026-12-07)
+App Store Connect → Business shows **U.S. Form W-9: Missing Tax Info** (the
+account's address is Dallas, TX, so Apple asks for a W-9), the bank account
+"Processing", and the Paid Apps Agreement "Pending User Info". Until it is
+Active nobody on iPhone can buy coins, Remove Ads or the Pass (all 17
+products are approved), even in TestFlight sandbox.
 
 #### 4. ✅ Cloudflare: crawlers can read app-ads.txt
 `https://bonhomieinc.dev/app-ads.txt` returns 200 with all three publisher
