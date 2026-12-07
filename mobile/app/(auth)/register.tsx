@@ -189,6 +189,8 @@ function Field(p: {
             <TextInput
                 value={p.value}
                 onChangeText={p.onChangeText}
+                autoCorrect={false}
+                spellCheck={false}
                 style={styles.input}
                 autoCapitalize={p.autoCapitalize ?? 'sentences'}
                 autoComplete={p.autoComplete}

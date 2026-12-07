@@ -44,7 +44,12 @@ export default function Login() {
                 router.push({ pathname: '/(auth)/register', params: { email: address } });
             } else if (provider === 'google' || provider === 'apple') {
                 const via = provider === 'apple' ? 'Apple' : 'Google';
-                appAlert(`Sign in with ${via}`, `This email's account uses ${via}. Go back and tap the ${via} button.`, [
+                // Android has no Apple button.
+                const how =
+                    provider === 'apple' && Platform.OS !== 'ios'
+                        ? 'Sign in with Apple works on iPhone and iPad.'
+                        : `Go back and tap the ${via} button.`;
+                appAlert(`Sign in with ${via}`, `This email's account uses ${via}. ${how}`, [
                     { text: 'Go back', onPress: () => router.back() },
                 ]);
             } else {
@@ -192,6 +197,8 @@ function Field(p: FieldProps) {
             <TextInput
                 value={p.value}
                 onChangeText={p.onChangeText}
+                autoCorrect={false}
+                spellCheck={false}
                 style={[styles.input, p.editable === false && styles.locked]}
                 autoCapitalize={p.autoCapitalize ?? 'sentences'}
                 autoComplete={p.autoComplete}
