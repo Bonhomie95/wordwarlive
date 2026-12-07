@@ -1,7 +1,7 @@
 // Cold-start intro. Takes over from the native splash with the same logo in
 // the same spot, spells WORDWAR in game tiles that flip green like a solved
 // word while the app loads underneath, then fades out once the app is ready
-// and the reveal has played.
+// and the reveal has played. Returning players are greeted by name.
 
 import React, { useEffect, useState } from 'react';
 import { Image, StyleSheet, useWindowDimensions, View } from 'react-native';
@@ -16,6 +16,7 @@ import Animated, {
 import * as SplashScreen from 'expo-splash-screen';
 import { Tile } from '../game/Tile';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { readLastSignIn } from '../../store/authStore';
 import { makeThemedStyles, colors } from '../../theme/colors';
 import { typography } from '../../theme/typography';
 
@@ -43,6 +44,12 @@ export const LaunchScreen: React.FC<{
     const [minElapsed, setMinElapsed] = useState(false);
     const opacity = useSharedValue(1);
     const logoY = useSharedValue(0);
+    const [tagline, setTagline] = useState<string | null>(null);
+    useEffect(() => {
+        readLastSignIn().then((last) =>
+            setTagline(last ? `WELCOME BACK, ${last.username}` : 'REAL-TIME 1V1 WORD DUELS')
+        );
+    }, []);
 
     useEffect(() => {
         const t = setTimeout(() => setMinElapsed(true), reduced ? 300 : MIN_SHOW_MS);
@@ -93,13 +100,15 @@ export const LaunchScreen: React.FC<{
                             />
                         ))}
                     </View>
-                    <Animated.Text
-                        entering={reduced ? undefined : FadeIn.delay(1000).duration(400)}
-                        style={styles.tagline}
-                        allowFontScaling={false}
-                    >
-                        REAL-TIME 1V1 WORD DUELS
-                    </Animated.Text>
+                    {tagline ? (
+                        <Animated.Text
+                            entering={reduced ? undefined : FadeIn.delay(1000).duration(400)}
+                            style={styles.tagline}
+                            allowFontScaling={false}
+                        >
+                            {tagline}
+                        </Animated.Text>
+                    ) : null}
                 </View>
             ) : null}
         </Animated.View>

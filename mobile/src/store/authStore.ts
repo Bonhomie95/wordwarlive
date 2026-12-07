@@ -22,7 +22,7 @@ import {
   type AppleLoginArgs,
 } from "../api/auth";
 import { authAccountApi, usersApi } from "../api/resources";
-import type { MeResponse, PublicUser } from "../types/index";
+import type { AuthProvider, MeResponse, PublicUser } from "../types/index";
 import { disconnectSocket, setSocketAuthErrorHandler } from "../socket/client";
 import { registerForPush, unregisterPush } from "../lib/notifications";
 import { cancelReminders } from "../lib/reminders";
@@ -35,6 +35,30 @@ const USER_CACHE_KEY = "wordwar.userCache";
  *  iOS Keychain (SecureStore, where the token lives) is not: no marker means a
  *  fresh install, so the old session is dropped instead of silently restored. */
 const INSTALL_KEY = "wordwar.installed";
+/** Who last played on this device and how they signed in, so a signed-out
+ *  player is pointed back to the same account instead of starting a new one.
+ *  Kept on sign-out; in the Keychain like the device id, so it outlives an
+ *  iOS reinstall. */
+const LAST_SIGN_IN_KEY = "wordwar.lastSignIn";
+
+export interface LastSignIn {
+  provider: AuthProvider;
+  username: string;
+}
+
+export async function readLastSignIn(): Promise<LastSignIn | null> {
+  try {
+    const raw = await SecureStore.getItemAsync(LAST_SIGN_IN_KEY);
+    return raw ? (JSON.parse(raw) as LastSignIn) : null;
+  } catch {
+    return null;
+  }
+}
+
+/** After account deletion there is nothing to come back to. */
+export function forgetLastSignIn(): Promise<void> {
+  return SecureStore.deleteItemAsync(LAST_SIGN_IN_KEY).catch(() => {});
+}
 
 async function getOrCreateDeviceId(): Promise<string> {
   const existing = await SecureStore.getItemAsync(DEVICE_KEY);
@@ -47,6 +71,8 @@ async function getOrCreateDeviceId(): Promise<string> {
 function cacheUser(user: PublicUser | MeResponse | null): void {
   if (user) {
     AsyncStorage.setItem(USER_CACHE_KEY, JSON.stringify(user)).catch(() => {});
+    const last: LastSignIn = { provider: user.provider, username: user.username };
+    SecureStore.setItemAsync(LAST_SIGN_IN_KEY, JSON.stringify(last)).catch(() => {});
   } else {
     AsyncStorage.removeItem(USER_CACHE_KEY).catch(() => {});
   }

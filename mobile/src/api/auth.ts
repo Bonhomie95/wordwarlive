@@ -1,5 +1,5 @@
 import { apiRequest } from './client';
-import type { AuthResponse } from '../types/index';
+import type { AuthProvider, AuthResponse } from '../types/index';
 
 export function loginAnonymous(args: {
     deviceId: string;
@@ -20,6 +20,15 @@ export function registerWithEmail(args: {
     return apiRequest<AuthResponse>('/api/auth/email/register', {
         method: 'POST',
         body: args,
+        auth: false,
+    });
+}
+
+/** Email-first sign-in: does this address have an account, and how does it sign in? */
+export function checkEmail(email: string) {
+    return apiRequest<{ exists: boolean; provider?: AuthProvider }>('/api/auth/email/check', {
+        method: 'POST',
+        body: { email },
         auth: false,
     });
 }

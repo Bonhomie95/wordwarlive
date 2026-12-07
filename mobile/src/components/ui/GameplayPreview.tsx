@@ -2,10 +2,19 @@
 // players see the game before signing up. The clip is an animated WebP cut
 // from an actual recording (no ads, no status bar) and shown with expo-image:
 // no video player, so nothing touches the audio session the game's sounds
-// rely on. Fills the space it's given; a still frame under Reduce Motion.
+// rely on. Fills the space it's given; zooms in, then floats gently. A still
+// frame (and no motion) under Reduce Motion.
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
+import Animated, {
+    Easing,
+    useAnimatedStyle,
+    useSharedValue,
+    withRepeat,
+    withTiming,
+    ZoomIn,
+} from 'react-native-reanimated';
 import { Image } from 'expo-image';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { makeThemedStyles, colors } from '../../theme/colors';
@@ -23,24 +32,36 @@ export function GameplayPreview() {
     const [space, setSpace] = useState(0);
     const screenH = Math.min(space - spacing.md * 2 - TOP_BEZEL - BEZEL, MAX_HEIGHT);
     const screenW = screenH * ASPECT;
+    const lift = useSharedValue(0);
+    useEffect(() => {
+        if (reduced) {
+            lift.value = 0;
+            return;
+        }
+        const ease = Easing.inOut(Easing.sin);
+        lift.value = withRepeat(withTiming(-6, { duration: 2200, easing: ease }), -1, true);
+    }, [reduced, lift]);
+    const float = useAnimatedStyle(() => ({ transform: [{ translateY: lift.value }] }));
     return (
         <View style={styles.area} onLayout={(e) => setSpace(e.nativeEvent.layout.height)}>
             {screenH > 140 ? (
-                <View
-                    style={[styles.phone, { width: screenW + BEZEL * 2, paddingTop: TOP_BEZEL }]}
-                    accessible
-                    accessibilityRole="image"
-                    accessibilityLabel="Preview of a WordWar match: guessing a five-letter word before the opponent"
-                >
-                    <View style={styles.speaker} />
-                    <Image
-                        source={CLIP}
-                        style={{ width: screenW, height: screenH, borderRadius: 18 }}
-                        contentFit="cover"
-                        autoplay={!reduced}
-                        accessible={false}
-                    />
-                </View>
+                <Animated.View entering={ZoomIn.delay(150).springify().damping(15)}>
+                    <Animated.View
+                        style={[styles.phone, { width: screenW + BEZEL * 2, paddingTop: TOP_BEZEL }, float]}
+                        accessible
+                        accessibilityRole="image"
+                        accessibilityLabel="Preview of a WordWar match: guessing a five-letter word before the opponent"
+                    >
+                        <View style={styles.speaker} />
+                        <Image
+                            source={CLIP}
+                            style={{ width: screenW, height: screenH, borderRadius: 18 }}
+                            contentFit="cover"
+                            autoplay={!reduced}
+                            accessible={false}
+                        />
+                    </Animated.View>
+                </Animated.View>
             ) : null}
         </View>
     );

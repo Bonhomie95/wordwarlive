@@ -2,31 +2,39 @@ import { useState } from 'react';
 import {
     KeyboardAvoidingView,
     Platform,
+    ScrollView,
     StyleSheet,
     Text,
     TextInput,
     View,
 } from 'react-native';
-import { useRouter } from 'expo-router';
+import * as AppleAuthentication from 'expo-apple-authentication';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Button } from '../../src/components/ui/Button';
 import { Screen } from '../../src/components/ui/Screen';
 import { LegalConsent } from '../../src/components/ui/LegalConsent';
 import { useAuthStore } from '../../src/store/authStore';
 import { useGoogleSignIn } from '../../src/auth/googleSignIn';
+import { appleSignIn, useAppleAvailable } from '../../src/auth/appleSignIn';
 import { makeThemedStyles, colors } from '../../src/theme/colors';
 import { typography, spacing, radius } from '../../src/theme/typography';
 import { appAlert } from '../../src/components/ui/AppAlert';
 
 export default function Register() {
     const router = useRouter();
-    const [email, setEmail] = useState('');
+    // Arriving from "Continue with email" with an address that has no account yet.
+    const params = useLocalSearchParams<{ email?: string }>();
+    const [email, setEmail] = useState(params.email ?? '');
     const [password, setPassword] = useState('');
     const [username, setUsername] = useState('');
     const registerEmail = useAuthStore((s) => s.registerEmail);
     const signInGoogle = useAuthStore((s) => s.signInGoogle);
+    const signInApple = useAuthStore((s) => s.signInApple);
     const busy = useAuthStore((s) => s.busy);
     const google = useGoogleSignIn();
-    const [oauthBusy, setOauthBusy] = useState(false);
+    // iOS offers Apple next to Google (App Store 4.8); Android is Google only.
+    const appleAvailable = useAppleAvailable();
+    const [oauthBusy, setOauthBusy] = useState<'google' | 'apple' | null>(null);
 
     async function onSubmit() {
         if (!email || !password || !username) {
@@ -52,18 +60,32 @@ export default function Register() {
     }
 
     async function onGoogle() {
+        if (oauthBusy) return;
         if (!google.available) {
             appAlert('Not configured', 'Google Sign-In env vars are missing.');
             return;
         }
-        setOauthBusy(true);
+        setOauthBusy('google');
         try {
             const idToken = await google.signIn();
             if (idToken) await signInGoogle(idToken);
         } catch (err) {
             appAlert('Google sign-in failed', err instanceof Error ? err.message : 'Try again.');
         } finally {
-            setOauthBusy(false);
+            setOauthBusy(null);
+        }
+    }
+
+    async function onApple() {
+        if (oauthBusy) return;
+        setOauthBusy('apple');
+        try {
+            const cred = await appleSignIn();
+            if (cred) await signInApple(cred);
+        } catch (err) {
+            appAlert('Apple sign-in failed', err instanceof Error ? err.message : 'Try again.');
+        } finally {
+            setOauthBusy(null);
         }
     }
 
@@ -73,59 +95,79 @@ export default function Register() {
                 style={styles.kav}
                 behavior={Platform.OS === 'ios' ? 'padding' : undefined}
             >
-                <View style={styles.flex}>
-                    <Text style={styles.title} allowFontScaling={false}>Create account</Text>
-                    <Text style={styles.subtitle} allowFontScaling={false}>
-                        Pick a name. You can change cosmetics anytime.
-                    </Text>
+                <ScrollView
+                    contentContainerStyle={styles.scroll}
+                    keyboardShouldPersistTaps="handled"
+                    showsVerticalScrollIndicator={false}
+                >
+                    <View style={styles.flex}>
+                        <Text style={styles.title} allowFontScaling={false}>Create account</Text>
+                        <Text style={styles.subtitle} allowFontScaling={false}>
+                            {params.email
+                                ? "You're new here. Pick a name and a password to save your progress."
+                                : 'Pick a name. You can change cosmetics anytime.'}
+                        </Text>
 
-                    <View style={styles.form}>
-                        <Field
-                            label="Username"
-                            value={username}
-                            onChangeText={setUsername}
-                            autoCapitalize="none"
-                        />
-                        <Field
-                            label="Email"
-                            value={email}
-                            onChangeText={setEmail}
-                            autoCapitalize="none"
-                            autoComplete="email"
-                            keyboardType="email-address"
-                        />
-                        <Field
-                            label="Password (8+ chars)"
-                            value={password}
-                            onChangeText={setPassword}
-                            secureTextEntry
-                            autoComplete="password-new"
-                        />
+                        <View style={styles.form}>
+                            <Field
+                                label="Username"
+                                value={username}
+                                onChangeText={setUsername}
+                                autoCapitalize="none"
+                                autoFocus={!!params.email}
+                            />
+                            <Field
+                                label="Email"
+                                value={email}
+                                onChangeText={setEmail}
+                                autoCapitalize="none"
+                                autoComplete="email"
+                                keyboardType="email-address"
+                            />
+                            <Field
+                                label="Password (8+ chars)"
+                                value={password}
+                                onChangeText={setPassword}
+                                secureTextEntry
+                                autoComplete="password-new"
+                            />
+                        </View>
                     </View>
-                </View>
 
-                <View style={styles.actions}>
-                    <Button label="Create account" onPress={onSubmit} busy={busy} />
+                    <View style={styles.actions}>
+                        <Button label="Create account" onPress={onSubmit} busy={busy} />
 
-                    {google.available ? (
-                        <>
+                        {google.available || appleAvailable ? (
                             <View style={styles.divider}>
                                 <View style={styles.dividerLine} />
                                 <Text style={styles.dividerText} allowFontScaling={false}>or</Text>
                                 <View style={styles.dividerLine} />
                             </View>
+                        ) : null}
+                        {appleAvailable ? (
+                            <AppleAuthentication.AppleAuthenticationButton
+                                buttonType={AppleAuthentication.AppleAuthenticationButtonType.CONTINUE}
+                                buttonStyle={AppleAuthentication.AppleAuthenticationButtonStyle.WHITE}
+                                cornerRadius={radius.md}
+                                // The native button has no spinner; dim it while Apple sign-in runs.
+                                style={[styles.appleButton, oauthBusy === 'apple' && { opacity: 0.5 }]}
+                                onPress={onApple}
+                            />
+                        ) : null}
+                        {google.available ? (
                             <Button
                                 label="Continue with Google"
                                 onPress={onGoogle}
                                 variant="secondary"
-                                busy={oauthBusy || google.inProgress}
+                                icon="logo-google"
+                                busy={oauthBusy === 'google' || google.inProgress}
                             />
-                        </>
-                    ) : null}
+                        ) : null}
 
-                    <LegalConsent />
-                    <Button label="Back" onPress={() => router.back()} variant="ghost" />
-                </View>
+                        <LegalConsent />
+                        <Button label="Back" onPress={() => router.back()} variant="ghost" />
+                    </View>
+                </ScrollView>
             </KeyboardAvoidingView>
         </Screen>
     );
@@ -139,6 +181,7 @@ function Field(p: {
     autoCapitalize?: 'none' | 'sentences';
     autoComplete?: 'email' | 'password-new' | 'username';
     keyboardType?: 'default' | 'email-address';
+    autoFocus?: boolean;
 }) {
     return (
         <View style={styles.field}>
@@ -151,6 +194,7 @@ function Field(p: {
                 autoComplete={p.autoComplete}
                 secureTextEntry={p.secureTextEntry}
                 keyboardType={p.keyboardType}
+                autoFocus={p.autoFocus}
                 placeholderTextColor={colors.textMuted}
             />
         </View>
@@ -159,6 +203,9 @@ function Field(p: {
 
 const styles = makeThemedStyles(() => StyleSheet.create({
     kav: { flex: 1, paddingHorizontal: spacing.xl, paddingTop: spacing.lg },
+    // Grows to the screen so the actions sit at the bottom, and scrolls when
+    // the keyboard or a small phone leaves less room than the form needs.
+    scroll: { flexGrow: 1 },
     flex: { flex: 1 },
     title: {
         fontFamily: typography.familyDisplay,
@@ -196,7 +243,8 @@ const styles = makeThemedStyles(() => StyleSheet.create({
         fontFamily: typography.family,
         fontSize: typography.sizes.md,
     },
-    actions: { gap: spacing.sm, marginBottom: spacing.lg },
+    actions: { gap: spacing.sm, marginTop: spacing.xl, marginBottom: spacing.lg },
+    appleButton: { height: 54, width: '100%' },
     divider: {
         flexDirection: 'row',
         alignItems: 'center',

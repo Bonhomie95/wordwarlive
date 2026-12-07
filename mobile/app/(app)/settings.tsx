@@ -21,7 +21,7 @@ import { useRouter } from 'expo-router';
 import * as SecureStore from 'expo-secure-store';
 import { Ionicons } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useAuthStore } from '../../src/store/authStore';
+import { forgetLastSignIn, useAuthStore } from '../../src/store/authStore';
 import { settingsApi, usersApi, authAccountApi, type UserSettings } from '../../src/api/resources';
 import { attention, HAPTIC_STEP_LABELS, HAPTIC_STEPS, hapticsStep, setHapticsEnabled, setHapticsStep } from '../../src/lib/haptics';
 import { playSound, setSoundEnabled, setSoundVolumeStep, soundVolumeStep, VOLUME_STEPS } from '../../src/lib/sound';
@@ -75,6 +75,7 @@ export default function SettingsScreen() {
                             );
                             return;
                         }
+                        await forgetLastSignIn();
                         await signOut();
                     },
                 },
