@@ -47,15 +47,23 @@ async function seedWordBank(): Promise<void> {
         (await col<{ word: string }>('word_bank').find({}, { projection: { _id: 0, word: 1 } }).toArray()).map((r) => r.word)
     );
     const toInsert = words.filter(({ word }) => !existing.has(word));
-    if (toInsert.length === 0) {
+    // words.json is the source of truth: entries dropped from it (names,
+    // misspellings) must stop being answers too, not just new installs.
+    const keep = new Set(words.map(({ word }) => word));
+    const toRemove = [...existing].filter((word) => !keep.has(word));
+    if (toInsert.length === 0 && toRemove.length === 0) {
         logger.info({ existing: existing.size }, 'Word bank already up to date');
         return;
     }
+    if (toRemove.length > 0) await col('word_bank').deleteMany({ word: { $in: toRemove } });
     // Same fields the old migrate.ts wrote: word, length (+ the SQL default difficulty=3).
     for (let i = 0; i < toInsert.length; i += 500) {
         await upsertMany('word_bank', ['word'], toInsert.slice(i, i + 500).map((w) => ({ ...w, difficulty: 3 })));
     }
-    logger.info({ added: toInsert.length, total: await col('word_bank').countDocuments() }, 'Word bank updated');
+    logger.info(
+        { added: toInsert.length, removed: toRemove.length, total: await col('word_bank').countDocuments() },
+        'Word bank updated'
+    );
 }
 
 const D = (s: string) => new Date(s);
