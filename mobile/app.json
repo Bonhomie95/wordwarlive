@@ -2,7 +2,7 @@
   "expo": {
     "name": "WordWar",
     "slug": "wordwar",
-    "version": "1.0.7",
+    "version": "1.0.8",
     "orientation": "portrait",
     "scheme": "wordwar",
     "userInterfaceStyle": "dark",
@@ -101,7 +101,8 @@
         "expo-build-properties",
         {
           "android": {
-            "kotlinVersion": "2.1.20"
+            "kotlinVersion": "2.1.20",
+            "enableMinifyInReleaseBuilds": true
           },
           "ios": {
             "enableSceneSupport": true
