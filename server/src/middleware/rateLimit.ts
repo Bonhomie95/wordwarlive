@@ -37,3 +37,14 @@ export const authLimiter = rateLimit({
     // failed or repeated attempts should exhaust it.
     skipSuccessfulRequests: true,
 });
+
+/**
+ * Email-first sign-in lookup. It always answers 200, which authLimiter skips,
+ * so it gets its own budget where every call counts: enough for a player who
+ * mistypes a few times, too little to probe a list of addresses.
+ */
+export const emailCheckLimiter = rateLimit({
+    ...shared,
+    windowMs: 15 * 60_000,
+    limit: 20,
+});

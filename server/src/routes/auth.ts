@@ -23,6 +23,7 @@ import { signSession } from '../auth/jwt.js';
 import { verifyGoogleIdToken } from '../auth/google.js';
 import { exchangeAppleAuthCode, verifyAppleIdToken } from '../auth/apple.js';
 import { logger } from '../utils/logger.js';
+import { emailCheckLimiter } from '../middleware/rateLimit.js';
 
 export const authRouter = Router();
 
@@ -190,6 +191,23 @@ authRouter.post('/email/login', async (req, res) => {
         provider: 'email',
     });
     res.json({ token, user: shapeUserForClient(user) });
+});
+
+// ─── Email check (email-first sign-in) ─────────────────────────────────────
+// One "Continue with Email" button: the app asks whether the address has an
+// account, then shows a password field or sign-up. Matches like login does
+// (case-insensitive); an address on a Google/Apple account says which, so the
+// player is sent to that button instead of a password they never set.
+
+const checkSchema = z.object({ email: z.string().email() });
+
+authRouter.post('/email/check', emailCheckLimiter, async (req, res) => {
+    const parsed = checkSchema.safeParse(req.body);
+    if (!parsed.success) {
+        return res.status(400).json({ error: 'Enter a valid email address.' });
+    }
+    const user = await findUserByEmail(parsed.data.email);
+    res.json(user ? { exists: true, provider: user.auth_provider } : { exists: false });
 });
 
 // ─── Google ─────────────────────────────────────────────────────────────────
