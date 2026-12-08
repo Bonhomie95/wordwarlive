@@ -65,7 +65,7 @@ export default function BlockedScreen() {
     }
 
     return (
-        <SafeAreaView style={styles.safe}>
+        <SafeAreaView style={styles.safe} edges={['top']}>
             <View style={styles.header}>
                 <Pressable
                     onPress={() => router.back()}

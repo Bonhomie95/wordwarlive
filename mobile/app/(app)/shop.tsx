@@ -463,7 +463,7 @@ export default function Shop() {
     }
 
     return (
-        <SafeAreaView style={styles.safe}>
+        <SafeAreaView style={styles.safe} edges={['top']}>
             <AdLoadingOverlay visible={adBusy} label="Loading coin ad…" />
             <EquipTransition
                 visible={!!equipReveal}

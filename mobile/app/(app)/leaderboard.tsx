@@ -147,7 +147,7 @@ export default function LeaderboardScreen() {
     }
 
     return (
-        <SafeAreaView style={styles.safe}>
+        <SafeAreaView style={styles.safe} edges={['top']}>
             <View style={styles.header}>
                 <Text style={styles.title} allowFontScaling={false}>
                     Leaderboard

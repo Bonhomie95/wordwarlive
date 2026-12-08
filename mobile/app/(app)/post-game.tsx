@@ -172,7 +172,7 @@ export default function PostGame() {
 
     if (!matchOver) {
         return (
-            <Screen>
+            <Screen edges={['top']}>
                 <Text style={styles.empty} allowFontScaling={false}>No match data.</Text>
             </Screen>
         );
@@ -229,7 +229,7 @@ export default function PostGame() {
     const victory = result === 'win' ? victoryKind(equippedVictory) : null;
 
     return (
-        <Screen>
+        <Screen edges={['top']}>
             {victory ? <VictoryAnim kind={victory} /> : null}
             {reveal === 'showing' ? (
                 <RankReveal from={prevTier} to={tier} points={matchOver.newRankPoints} onDone={dismissReveal} />

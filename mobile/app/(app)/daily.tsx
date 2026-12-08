@@ -223,7 +223,7 @@ export default function DailyChallengeScreen() {
 
     if (!meta) {
         return (
-            <SafeAreaView style={styles.safe}>
+            <SafeAreaView style={styles.safe} edges={['top']}>
                 <Text style={styles.loading} allowFontScaling={false}>
                     Loading today&apos;s puzzle…
                 </Text>
@@ -251,7 +251,7 @@ export default function DailyChallengeScreen() {
     const hintsCap = hintState?.hintCap ?? (meta.wordLength >= 8 ? 2 : 1);
 
     return (
-        <SafeAreaView style={styles.safe}>
+        <SafeAreaView style={styles.safe} edges={['top']}>
             <ScrollView contentContainerStyle={styles.scroll}>
                 <View style={styles.header}>
                     <Pressable

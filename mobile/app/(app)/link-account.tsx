@@ -49,7 +49,7 @@ export default function LinkAccount() {
     // here by accident), show a friendly note instead of a broken form.
     if (!user || user.provider !== 'anonymous') {
         return (
-            <SafeAreaView style={styles.safe}>
+            <SafeAreaView style={styles.safe} edges={['top']}>
                 <Header onBack={() => router.back()} />
                 <Text style={styles.alreadyLinked} allowFontScaling={false}>
                     {user
@@ -131,7 +131,7 @@ export default function LinkAccount() {
     }
 
     return (
-        <SafeAreaView style={styles.safe}>
+        <SafeAreaView style={styles.safe} edges={['top']}>
             <KeyboardAvoidingView
                 style={styles.flex}
                 behavior={Platform.OS === 'ios' ? 'padding' : undefined}

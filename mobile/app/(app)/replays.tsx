@@ -130,7 +130,7 @@ function ReplayDetail({ replay, onClose }: { replay: ReplayMeta; onClose: () => 
     }, [replay.matchId]);
     useFocusEffect(useCallback(() => { void load(); }, [load]));
     return <Modal visible onRequestClose={onClose} presentationStyle="pageSheet">
-        <Screen edges={['top', 'bottom']}>
+        <Screen edges={['top']}>
             <View style={[styles.header, { justifyContent: 'space-between' }]}>
                 <Text style={styles.opponent}>Match replay</Text>
                 <Button variant="ghost" label="Close" onPress={onClose} />

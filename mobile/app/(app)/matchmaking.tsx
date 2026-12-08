@@ -270,7 +270,7 @@ export default function Matchmaking() {
     }
 
     return (
-        <Screen>
+        <Screen edges={['top']}>
             <View style={styles.body}>
                 <View style={styles.radar}>
                     <Ring delay={0} />

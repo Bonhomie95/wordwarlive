@@ -211,7 +211,7 @@ export default function SettingsScreen() {
     }
 
     return (
-        <SafeAreaView style={styles.safe}>
+        <SafeAreaView style={styles.safe} edges={['top']}>
             <OnboardingModal
                 visible={showHowToPlay}
                 onDone={() => setShowHowToPlay(false)}

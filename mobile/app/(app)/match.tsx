@@ -284,7 +284,7 @@ export default function Match() {
     const keyHeight = tiny ? 36 : compact ? 40 : 46;
 
     return (
-        <SafeAreaView style={styles.safe} onLayout={(e) => setScreenH(e.nativeEvent.layout.height)}>
+        <SafeAreaView style={styles.safe} edges={['top']} onLayout={(e) => setScreenH(e.nativeEvent.layout.height)}>
             {/* Stats modal — tap any player card in the header to open. */}
             <PlayerStatsModal
                 player={statsPlayer?.player ?? null}
