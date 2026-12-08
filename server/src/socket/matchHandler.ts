@@ -29,6 +29,7 @@ import { redeemHint, pickHintPosition } from '../services/hintService.js';
 import { recordMatchResult } from '../services/leaderboardService.js';
 import { updatePeak as updateSeasonPeak } from '../services/rankSeasonService.js';
 import { saveReplay } from '../services/replayService.js';
+import { warmMeaning } from '../services/wordMeaningService.js';
 import { chooseBotGuess, thinkTimeMs, type BotDifficulty } from '../ai/bot.js';
 import type { AppIOServer, AppSocket } from './server.js';
 import type { GuessAck, HintAck, MatchOver, PublicUser } from '../types/index.js';
@@ -371,6 +372,8 @@ export class MatchRegistry {
             this.byMatchId.delete(match.id);this.byUserId.delete(p1.id);this.byUserId.delete(p2.id);
             throw error;
         }
+        // The results screen shows each answer's meaning: look it up while the match runs.
+        for (const w of new Set([p1Word, p2Word])) warmMeaning(w);
         const p1Public: PublicUser = userToPublic(p1);
         const p2Public: PublicUser = userToPublic(p2);
 

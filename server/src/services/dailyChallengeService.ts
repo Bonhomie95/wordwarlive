@@ -12,6 +12,7 @@
 import { persistedDailySolvers } from './syntheticHistory.js';
 import { col, registerIndexes } from '../db/mongo.js';
 import { isValidWord, pickRandomWord } from '../game/words.js';
+import { warmMeaning } from './wordMeaningService.js';
 import { scoreGuess, validateGuess, type GuessResult } from '../game/engine.js';
 import { redeemHint, type HintResult, type HintError } from './hintService.js';
 import { grantCoins } from './coinsService.js';
@@ -89,6 +90,7 @@ export async function getOrCreateTodaysChallenge(): Promise<DailyChallenge> {
         { $setOnInsert: { challenge_date: date, word, word_length: length, created_at: new Date() } },
         { upsert: true }
     );
+    warmMeaning(word); // solvers see its meaning
     return { challengeDate: date, wordLength: length };
 }
 

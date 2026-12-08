@@ -66,7 +66,15 @@ export function pickMeaning(json: unknown): { partOfSpeech: string | null; defin
     return null;
 }
 
-export async function meaningFor(rawWord: string): Promise<WordMeaning | null> {
+/** Fetch and cache a word's meaning in the background, before anyone asks.
+ *  A cold lookup from Render takes 1–5 s, so doing it at the results screen
+ *  made players wait and sometimes timed out (no meaning shown). */
+export function warmMeaning(word: string): void {
+    meaningFor(word, 15_000).catch((err: unknown) => logger.warn({ err, word }, 'word meaning warm-up failed'));
+}
+
+/** timeoutMs: the results screen waits on this; background warm-ups can afford longer. */
+export async function meaningFor(rawWord: string, timeoutMs = 4000): Promise<WordMeaning | null> {
     const word = rawWord.toUpperCase();
     const meanings = col<MeaningDoc>('word_meanings');
     const cached = await meanings.findOne({ word }, { projection: { _id: 0 } });
@@ -76,7 +84,7 @@ export async function meaningFor(rawWord: string): Promise<WordMeaning | null> {
     try {
         const res = await fetch(`https://en.wiktionary.org/api/rest_v1/page/definition/${encodeURIComponent(word.toLowerCase())}`, {
             headers: { 'user-agent': USER_AGENT, accept: 'application/json' },
-            signal: AbortSignal.timeout(4000),
+            signal: AbortSignal.timeout(timeoutMs),
         });
         if (res.status === 404) picked = null;
         else if (!res.ok) throw new Error(`dictionary returned ${res.status}`);
