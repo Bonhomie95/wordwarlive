@@ -105,6 +105,13 @@ const styles = makeThemedStyles(() =>
             textAlign: 'center',
             textShadowOffset: { width: 0, height: 0 },
             textShadowRadius: 18,
+            // iOS clips the glow to the text's own frame, which drew a hard box
+            // around it: pad the frame so the glow fades out, and cancel the
+            // padding in layout. Callers put their margins on a wrapper.
+            paddingHorizontal: 20,
+            marginHorizontal: -20,
+            paddingVertical: 10,
+            marginVertical: -10,
         },
         statTile: {
             flex: 1,

@@ -45,7 +45,7 @@ export const PrizeStrip: React.FC<{
             <View style={styles.compact}>
                 <Ionicons name="trophy" size={13} color={colors.warning} />
                 <Text style={styles.compactText} allowFontScaling={false}>
-                    Top 100 {who} win up to {prizes[0]!.coins} coins{ends ? ` · ${ends.toLowerCase()}` : ''}
+                    Top 100 {who} win up to {prizes[0]!.coins} coins{endsAt ? ` · ends in ${timeLeft(endsAt, now)}` : ''}
                 </Text>
             </View>
         );
@@ -167,8 +167,11 @@ const styles = makeThemedStyles(() =>
             justifyContent: 'center',
             gap: 6,
             marginBottom: spacing.sm,
+            paddingHorizontal: spacing.md,
         },
         compactText: {
+            flexShrink: 1,
+            textAlign: 'center',
             color: colors.textMuted,
             fontFamily: typography.familyMono,
             fontSize: 11,

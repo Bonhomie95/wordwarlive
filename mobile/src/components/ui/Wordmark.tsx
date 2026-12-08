@@ -33,6 +33,11 @@ const styles = makeThemedStyles(() =>
             fontFamily: typography.familyDisplay,
             fontWeight: typography.weights.black,
             letterSpacing: -0.5,
+            // Room for the "War" glow, which iOS clips to this frame (see HeroTitle).
+            paddingRight: 16,
+            marginRight: -16,
+            paddingVertical: 8,
+            marginVertical: -8,
         },
         accent: {
             color: colors.primary,

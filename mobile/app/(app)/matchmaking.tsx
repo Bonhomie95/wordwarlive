@@ -279,8 +279,8 @@ export default function Matchmaking() {
                     <RollingRadar found={finalizing} />
                 </View>
 
-                <Animated.View style={blinkStyle}>
-                    <HeroTitle size={typography.sizes.xl} style={styles.headline}>
+                <Animated.View style={[styles.headline, blinkStyle]}>
+                    <HeroTitle size={typography.sizes.xl}>
                         {headline}
                     </HeroTitle>
                 </Animated.View>
