@@ -45,7 +45,13 @@ node store-assets/localized/push-play.cjs
 node store-assets/localized/release-play.cjs path/to/app.aab
 ```
 
-`push-play.cjs` uploads every listing to Google Play in one edit (needs
+```bash
+node store-assets/localized/play-images.cjs
+```
+
+`play-images.cjs` lists which Play languages carry their own images (only
+en-US does; the others inherit it) and, with `--apply <type> <langs> <png…>`,
+replaces a set. `push-play.cjs` uploads every listing to Google Play in one edit (needs
 `mobile/play-service-account.json`). `release-play.cjs` uploads a bundle to
 the production track with each listing's `whatsNew` as release notes
 (`--dry` only checks the notes). App Store listings can only change with a
