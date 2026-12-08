@@ -113,11 +113,18 @@ Jump in and race your first opponent!
 | iPhone 6.9" screenshots ×6 | `ios-screenshots-6.9/*-1320x2868.png` | 1320×2868, no alpha | App Store Connect → **iPhone 6.9"** (Apple scales it for smaller iPhones) |
 | iPad 13" screenshots ×6 | `ipad-screenshots/*-2064x2752.png` | 2064×2752, no alpha | App Store Connect → **iPad 13"** (scaled for smaller iPads) |
 | Android screenshots ×6 | `android-screenshots/*-1080x2160.png` | 1080×2160 (2:1), no alpha | Play Console → Phone screenshots |
+| App preview (gameplay video) | `video/wordwar-app-preview-886x1920.mp4` | 886×1920, H.264 30 fps CFR, 24.5 s, AAC 256k stereo | App Store Connect → **iPhone 6.9"** → App Previews, first slot; poster frame `00:00:15:29` (all-green row) |
+| Play promo video | `video/wordwar-play-1080x1920.mp4` | 1080×1920, H.264 30 fps, 24.5 s | Upload to YouTube (public or unlisted, ads off, embedding on) → Play Console → Store listing → Video (URL) |
 
 > Screenshots are real simulator captures (status bar 09:41) under a caption,
 > built by `_sources/compose_shots.py` from `_sources/captures/{iphone,ipad}/`.
 > Re-capture a screen there and re-run the script to refresh every set.
 > 12.9" iPad (2048×2732), if a slot asks for it: `sips -z 2732 2048 <file>`.
+
+> The gameplay video is one real ranked match recorded on the iOS simulator.
+> Its editable HyperFrames project (captions, cuts, sound) lives outside the repo in
+> `~/Movies/wordwar-promo/video` (REVIEW.md there has the recipe). Captions follow
+> Google Play's rules: no "Top", "Best", "#1", "New", "Free", prices or calls to action.
 
 ---
 
@@ -254,12 +261,14 @@ the Kids category (ads + UGC).
 - [ ] `eas build --profile production --platform ios` → `eas submit`. Set `EXPO_PUBLIC_API_URL` (real https host), `ADMOB_IOS_APP_ID`, `EXPO_PUBLIC_ADMOB_*_IOS_ID`, `EXPO_PUBLIC_GOOGLE_*` in `eas.json` production env or EAS env vars (`.env` is NOT uploaded).
 - [ ] App Store Connect: name, subtitle, promo text, description, keywords, category, **age rating**, App Privacy (table above), Privacy Policy URL (`/legal/privacy`), Support URL/email.
 - [ ] Screenshots: **6.9"** (`ios-screenshots-6.9/`) and **iPad 13"** (`ipad-screenshots/`); remove any older set in other sizes, or those devices keep showing it.
+- [ ] App preview: `video/wordwar-app-preview-886x1920.mp4` in the 6.9" set, poster frame `00:00:15:29`. Media can only change on a new version.
 - [ ] Review notes: "Tap PLAY NOW to play as a guest — no login needed. Purchases can be tested with a sandbox account."
 
 ### Google Play (you)
 - [ ] Play Console account; upload key / Play App Signing.
 - [ ] `eas build --profile production --platform android` (AAB) → `eas submit`. Same env vars as above (Android ids).
 - [ ] Store listing: icon 512 (`icons/`), feature graphic (`feature-graphic/`), phone screenshots (`android-screenshots/`).
+- [ ] Promo video: upload `video/wordwar-play-1080x1920.mp4` to YouTube, paste its URL in Store listing → Video.
 - [ ] **Content rating** (IARC) questionnaire; **Ads = Yes**; target audience 13+ (not designed for children).
 - [ ] **Data safety** form (table above) + **Delete account URL** = `https://<api-host>/legal/delete-account`; Privacy Policy URL.
 - [ ] Create the in-app products above; a Google Cloud service account with the *Android Publisher* role → server `GOOGLE_PLAY_SERVICE_ACCOUNT_JSON`.
