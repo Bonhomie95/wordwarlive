@@ -90,7 +90,6 @@ const schema = z.object({
     GOOGLE_PLAY_SERVICE_ACCOUNT_JSON: z.string().optional().default(''),
 
     MATCH_DURATION_SECONDS: z.coerce.number().int().positive().default(360),
-    MATCHMAKING_BOT_AFTER_SECONDS: z.coerce.number().int().positive().default(20),
     MATCHMAKING_RANGE_START: z.coerce.number().int().positive().default(200),
     MATCHMAKING_RANGE_EXPANDED: z.coerce.number().int().positive().default(500),
     GUESS_RATE_LIMIT_MS: z.coerce.number().int().nonnegative().default(2000),

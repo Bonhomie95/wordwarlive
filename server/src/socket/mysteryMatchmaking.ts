@@ -29,13 +29,13 @@ interface QueueEntry {
     userId: string;
     socketId: string;
     enqueuedAt: number;
-    /** Randomized 15000–20000ms. After this much wait, drop in a bot. */
+    /** Randomized 8000–10000ms. After this much wait, drop in a bot. */
     botAfterMs: number;
 }
 
 // Same range as classic matchmaking — consistent UX.
-const BOT_AFTER_MS_MIN = 15_000;
-const BOT_AFTER_MS_MAX = 20_000;
+const BOT_AFTER_MS_MIN = 8_000;
+const BOT_AFTER_MS_MAX = 10_000;
 
 class MysteryHub {
     private queue = new Map<string, QueueEntry>();
@@ -94,7 +94,7 @@ class MysteryHub {
             if (!this.queue.has(entry.userId)) continue;
             const waitedMs = now - entry.enqueuedAt;
 
-            // Push status so the UI can show "Searching… 12s / 18s"
+            // Push status so the UI can show "Searching… 6s / 9s"
             io.to(entry.socketId).emit('mystery_queue_status', {
                 state:
                     waitedMs >= entry.botAfterMs

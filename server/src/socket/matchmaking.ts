@@ -47,8 +47,8 @@ export async function resetMatchmakingQueue(): Promise<void> {
 /** Lower / upper bound for the randomized "spawn a bot" timeout, ms. Each
  *  enqueued user gets a value picked uniformly from this range so the bot
  *  appearance feels less mechanical. */
-const BOT_AFTER_MS_MIN = 15_000;
-const BOT_AFTER_MS_MAX = 20_000;
+const BOT_AFTER_MS_MIN = 8_000;
+const BOT_AFTER_MS_MAX = 10_000;
 
 interface QueueMeta {
     userId: string;
@@ -233,14 +233,14 @@ class MatchmakingHub {
                 state:
                     waited >= meta.botAfterMs
                         ? 'finalizing'
-                        : waited >= 10_000
+                        : waited >= 5_000
                         ? 'expanded_search'
                         : 'searching',
                 waitedMs: waited,
             });
 
             // Try to match with an expanded radius.
-            if (waited >= 10_000) {
+            if (waited >= 5_000) {
                 await this.tryMatchNow(
                     io,
                     meta.userId,
