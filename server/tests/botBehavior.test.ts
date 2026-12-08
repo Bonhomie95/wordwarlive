@@ -42,4 +42,7 @@ describe('adaptive opponents', () => {
         expect(generateBotUsername(() => 0.4)).toBe(first);
         expect(random).not.toHaveBeenCalled();
     });
+    it('names pass the same rule as real usernames', () => {
+        for (let i = 0; i < 5000; i++) expect(generateBotUsername()).toMatch(/^[a-z0-9_]{3,16}$/);
+    });
 });

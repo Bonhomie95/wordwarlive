@@ -305,7 +305,7 @@ function bpXpSet(seasonNo: number | null, xp: number): Record<string, unknown> {
 /**
  * Compare two timestamps and return whether they fall on the same calendar
  * day in the player's local timezone. tzOffsetMinutes is the offset east of
- * UTC in minutes (e.g. WAT/Lagos = +60, EST = -300). Falls back to UTC if 0.
+ * UTC in minutes (e.g. UTC+1 = +60, UTC-5 = -300). Falls back to UTC if 0.
  */
 function sameLocalDay(a: Date, b: Date, tzOffsetMinutes: number): boolean {
     const aLocal = new Date(a.getTime() + tzOffsetMinutes * 60_000);

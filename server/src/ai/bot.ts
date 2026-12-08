@@ -288,47 +288,69 @@ async function groqPickGuess(args: BotChoiceArgs): Promise<string> {
 
 // ─── Realistic username generation ──────────────────────────────────────────
 //
-// Bots used to be named `bot-fox-1234` so they were visually obvious. We now
-// generate human-looking usernames using patterns real players pick: first
-// names with numbers, first_last, initials + last name, adjective + noun,
-// and so on. Names cap at 16 chars to fit the same constraint as real users.
+// Bots look like real players from anywhere in the world: first names with
+// numbers, first_last, initial + surname, gamer handles (adjective + noun).
+// Names follow the real-user rule (letters, digits, _; 3–16 chars) so nothing
+// gives a bot away. No single country dominates: keep it that way when adding.
 
 const FIRST_NAMES = [
-    // Anglo
     'alex','sam','jordan','taylor','morgan','jamie','riley','casey','quinn','avery',
     'james','ben','tom','will','jack','dan','ryan','luke','adam','matt','chris','nick',
     'kate','sara','anna','hannah','grace','lily','rose','jade','ella','mae','zoe','ivy',
-    // East Asian
-    'mei','jun','ren','akira','yuki','hana','kenji','sora','hiro','aiko',
-    // South Asian
-    'priya','arjun','rohan','neha','kiran','dev','asha','vikram','riya','aman',
-    // West African
-    'kofi','adeola','chinwe','tunde','amara','obi','nnamdi','funmi','tobi','lola',
-    // Latin / Iberian
-    'mateo','sofia','diego','luna','rafa','elena','pablo','ines','marco','clara',
-    // Slavic
-    'milan','ana','lena','dmitri','ivan','olya','katya','niko','sasha','dasha',
-    // Arabic / MENA
-    'omar','layla','yusuf','farah','rami','nour','ali','zara','khalid','aisha',
+    'emma','olivia','mia','noah','liam','ethan','owen','leo','max','finn','ruby','chloe',
+    'amy','josh','kyle','tyler','megan','holly','ellie','harry','oscar','george','evie','isla',
+    'louis','hugo','lucas','jules','theo','camille','manon','lea','margot','felix','jonas',
+    'lukas','paul','emil','lars','sven','nils','erik','astrid','ingrid','sanne','daan',
+    'elin','anja','timo','jan','mila','marco','luca','giulia','matteo','chiara','paolo',
+    'sofia','enzo','nico','mateo','diego','luna','rafa','elena','pablo','ines','clara',
+    'carlos','javi','lucia','camila','santi','pedro','joao','tiago','bruno','gabi','caio',
+    'ana','valeria','andres','milan','lena','dmitri','ivan','olya','katya','niko','sasha',
+    'dasha','pavel','marek','tomas','kasia','zofia','petra','vera','nina','oleg','igor',
+    'yana','nikos','eleni','yannis','emre','deniz','elif','mert','zeynep','burak',
+    'omar','layla','farah','rami','nour','ali','zara','karim','samir','reza','leila',
+    'nadia','tariq','priya','arjun','rohan','neha','kiran','dev','asha','vikram','riya',
+    'aman','ravi','anil','meera','sanjay','aditi','ishaan','kabir','tara','zain',
+    'mei','jun','ren','akira','yuki','hana','kenji','sora','hiro','aiko','haruto','sakura',
+    'takumi','rin','kaito','minjun','jiwoo','hyun','wei','ming','lin','hao','minh','linh',
+    'anh','bao','mai','arif','putri','budi','sari','miguel','jose','carlo','bea','kai',
 ];
 
 const LAST_FRAGMENTS = [
-    'wright','smith','jones','green','black','white','gray','reed','stone','park',
-    'lake','hill','ford','wood','field','clark','baker','cook','price','hart',
-    'cole','knox','vega','cruz','rios','diaz','silva','rey','mont','sol',
-    'chen','tanaka','khan','patel','singh','okafor','garcia','lopez','nguyen','tran',
+    'wright','smith','jones','green','gray','reed','stone','park','lake','hill','ford',
+    'wood','field','clark','baker','cook','price','hart','cole','knox','brown','miller',
+    'wilson','moore','hall','young','king','scott','adams','carter','parker','murphy',
+    'kelly','walsh','evans','hughes','vega','cruz','rios','diaz','silva','rey','mont',
+    'sol','costa','santos','rocha','lima','alves','reyes','ortiz','ramos','torres',
+    'flores','castro','romero','muller','weber','becker','fischer','novak','ivanov',
+    'petrov','popov','horvat','rossi','russo','conti','ricci','moreau','laurent','dubois',
+    'blanc','martin','jansen','visser','berg','lund','holm','dahl','larsen','nielsen',
+    'yilmaz','kaya','demir','sahin','haddad','nasser','saleh','karimi','rahman','khan',
+    'patel','singh','sharma','gupta','mehta','iyer','kapoor','chen','tanaka','sato',
+    'suzuki','mori','kato','yamada','kim','lee','choi','kang','wang','zhang','liu','zhao',
+    'wong','tan','lim','nguyen','tran','pham','garcia','lopez','bautista',
 ];
 
 const ADJECTIVES = [
     'quiet','quick','calm','brave','fast','sharp','wild','lucky','silver','golden',
     'silent','swift','lone','cosmic','iron','glass','jade','onyx','ruby','steel',
-    'late','early','rough','smooth','clever','bright','dusky','frosty','spry','keen',
+    'late','early','rough','smooth','clever','bright','frosty','spry','keen','amber',
+    'azure','bold','crimson','electric','fierce','gentle','hidden','icy','lunar','mellow',
+    'misty','neon','noble','polar','rapid','rogue','royal','rusty','sleepy','solar',
+    'sonic','stormy','sunny','turbo','velvet','violet','wise','zen','arctic','atomic',
+    'cobalt','coral','hyper','indigo','jolly','mighty','nimble','prime','retro','scarlet',
+    'snowy','stellar','tidal','vivid','witty','epic','chill','cyber','mystic','lucid',
 ];
 
 const NOUNS = [
     'fox','wolf','hawk','crow','owl','tiger','bear','lynx','seal','otter',
     'sky','sun','moon','star','river','flame','frost','tide','dusk','dawn',
     'leaf','reed','pine','oak','peak','crest','ember','spark','wave','shore',
+    'falcon','raven','panda','koala','gecko','viper','cobra','shark','orca','whale',
+    'puma','bison','moose','heron','wren','finch','comet','nova','orbit','pixel',
+    'rocket','quasar','nebula','atlas','echo','ghost','storm','thunder','blaze','cedar',
+    'maple','willow','canyon','glacier','meadow','harbor','summit','delta','cipher','rune',
+    'knight','rook','ace','ninja','pilot','ranger','scout','sage','wizard','bard',
+    'quill','glyph','verse','rhyme','riddle','vowel','lotus','aurora','phoenix','dragon',
 ];
 
 function randInt(lo: number, hi: number): number {
@@ -342,29 +364,20 @@ function randInt(lo: number, hi: number): number {
 export function generateBotUsername(rand: () => number = Math.random): string {
     const pick = <T>(arr: readonly T[]): T => arr[Math.floor(rand() * arr.length)]!;
     const randInt = (lo: number, hi: number): number => Math.floor(lo + rand() * (hi - lo + 1));
+    const letter = (): string => String.fromCharCode(97 + randInt(0, 25));
     const patterns: Array<() => string> = [
-        // alex42, sam283, taylor7
-        () => `${pick(FIRST_NAMES)}${randInt(2, 999)}`,
-        // jamie_wright, sara_park
-        () => `${pick(FIRST_NAMES)}_${pick(LAST_FRAGMENTS)}`,
-        // ben.k, mia.s
-        () => `${pick(FIRST_NAMES)}.${String.fromCharCode(97 + randInt(0, 25))}`,
-        // jwright, mchen
-        () =>
-            `${String.fromCharCode(97 + randInt(0, 25))}${pick(LAST_FRAGMENTS)}`,
-        // jwright92, mchen04
-        () =>
-            `${String.fromCharCode(97 + randInt(0, 25))}${pick(LAST_FRAGMENTS)}${randInt(0, 99)}`,
-        // silentfox, swifthawk
-        () => `${pick(ADJECTIVES)}${pick(NOUNS)}`,
-        // silentfox42
-        () => `${pick(ADJECTIVES)}${pick(NOUNS)}${randInt(2, 99)}`,
-        // alex2002 (year-ish)
-        () => `${pick(FIRST_NAMES)}${randInt(1990, 2009)}`,
-        // first + last, no separator: bencole, miarey
-        () => `${pick(FIRST_NAMES)}${pick(LAST_FRAGMENTS)}`,
-        // x_first: x_alex (gamer-style prefix)
-        () => `x_${pick(FIRST_NAMES)}`,
+        () => `${pick(FIRST_NAMES)}${randInt(2, 999)}`, // mei283
+        () => `${pick(FIRST_NAMES)}_${pick(LAST_FRAGMENTS)}`, // lucas_rossi
+        () => `${pick(FIRST_NAMES)}_${letter()}`, // emre_k
+        () => `${letter()}${pick(LAST_FRAGMENTS)}`, // jkim
+        () => `${letter()}${pick(LAST_FRAGMENTS)}${randInt(0, 99)}`, // mchen04
+        () => `${pick(ADJECTIVES)}${pick(NOUNS)}`, // silentfox
+        () => `${pick(ADJECTIVES)}${pick(NOUNS)}${randInt(2, 99)}`, // neonraven42
+        () => `${pick(ADJECTIVES)}_${pick(NOUNS)}`, // swift_falcon
+        () => `${pick(NOUNS)}${randInt(2, 999)}`, // glyph77
+        () => `${pick(FIRST_NAMES)}${randInt(1990, 2009)}`, // sofia2002
+        () => `${pick(FIRST_NAMES)}${pick(LAST_FRAGMENTS)}`, // benlarsen
+        () => `x_${pick(FIRST_NAMES)}`, // x_yuki
     ];
     const name = pick(patterns)().slice(0, 16);
     return name;
