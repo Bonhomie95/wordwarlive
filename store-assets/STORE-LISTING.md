@@ -110,18 +110,14 @@ Jump in and race your first opponent!
 | App Store icon | `icons/app-store-icon-1024.png` | 1024², **no alpha** | App Store Connect (usually auto-pulled from build) |
 | Play icon | `icons/play-store-icon-512.png` | 512², no alpha | Play Console → Store listing → App icon |
 | Play feature graphic | `feature-graphic/play-feature-graphic-1024x500.png` | 1024×500, no alpha | Play Console → Store listing → Feature graphic |
-| iPhone 6.9" screenshots ×4 | `ios-screenshots-6.9/*-1320x2868.png` | 1320×2868, no alpha | App Store Connect → **iPhone 6.9"** (primary) |
-| iPhone 6.7" screenshots ×4 | `ios-screenshots/*-1290x2796.png` | 1290×2796, no alpha | App Store Connect → iPhone 6.7" (alternate) |
-| iPad 13" screenshots ×4 | `ipad-screenshots/*-2064x2752.png` | 2064×2752, no alpha | App Store Connect → **iPad 13"** |
-| iPad 12.9" screenshots ×4 | `ipad-screenshots-12.9/*-2048x2732.png` | 2048×2732, no alpha | App Store Connect → iPad 12.9" |
-| Android screenshots ×4 | `android-screenshots/*-1080x2160.jpg` | 1080×2160 (2:1), no alpha | Play Console → Phone screenshots |
+| iPhone 6.9" screenshots ×6 | `ios-screenshots-6.9/*-1320x2868.png` | 1320×2868, no alpha | App Store Connect → **iPhone 6.9"** (Apple scales it for smaller iPhones) |
+| iPad 13" screenshots ×6 | `ipad-screenshots/*-2064x2752.png` | 2064×2752, no alpha | App Store Connect → **iPad 13"** (scaled for smaller iPads) |
+| Android screenshots ×6 | `android-screenshots/*-1080x2160.png` | 1080×2160 (2:1), no alpha | Play Console → Phone screenshots |
 
-> Screenshots are high-fidelity design renders that match the shipping UI at the
-> exact required pixel sizes — submission-ready, and swappable for on-device
-> captures later. Full iPhone (6.9" + 6.7"), iPad (13"), and Android sets are
-> included. The iPad set frames the app on a branded backdrop (the app is
-> portrait phone-first). 12.9" iPad (2048×2732) is nearly identical if a slot
-> asks for it — resize any iPad file with `sips -z 2732 2048`.
+> Screenshots are real simulator captures (status bar 09:41) under a caption,
+> built by `_sources/compose_shots.py` from `_sources/captures/{iphone,ipad}/`.
+> Re-capture a screen there and re-run the script to refresh every set.
+> 12.9" iPad (2048×2732), if a slot asks for it: `sips -z 2732 2048 <file>`.
 
 ---
 
@@ -257,7 +253,7 @@ the Kids category (ads + UGC).
 - [ ] Create the in-app products above in App Store Connect and attach them to the first version.
 - [ ] `eas build --profile production --platform ios` → `eas submit`. Set `EXPO_PUBLIC_API_URL` (real https host), `ADMOB_IOS_APP_ID`, `EXPO_PUBLIC_ADMOB_*_IOS_ID`, `EXPO_PUBLIC_GOOGLE_*` in `eas.json` production env or EAS env vars (`.env` is NOT uploaded).
 - [ ] App Store Connect: name, subtitle, promo text, description, keywords, category, **age rating**, App Privacy (table above), Privacy Policy URL (`/legal/privacy`), Support URL/email.
-- [ ] Screenshots: **6.9"** (`ios-screenshots-6.9/`), 6.7" alternate, **iPad 13"** (`ipad-screenshots/`). Test on an iPad simulator once (app is portrait full-screen).
+- [ ] Screenshots: **6.9"** (`ios-screenshots-6.9/`) and **iPad 13"** (`ipad-screenshots/`); remove any older set in other sizes, or those devices keep showing it.
 - [ ] Review notes: "Tap PLAY NOW to play as a guest — no login needed. Purchases can be tested with a sandbox account."
 
 ### Google Play (you)

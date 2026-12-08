@@ -28,7 +28,7 @@ SHOTS = [
 TARGETS = [
     ('ios-screenshots-6.9', (1320, 2868), 'iphone', (170, 100)),
     ('android-screenshots', (1080, 2160), 'iphone', (170, 100)),
-    ('ipad-screenshots-12.9', (2048, 2732), 'ipad', (60, 0)),
+    ('ipad-screenshots', (2064, 2752), 'ipad', (60, 0)),
 ]
 
 
