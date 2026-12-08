@@ -187,7 +187,8 @@ function loadIdentities(): Promise<SyntheticPlayer[]> {
             { ordered: false },
         );
         const stored = await identities().find({}, { projection: { _id: 0, identity: 1 }, sort: { player_index: 1 } }).toArray();
-        return stored.map((r) => r.identity);
+        // Stats stay as first stored; names always come from the current list in bot.ts.
+        return stored.map((r) => ({ ...r.identity, username: syntheticName(r.identity.userId, r.identity.username) }));
     })().catch((err) => {
         identityPromise = null;
         throw err;
@@ -354,7 +355,13 @@ async function readSyntheticLeaderboard(
         .sort(compareStandings);
 }
 export async function persistedDailySolvers(day: string, now = Date.now()) {
-    return (await ensureSyntheticDay(day)).daily.filter((e) => e.solvedAtMs <= now);
+    return (await ensureSyntheticDay(day)).daily
+        .filter((e) => e.solvedAtMs <= now)
+        .map((e) => ({ ...e, username: syntheticName(e.userId, e.username) })); // stored days keep old names
+}
+/** Current name for `synthetic:p:<index>` (the name list changed after launch). */
+function syntheticName(userId: string, fallback: string): string {
+    return population()[Number(userId.split(':').at(-1))]?.username ?? fallback;
 }
 
 // ponytail: 30 s per-process memo. Matchmaking asks every second for every
