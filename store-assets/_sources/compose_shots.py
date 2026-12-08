@@ -16,13 +16,15 @@ GREEN = (61, 220, 151)
 TEXT = (242, 244, 247)
 
 # Order = store order. The first two show in search results.
+# Google Play bans "Top", "Best", "#1", "New" and calls to action in
+# screenshot and video copy, so the lines avoid them.
 SHOTS = [
     ('match', 'Outguess your rival', 'LIVE 1V1 WORD DUELS'),
     ('rankup', 'Climb the ranks', 'FROM STONE TO LEGEND'),
     ('victory', 'Learn a word every match', 'MEANINGS AFTER EVERY GAME'),
-    ('leaderboard', 'Top the leaderboard', 'TOP 100 WIN COINS'),
-    ('daily', 'A new puzzle every day', 'THE DAILY CHALLENGE'),
-    ('home', 'Ranked, Mystery & Friends', 'PLAY YOUR WAY'),
+    ('leaderboard', 'Race up the leaderboard', 'COIN PRIZES EVERY DAY'),
+    ('daily', 'A fresh puzzle every day', 'THE DAILY CHALLENGE'),
+    ('home', 'Ranked, Mystery & Friends', 'THREE WAYS TO PLAY'),
 ]
 # (output folder, canvas size, capture folder, capture rows to drop at top/bottom)
 TARGETS = [
