@@ -164,7 +164,8 @@ Identifiers:
     inherit) were published 2026-12-08 (submission 19).
   - Play promo video (2026-12-09): https://www.youtube.com/watch?v=Bfq8Ypffk2M
     (the owner's YouTube upload of `wordwar-play-1080x1920.mp4`) set on en-US
-    via the API (other languages inherit) → in Google's review → **Publish**.
+    via the API (other languages inherit); approved and **published
+    2026-12-09** (shows on Google Play within about an hour).
   - Support email is support@bonhomieinc.dev everywhere (843965e): Privacy,
     Terms, the server's support and delete-account pages (live now); the
     app's Contact support switches with the next app build.
