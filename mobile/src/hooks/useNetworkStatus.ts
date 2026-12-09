@@ -1,9 +1,11 @@
-// Is the player's own connection the problem? 'offline' comes from the phone
-// (no network, or Android says it has no internet). 'slow' comes from timing a
-// ping on the game socket every 10 s: two slow answers in a row (over 1.5 s)
-// mean a slow link. An unanswered ping only counts once answers were already
-// slow, and a dropped socket clears the notice, so a server outage on a good
-// connection is never blamed on the player.
+// Is the player's own connection the problem? 'offline': the phone has no
+// network, or says the internet is unreachable while our game socket is down
+// too (Android's reachability needs Google's connectivity probe, which some
+// networks block while the internet works). 'slow': a ping on the game socket
+// every 10 s; two slow answers in a row (over 1.5 s) mean a slow link. An
+// unanswered ping only counts once answers were already slow, and a dropped
+// socket clears the notice, so a server outage on a good connection is never
+// blamed on the player.
 
 import { useEffect, useState } from 'react';
 import { AppState } from 'react-native';
@@ -18,13 +20,16 @@ export type NetworkStatus = 'ok' | 'slow' | 'offline';
 export function useNetworkStatus(): NetworkStatus {
     const net = useNetworkState();
     const [slow, setSlow] = useState(false);
+    const [socketUp, setSocketUp] = useState(true);
 
     useEffect(() => {
         let strikes = 0;
         let lastSlow = false;
         const ping = () => {
             const socket = getSocket();
-            if (!socket?.connected || AppState.currentState !== 'active') {
+            const active = AppState.currentState === 'active';
+            if (active) setSocketUp(!!socket?.connected);
+            if (!socket?.connected || !active) {
                 // No fresh evidence (and a dropped socket may be our server): stop blaming the network.
                 strikes = 0;
                 lastSlow = false;
@@ -46,6 +51,6 @@ export function useNetworkStatus(): NetworkStatus {
         return () => clearInterval(timer);
     }, []);
 
-    if (net.isConnected === false || net.isInternetReachable === false) return 'offline';
+    if (net.isConnected === false || (net.isInternetReachable === false && !socketUp)) return 'offline';
     return slow ? 'slow' : 'ok';
 }

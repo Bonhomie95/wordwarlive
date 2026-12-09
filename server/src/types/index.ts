@@ -333,8 +333,7 @@ export type HintAck =
           coinsSpent: number;
           coinsRemaining: number;
           hintCreditsRemaining: number;
-          /** Always false now — only one hint per match, period. Kept for
-           *  client-side compat. */
+          /** Always false now. Kept for client-side compat. */
           freeRemaining: boolean;
           /** Total hints the user has ever taken across all matches.
            *  When 0 → next-ever hint is free. */
