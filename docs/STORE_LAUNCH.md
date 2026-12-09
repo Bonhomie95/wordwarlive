@@ -157,8 +157,7 @@ Identifiers:
   - iOS: version 1.0.9 with the app preview (poster 00:00:15:29) + 6 iPhone
     6.9" + 6 iPad 13" screenshots on en-US (the other 49 languages inherit),
     What's New in 50 languages, releases automatically on approval. Build 36
-    uploaded 2026-12-08 09:21 CST; attach it and submit for review (needs an
-    App Store Connect sign-in in the browser pane).
+    submitted 2026-12-09 06:47 UTC (submission f4358ab9) → Waiting for Review.
   - Android versionCode 29: production track, release notes in 80 languages,
     in Google's review → press **Publish** after approval. The 6 new phone
     screenshots (en-US; other languages inherit) are published (2026-12-08).
