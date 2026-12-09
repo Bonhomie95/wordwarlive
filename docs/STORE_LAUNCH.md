@@ -162,9 +162,20 @@ Identifiers:
     approved 2026-12-08 16:01 UTC, **published 2026-12-09 06:48 UTC**
     (submission 20). The 6 new phone screenshots (en-US; other languages
     inherit) were published 2026-12-08 (submission 19).
-  - **You:** upload `store-assets/video/wordwar-play-1080x1920.mp4` to YouTube
-    (public or unlisted, ads off) and send the link; it becomes the Play
-    promo video.
+  - Play promo video (2026-12-09): https://www.youtube.com/watch?v=Bfq8Ypffk2M
+    (the owner's YouTube upload of `wordwar-play-1080x1920.mp4`) set on en-US
+    via the API (other languages inherit) → in Google's review → **Publish**.
+  - Support email is support@bonhomieinc.dev everywhere (843965e): Privacy,
+    Terms, the server's support and delete-account pages (live now); the
+    app's Contact support switches with the next app build.
+  - Apple age rating: the new Shared Location and Dating and Relationships
+    questions answered No on the 1.0.9 app info (rating stays 4+). Still
+    open: "Contests" (compete for rankings or rewards) is None; answering it
+    makes WordWar 13+ and drops Afghanistan and Morocco — owner's call.
+  - China mainland: selected in availability but never on sale (MISSING_GRN:
+    games need a China game licence). Apple wants a Security Assessment and
+    an AIGC declaration by 2027-01-31 for China; deselecting China mainland
+    makes both moot — owner's call.
 - ✅ 2026-12-07/08 **1.0.8 live on both stores.**
 - 2026-12-07 **1.0.8 submitted to both stores**: lighter welcome screen (big
   gameplay preview, PLAY NOW, Apple full width on iOS, Google | Email), the

@@ -268,7 +268,7 @@ the Kids category (ads + UGC).
 - [ ] Play Console account; upload key / Play App Signing.
 - [ ] `eas build --profile production --platform android` (AAB) → `eas submit`. Same env vars as above (Android ids).
 - [ ] Store listing: icon 512 (`icons/`), feature graphic (`feature-graphic/`), phone screenshots (`android-screenshots/`).
-- [ ] Promo video: upload `video/wordwar-play-1080x1920.mp4` to YouTube, paste its URL in Store listing → Video.
+- [x] Promo video: `video/wordwar-play-1080x1920.mp4` on YouTube (https://www.youtube.com/watch?v=Bfq8Ypffk2M), set on the en-US listing 2026-12-09.
 - [ ] **Content rating** (IARC) questionnaire; **Ads = Yes**; target audience 13+ (not designed for children).
 - [ ] **Data safety** form (table above) + **Delete account URL** = `https://<api-host>/legal/delete-account`; Privacy Policy URL.
 - [ ] Create the in-app products above; a Google Cloud service account with the *Android Publisher* role → server `GOOGLE_PLAY_SERVICE_ACCOUNT_JSON`.
