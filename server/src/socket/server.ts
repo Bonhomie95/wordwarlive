@@ -142,7 +142,10 @@ export function createSocketServer(http: HttpServer): AppIOServer {
 
         // Fail closed per incoming command, including when Redis revocation
         // delivery was unavailable. A connected socket is not permanent auth.
-        socket.use(async (_packet, next) => {
+        socket.use(async (packet, next) => {
+            // The connection ping carries nothing and changes nothing: answer it
+            // without the DB read, so it times only the player's network.
+            if (packet[0] === 'net_ping') return next();
             try {
                 const state = await getSessionState(socket.data.session.userId);
                 if (!state || state.banned || state.tokenVersion !== socket.data.session.tokenVersion) {
