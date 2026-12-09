@@ -2,7 +2,8 @@
 // (no network, or Android says it has no internet). 'slow' comes from timing a
 // ping on the game socket every 10 s: two slow answers in a row (over 1.5 s)
 // mean a slow link. An unanswered ping only counts once answers were already
-// slow, so a server outage on a good connection is never blamed on the player.
+// slow, and a dropped socket clears the notice, so a server outage on a good
+// connection is never blamed on the player.
 
 import { useEffect, useState } from 'react';
 import { AppState } from 'react-native';
@@ -23,7 +24,13 @@ export function useNetworkStatus(): NetworkStatus {
         let lastSlow = false;
         const ping = () => {
             const socket = getSocket();
-            if (!socket?.connected || AppState.currentState !== 'active') return;
+            if (!socket?.connected || AppState.currentState !== 'active') {
+                // No fresh evidence (and a dropped socket may be our server): stop blaming the network.
+                strikes = 0;
+                lastSlow = false;
+                setSlow(false);
+                return;
+            }
             const sentAt = Date.now();
             socket.timeout(5_000).emit('net_ping', (err: Error | null) => {
                 if (err) {
