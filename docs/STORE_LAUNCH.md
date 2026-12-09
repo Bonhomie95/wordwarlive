@@ -158,9 +158,10 @@ Identifiers:
     6.9" + 6 iPad 13" screenshots on en-US (the other 49 languages inherit),
     What's New in 50 languages, releases automatically on approval. Build 36
     submitted 2026-12-09 06:47 UTC (submission f4358ab9) → Waiting for Review.
-  - Android versionCode 29: production track, release notes in 80 languages,
-    in Google's review → press **Publish** after approval. The 6 new phone
-    screenshots (en-US; other languages inherit) are published (2026-12-08).
+  - Android versionCode 29: production track, release notes in 80 languages;
+    approved 2026-12-08 16:01 UTC, **published 2026-12-09 06:48 UTC**
+    (submission 20). The 6 new phone screenshots (en-US; other languages
+    inherit) were published 2026-12-08 (submission 19).
   - **You:** upload `store-assets/video/wordwar-play-1080x1920.mp4` to YouTube
     (public or unlisted, ads off) and send the link; it becomes the Play
     promo video.
