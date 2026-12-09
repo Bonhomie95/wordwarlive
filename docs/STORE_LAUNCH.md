@@ -146,6 +146,41 @@ Identifiers:
   - ✅ **iOS 1.0.7 build 33 live** (32 + iOS keyboard fix for the
     Mystery word fields; released automatically on approval). What's New
     covers 1.0.6 + 1.0.7 in all 78 listings.
+- ⏳ 2026-12-09 **1.0.10 built, held until Sunday 2026-12-13** (owner's
+  word: build both today, send to both stores on Sunday).
+  - App: an "Update required" screen when the server says this version is
+    too old (Update now → the store page); 2 hints for words of 6+ letters
+    (was 8+); Scramble jumbles the rival's board letters for 5 s (visual
+    only, SCRAMBLED badge; was a 1.5 s cover), and Scramble/Lock confirm to
+    the player who used them; a banner when the phone is offline or its
+    connection is slow (game-socket ping over 1.5 s twice in a row);
+    matchmaking radar shows new random initials each search; Contact
+    support uses support@bonhomieinc.dev.
+  - Server (live for every version): `GET /api/app/status` +
+    `MIN_IOS_VERSION` / `MIN_ANDROID_VERSION` (e8bf705); hint cap 2 from 6
+    letters in matches and the daily, Scramble on a computer player delays
+    its next guess 5 s, `net_ping` (59041b5, 9b2fb59).
+  - Built 2026-12-09 from fdbf2fd, **not uploaded anywhere yet**. Files are
+    outside the repo in `/Users/bonhomie/Documents/DEV/mobile/wordwar-builds/1.0.10/`: iOS build 37 `wordwar-1.0.10-37.ipa`
+    (sha256 00722041…7b2a, App Store profile, Bonhomie LLC) and Android
+    versionCode 30 `wordwar-1.0.10-30.aab` (sha256 1f73cc03…278d, upload key
+    E6:14:…:98). What's New in all 78 listings (4adb7a8). Checked in the
+    simulator against a local server: 2 hints on a 6-letter word, a rival's
+    Scramble jumbling typed letters and the hint, the toast for the player
+    who scrambles, and the slow-connection notice (2 s delay proxy).
+  - Sunday, iOS: first check 1.0.9 (build 36). If it is still Waiting for
+    Review, 1.0.10 has to wait for it (or replace it). Upload with
+    `eas submit -p ios --profile production --path /Users/bonhomie/Documents/DEV/mobile/wordwar-builds/1.0.10/wordwar-1.0.10-37.ipa --non-interactive`
+    (1.0.9's build was still processing 20 min after upload; it was ready
+    by the next morning),
+    create version 1.0.10 in App Store Connect, attach the build, paste
+    What's New, submit for review (releases automatically on approval).
+  - Sunday, Android: `node store-assets/localized/release-play.cjs /Users/bonhomie/Documents/DEV/mobile/wordwar-builds/1.0.10/wordwar-1.0.10-30.aab`
+    (production track, What's New from every listing).
+  - Update screen: only apps from 1.0.10 on ask the server, so it can
+    first be used when 1.0.11 ships: once 1.0.11 is live in a store (allow
+    about a day), set `MIN_IOS_VERSION` / `MIN_ANDROID_VERSION` to 1.0.11 on
+    Render and every 1.0.10 app shows the update screen. Empty = off.
 - ⏳ 2026-12-08 **1.0.9: store media + polish.** First store item is now a
   24 s gameplay video of one real ranked match (`store-assets/video/`), and
   every screenshot is a real capture with Play-safe captions. App: glow no
