@@ -146,7 +146,7 @@ accounts/keys.
   **you:** set `APPLE_TEAM_ID`, `APPLE_KEY_ID`, `APPLE_PRIVATE_KEY` on the
   server (Sign in with Apple key from the developer portal).
 - **Support contact:** in-app (Settings → Contact support, login "Forgot
-  password?", suspended screen) → `adeyemibabatundejoseph@gmail.com`
+  password?", suspended screen) → `support@bonhomieinc.dev`
   (override with `EXPO_PUBLIC_SUPPORT_EMAIL` / server `SUPPORT_EMAIL`).
 - **Login services (Apple 4.8):** Google login is offered, so **Sign in with
   Apple is enabled** (`usesAppleSignIn`, entitlement, runtime availability

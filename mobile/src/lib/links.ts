@@ -12,7 +12,7 @@ export const TERMS_URL = process.env.EXPO_PUBLIC_TERMS_URL ?? `${apiUrl}/legal/t
 export const DELETE_ACCOUNT_URL =
     process.env.EXPO_PUBLIC_DELETE_ACCOUNT_URL ?? `${apiUrl}/legal/delete-account`;
 export const SUPPORT_EMAIL =
-    process.env.EXPO_PUBLIC_SUPPORT_EMAIL ?? 'adeyemibabatundejoseph@gmail.com';
+    process.env.EXPO_PUBLIC_SUPPORT_EMAIL ?? 'support@bonhomieinc.dev';
 
 /** Open a legal page in the in-app browser sheet. */
 export function openLegal(url: string): void {

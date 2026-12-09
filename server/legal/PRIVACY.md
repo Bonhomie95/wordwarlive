@@ -1,10 +1,10 @@
 # WordWar — Privacy Policy
 
-_Last updated: 2026-11-20_
+_Last updated: 2026-12-09_
 
 WordWar ("the app", "we") is a real-time word game published by Bonhomie Inc.
 This policy explains what we collect, why, and how to exercise your rights.
-Contact: **adeyemibabatundejoseph@gmail.com**.
+Contact: **support@bonhomieinc.dev**.
 
 ## What we collect
 
@@ -92,4 +92,4 @@ URL, with the date above updated.
 
 ## Contact
 
-**adeyemibabatundejoseph@gmail.com**
+**support@bonhomieinc.dev**

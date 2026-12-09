@@ -1,6 +1,6 @@
 # WordWar — Terms of Service
 
-_Last updated: 2026-11-27_
+_Last updated: 2026-12-09_
 
 These Terms of Service ("Terms") govern your use of the WordWar mobile game
 ("the App"), operated by Bonhomie Inc. ("we", "us"). By creating an account or
@@ -62,7 +62,7 @@ We may update these Terms. Material changes will be surfaced in the App or via
 the stores. Continued use after changes take effect constitutes acceptance.
 
 ## 9. Contact
-Questions about these Terms: **adeyemibabatundejoseph@gmail.com**
+Questions about these Terms: **support@bonhomieinc.dev**
 
 ## 10. Credits
 Word meanings shown after matches are short excerpts from

@@ -58,7 +58,7 @@ const schema = z.object({
     APPLE_PRIVATE_KEY: z.string().optional().default(''),
 
     // Shown on the hosted legal pages and the account-deletion page.
-    SUPPORT_EMAIL: z.string().optional().default('adeyemibabatundejoseph@gmail.com'),
+    SUPPORT_EMAIL: z.string().optional().default('support@bonhomieinc.dev'),
 
     GROQ_API_KEY: z.string().optional().default(''),
     GROQ_MODEL: z.string().default('llama-3.3-70b-versatile'),
