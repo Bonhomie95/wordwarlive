@@ -49,19 +49,24 @@ const PRO_TIPS = [
 // Rolling avatars: a ring of players orbits the radar while a sweep scans,
 // the centre flicks through faces like a slot machine, and on a match the
 // orbit collapses into the centre with a burst.
-const ORBIT = [
-    { color: '#3DDC97', initials: 'AJ' },
-    { color: '#F4B940', initials: 'MK' },
-    { color: '#7CC8FF', initials: 'LU' },
-    { color: '#FF4FCB', initials: 'ZO' },
-    { color: '#A78BFA', initials: 'KE' },
-    { color: '#F97316', initials: 'RI' },
-    { color: '#22D3EE', initials: 'TA' },
-];
+const ORBIT = ['#3DDC97', '#F4B940', '#7CC8FF', '#FF4FCB', '#A78BFA', '#F97316', '#22D3EE'];
 const ORBIT_R = 98;
 
-function OrbitAvatar({ i, rot, reach }: { i: number; rot: SharedValue<number>; reach: SharedValue<number> }) {
-    const a = ORBIT[i]!;
+// Pairs that read badly as someone's initials.
+const BAD_INITIALS = new Set(['FU', 'FK', 'SS', 'KK', 'XX', 'SX', 'WC', 'BJ']);
+
+/** New random initials on every search, all different. */
+function randomInitials(n: number): string[] {
+    const letter = () => String.fromCharCode(65 + Math.floor(Math.random() * 26));
+    const out = new Set<string>();
+    while (out.size < n) {
+        const pair = letter() + letter();
+        if (!BAD_INITIALS.has(pair)) out.add(pair);
+    }
+    return [...out];
+}
+
+function OrbitAvatar({ i, initials, rot, reach }: { i: number; initials: string; rot: SharedValue<number>; reach: SharedValue<number> }) {
     const base = (i / ORBIT.length) * Math.PI * 2;
     const style = useAnimatedStyle(() => {
         const ang = base + (rot.value * Math.PI) / 180;
@@ -75,9 +80,9 @@ function OrbitAvatar({ i, rot, reach }: { i: number; rot: SharedValue<number>; r
         };
     });
     return (
-        <Animated.View style={[styles.orbitAvatar, { backgroundColor: a.color }, style]} pointerEvents="none">
+        <Animated.View style={[styles.orbitAvatar, { backgroundColor: ORBIT[i] }, style]} pointerEvents="none">
             <Text style={styles.orbitText} allowFontScaling={false}>
-                {a.initials}
+                {initials}
             </Text>
         </Animated.View>
     );
@@ -90,6 +95,7 @@ function RollingRadar({ found }: { found: boolean }) {
     const reach = useSharedValue(1);
     const pop = useSharedValue(1);
     const [face, setFace] = useState(0);
+    const [initials] = useState(() => randomInitials(ORBIT.length));
 
     useEffect(() => {
         if (reduced) return;
@@ -115,23 +121,22 @@ function RollingRadar({ found }: { found: boolean }) {
 
     const sweepStyle = useAnimatedStyle(() => ({ transform: [{ rotate: `${sweep.value}deg` }], opacity: reach.value * 0.55 }));
     const coreStyle = useAnimatedStyle(() => ({ transform: [{ scale: pop.value }] }));
-    const f = ORBIT[face]!;
 
     return (
         <>
             <Animated.View style={[styles.sweep, sweepStyle]} pointerEvents="none">
                 <View style={styles.sweepArm} />
             </Animated.View>
-            {ORBIT.map((_, i) => (
-                <OrbitAvatar key={i} i={i} rot={rot} reach={reach} />
+            {initials.map((pair, i) => (
+                <OrbitAvatar key={i} i={i} initials={pair} rot={rot} reach={reach} />
             ))}
             <Animated.View style={[styles.core, glow(found ? colors.warning : colors.primary, found ? 30 : 22, 0.75), coreStyle, found ? { borderColor: colors.warning } : null]}>
                 {found ? (
                     <Ionicons name="flash" size={32} color={colors.warning} />
                 ) : (
-                    <View style={[styles.face, { backgroundColor: f.color }]}>
+                    <View style={[styles.face, { backgroundColor: ORBIT[face] }]}>
                         <Text style={styles.faceText} allowFontScaling={false}>
-                            {f.initials}
+                            {initials[face]}
                         </Text>
                     </View>
                 )}
