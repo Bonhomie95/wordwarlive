@@ -170,9 +170,10 @@ Identifiers:
     Terms, the server's support and delete-account pages (live now); the
     app's Contact support switches with the next app build.
   - Apple age rating: the new Shared Location and Dating and Relationships
-    questions answered No on the 1.0.9 app info (rating stays 4+). Still
-    open: "Contests" (compete for rankings or rewards) is None; answering it
-    makes WordWar 13+ and drops Afghanistan and Morocco — owner's call.
+    questions answered No on the 1.0.9 app info (rating stays 4+).
+    "Contests" (compete for rankings or rewards) stays None by the owner's
+    decision (2026-12-09); answering it would make WordWar 13+ and drop
+    Afghanistan and Morocco.
   - China mainland: was selected in availability but never on sale
     (MISSING_GRN: games need a China game licence). Deselected 2026-12-09 on
     the owner's word, so Apple's China Security Assessment and AIGC
