@@ -199,6 +199,8 @@ type GetFn = () => GameState;
  * After sign-out a fresh socket is created and re-wired.
  */
 let wiredSocket: AppSocket | null = null;
+/** Ends the current Scramble (a new one restarts it). */
+let scrambleTimer: ReturnType<typeof setTimeout> | null = null;
 
 /** Attach every server -> store listener. Idempotent per socket. */
 function wireSocket(sock: AppSocket, set: SetFn, get: GetFn): void {
@@ -303,10 +305,11 @@ function wireSocket(sock: AppSocket, set: SetFn, get: GetFn): void {
     sock.on('connect', () => resume());
     if (sock.connected) resume();
 
-    sock.on('opponent_scramble', () => {
+    sock.on('opponent_scramble', (payload) => {
         playSound('powerUp');
         set({ scrambled: true });
-        setTimeout(() => set({ scrambled: false }), 1500);
+        if (scrambleTimer) clearTimeout(scrambleTimer);
+        scrambleTimer = setTimeout(() => set({ scrambled: false }), payload?.durationMs ?? 1500);
     });
 
     sock.on(

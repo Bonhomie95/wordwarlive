@@ -33,6 +33,7 @@ import { AlertHost, appAlert } from '../src/components/ui/AppAlert';
 import { RewardToastHost } from '../src/components/ui/RewardToast';
 import { LaunchScreen } from '../src/components/ui/LaunchScreen';
 import { UpdateRequired } from '../src/components/ui/UpdateRequired';
+import { NetworkBanner } from '../src/components/ui/NetworkBanner';
 import { useUpdateRequired } from '../src/hooks/useUpdateRequired';
 import { disconnectSocket } from '../src/socket/client';
 
@@ -191,6 +192,7 @@ export default function RootLayout() {
                     {ready && !updateRequired ? <AlertHost /> : null}
                     {ready && !updateRequired ? <RewardToastHost /> : null}
                     {ready && updateRequired ? <UpdateRequired /> : null}
+                    {ready ? <NetworkBanner /> : null}
                     {/* Branded intro over the app while it loads underneath. */}
                     {!launchDone ? (
                         <LaunchScreen ready={ready} fontsReady={fontsLoaded} onDone={onLaunchDone} />

@@ -47,6 +47,18 @@ import { useKeepAwakeWhileFocused } from '../../src/hooks/useKeepAwakeWhileFocus
 
 const HINT_COIN_COST = 50;
 
+/** A shuffle of 0..n-1 where every position moves (n > 1). */
+function derangement(n: number): number[] {
+    for (;;) {
+        const p = Array.from({ length: n }, (_, i) => i);
+        for (let i = n - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [p[i], p[j]] = [p[j]!, p[i]!];
+        }
+        if (n < 2 || p.every((v, i) => v !== i)) return p;
+    }
+}
+
 export default function Match() {
     useKeepAwakeWhileFocused('wordwar-match');
     const router = useRouter();
@@ -137,6 +149,11 @@ export default function Match() {
     }));
 
     const letterStates = useMemo(() => deriveLetterStates(myGuesses), [myGuesses]);
+    // A rival's Scramble: until it wears off, this board shows its letters in
+    // jumbled spots (visual only: guesses still submit as typed).
+    const wordLength = matchFound?.wordLength ?? 0;
+    const perm = useMemo(() => (scrambled ? derangement(wordLength) : null), [scrambled, wordLength]);
+    const [powerToast, setPowerToast] = useState<string | null>(null);
 
     // Player stats modal (tap a player card to open). Must be declared
     // BEFORE the early-return-on-no-matchFound below, or hooks order
@@ -240,6 +257,9 @@ export default function Match() {
         const ack = await activatePowerUp(kind);
         // Inventory changed server-side — refresh so counts update.
         if (ack.ok) refreshMe().catch(() => {});
+        // Durations match the server (SCRAMBLE_MS, LOCK_DURATION_MS).
+        if (ack.ok && kind === 'scramble') setPowerToast("Scrambled! Your rival's board is jumbled for 5 seconds.");
+        if (ack.ok && kind === 'lock') setPowerToast("Locked! Your rival can't use power-ups for 8 seconds.");
         return ack;
     }
 
@@ -269,9 +289,8 @@ export default function Match() {
     const hintCredits = user && 'hintCredits' in user ? user.hintCredits : 0;
     const lifetimeHintsUsed =
         user && 'lifetimeHintsUsed' in user ? user.lifetimeHintsUsed : 0;
-    // Server allows 2 hints for long words (8-10 letters), 1 for shorter.
-    // Mirrors matchHandler.handleHint's hintCap rule.
-    const hintsCap = matchFound.wordLength >= 8 ? 2 : 1;
+    // Mirrors the server's hintCap (game/engine.ts): 2 hints for 6+ letters, else 1.
+    const hintsCap = matchFound.wordLength >= 6 ? 2 : 1;
     const hintsUsedThisMatch = Object.keys(hintsRevealed).length;
     // Hide once the player has used all their hints for this match.
     const hintsHidden = hintsUsedThisMatch >= hintsCap;
@@ -397,18 +416,26 @@ export default function Match() {
             >
                 <Grid
                     wordLength={matchFound.wordLength}
-                    guesses={myGuesses.map((g) => ({ guess: g.guess, tiles: g.tiles }))}
-                    inputCells={inputCells}
-                    inputCursor={inputCursor}
-                    onTilePress={seekCursor}
-                    hintsRevealed={hintsRevealed}
+                    guesses={myGuesses.map((g) => ({
+                        // Letters move, tile colors stay put.
+                        guess: perm ? perm.map((i) => g.guess[i] ?? '').join('') : g.guess,
+                        tiles: g.tiles,
+                    }))}
+                    inputCells={perm ? perm.map((i) => inputCells[i] ?? null) : inputCells}
+                    inputCursor={perm ? perm.indexOf(inputCursor) : inputCursor}
+                    onTilePress={perm ? (d) => seekCursor(perm[d] ?? d) : seekCursor}
+                    hintsRevealed={
+                        perm
+                            ? Object.fromEntries(Object.entries(hintsRevealed).map(([pos, l]) => [perm.indexOf(Number(pos)), l]))
+                            : hintsRevealed
+                    }
                     boardOverride={boardOverride}
                     maxHeight={gridH}
                 />
                 {scrambled ? (
-                    <View style={styles.scrambledOverlay}>
+                    <View style={styles.scrambledBadge} pointerEvents="none">
                         <Text style={styles.scrambledText} allowFontScaling={false}>
-                            SCRAMBLED!
+                            SCRAMBLED
                         </Text>
                     </View>
                 ) : null}
@@ -421,6 +448,10 @@ export default function Match() {
                     variant="error"
                     onDismiss={clearError}
                 />
+            ) : null}
+
+            {powerToast ? (
+                <Toast visible={true} message={powerToast} variant="info" onDismiss={() => setPowerToast(null)} />
             ) : null}
 
             {hintToast ? (
@@ -551,17 +582,22 @@ const styles = makeThemedStyles(() => StyleSheet.create({
         justifyContent: 'center',
         marginBottom: spacing.xs,
     },
-    scrambledOverlay: {
-        ...StyleSheet.absoluteFill,
-        backgroundColor: 'rgba(15,17,21,0.85)',
-        alignItems: 'center',
-        justifyContent: 'center',
+    scrambledBadge: {
+        position: 'absolute',
+        top: -4,
+        alignSelf: 'center',
+        paddingHorizontal: spacing.md,
+        paddingVertical: 2,
+        borderRadius: radius.pill,
+        borderWidth: 1,
+        borderColor: colors.warning,
+        backgroundColor: 'rgba(15,17,21,0.9)',
     },
     scrambledText: {
         color: colors.warning,
-        fontSize: typography.sizes.xl,
+        fontSize: typography.sizes.sm,
         fontWeight: typography.weights.black,
-        letterSpacing: 4,
+        letterSpacing: 3,
     },
     errorText: {
         textAlign: 'center',

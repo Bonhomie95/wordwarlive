@@ -247,8 +247,8 @@ export default function DailyChallengeScreen() {
     const lifetimeHintsUsed =
         user && 'lifetimeHintsUsed' in user ? user.lifetimeHintsUsed : 0;
     const hintsUsed = hintState?.hintsUsed ?? 0;
-    // 1 hint for short words, 2 for very long ones (8+) — server-enforced.
-    const hintsCap = hintState?.hintCap ?? (meta.wordLength >= 8 ? 2 : 1);
+    // 1 hint for 4-5 letter words, 2 for 6+ — server-enforced.
+    const hintsCap = hintState?.hintCap ?? (meta.wordLength >= 6 ? 2 : 1);
 
     return (
         <SafeAreaView style={styles.safe} edges={['top']}>

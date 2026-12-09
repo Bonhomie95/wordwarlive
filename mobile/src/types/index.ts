@@ -260,6 +260,8 @@ export interface RecentMatch {
 // ─── Socket protocol ────────────────────────────────────────────────────────
 
 export interface ClientToServerEvents {
+    /** Answered at once; times the connection for the slow-network notice. */
+    net_ping: (ack: () => void) => void;
     queue_join: () => void;
     queue_leave: () => void;
     guess_submit: (
@@ -315,7 +317,8 @@ export interface ServerToClientEvents {
     match_found: (payload: MatchFound) => void;
     match_start: (payload: MatchStart) => void;
     guess_result: (payload: GuessBroadcast) => void;
-    opponent_scramble: () => void;
+    /** The rival scrambled this board. Servers before 1.0.10 sent no payload. */
+    opponent_scramble: (payload?: { durationMs?: number }) => void;
     powerup_reveal_letter: (payload: { position: number; letter: string }) => void;
     powerup_locked: (payload: { durationMs: number }) => void;
     opponent_emoji: (payload: { emoji: string }) => void;

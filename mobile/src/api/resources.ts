@@ -202,7 +202,7 @@ export interface DailyAttempt {
     coinsAwarded: number;
 }
 /** Server-tracked hint state for today's challenge. Cap is word-length
- *  aware: 1 hint for 4–7 letter words, 2 for 8+ (very long words). */
+ *  aware: 1 hint for 4–5 letter words, 2 for 6+. */
 export interface DailyHintState {
     hintsUsed: number;
     hintCap: number;
