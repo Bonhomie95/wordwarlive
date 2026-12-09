@@ -6,6 +6,12 @@ import { hostname } from 'node:os';
 import 'dotenv/config';
 import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
+import { isVersion } from '../utils/appVersion.js';
+
+const appVersionFloor = z
+    .string()
+    .refine((v) => v === '' || isVersion(v), 'expected a version like 1.0.11, or empty')
+    .default('');
 
 const schema = z.object({
     NODE_ENV: z
@@ -59,6 +65,13 @@ const schema = z.object({
 
     // Shown on the hosted legal pages and the account-deletion page.
     SUPPORT_EMAIL: z.string().optional().default('support@bonhomieinc.dev'),
+
+    // Oldest app version allowed to play, per platform (e.g. 1.0.11). Apps
+    // below it show a blocking "update" screen (apps from 1.0.10 on carry the
+    // check). Empty = no floor. Raise it only once that version is live in
+    // the store, or players are told to install an update they can't get.
+    MIN_IOS_VERSION: appVersionFloor,
+    MIN_ANDROID_VERSION: appVersionFloor,
 
     GROQ_API_KEY: z.string().optional().default(''),
     GROQ_MODEL: z.string().default('llama-3.3-70b-versatile'),

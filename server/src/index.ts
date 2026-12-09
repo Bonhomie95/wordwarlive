@@ -46,6 +46,7 @@ import { blocksRouter } from './routes/blocks.js';
 import { legalRouter } from './routes/legal.js';
 import { boostsRouter } from './routes/boosts.js';
 import { wordsRouter } from './routes/words.js';
+import { updateRequired } from './utils/appVersion.js';
 import { createSocketServer } from './socket/server.js';
 import { matchRegistry } from './socket/matchHandler.js';
 import { resetMatchmakingQueue } from './socket/matchmaking.js';
@@ -134,6 +135,15 @@ async function main() {
     // Broad limiter across the whole API; strict limiter on auth.
     app.use('/api', productEventsRouter);
     app.use('/api', apiLimiter);
+    // Public: the app asks at launch and on foreground whether it's too old.
+    app.get('/api/app/status', (req, res) => {
+        res.json({
+            updateRequired: updateRequired(String(req.query.platform ?? ''), String(req.query.version ?? ''), {
+                ios: env.MIN_IOS_VERSION,
+                android: env.MIN_ANDROID_VERSION,
+            }),
+        });
+    });
     app.use('/api/auth', authLimiter, authRouter);
     app.use('/api', usersRouter);
     app.use('/api', matchesRouter);
