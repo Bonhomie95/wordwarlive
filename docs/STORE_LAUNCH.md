@@ -146,7 +146,27 @@ Identifiers:
   - ✅ **iOS 1.0.7 build 33 live** (32 + iOS keyboard fix for the
     Mystery word fields; released automatically on approval). What's New
     covers 1.0.6 + 1.0.7 in all 78 listings.
-- ⏳ 2026-12-07 **1.0.8 submitted to both stores**: lighter welcome screen (big
+- ⏳ 2026-12-08 **1.0.9: store media + polish.** First store item is now a
+  24 s gameplay video of one real ranked match (`store-assets/video/`), and
+  every screenshot is a real capture with Play-safe captions. App: glow no
+  longer boxed in on iOS, tab screens without the empty band above the tab
+  bar, daily prize strip fits. Server (already live for every version):
+  matchmaking finds a rival in ~10 s, word meanings warmed up before the
+  results screen, computer players' names from around the world. What's New
+  in all 78 listings (0c74597). Built locally (iOS build 36, Android 29).
+  - iOS: version 1.0.9 with the app preview (poster 00:00:15:29) + 6 iPhone
+    6.9" + 6 iPad 13" screenshots on en-US (the other 49 languages inherit),
+    What's New in 50 languages, releases automatically on approval. Build 36
+    uploaded 2026-12-08 09:21 CST; attach it and submit for review (needs an
+    App Store Connect sign-in in the browser pane).
+  - Android versionCode 29: production track, release notes in 80 languages,
+    in Google's review → press **Publish** after approval. The 6 new phone
+    screenshots (en-US; other languages inherit) are published (2026-12-08).
+  - **You:** upload `store-assets/video/wordwar-play-1080x1920.mp4` to YouTube
+    (public or unlisted, ads off) and send the link; it becomes the Play
+    promo video.
+- ✅ 2026-12-07/08 **1.0.8 live on both stores.**
+- 2026-12-07 **1.0.8 submitted to both stores**: lighter welcome screen (big
   gameplay preview, PLAY NOW, Apple full width on iOS, Google | Email), the
   intro greets returning players by name and tags the way in they used last
   ("LAST USED"); one Email button that checks the address first (password
