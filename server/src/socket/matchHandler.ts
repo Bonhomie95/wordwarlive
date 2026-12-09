@@ -14,6 +14,7 @@ import {
     shouldEnd,
     type GuessResult,
     outOfGuesses,
+    hintCap,
 } from '../game/engine.js';
 import { isValidWord, pickRankAwareWord, wordsOfLength } from '../game/words.js';
 import {
@@ -76,6 +77,10 @@ interface ActiveMatch {
     /** Hard-stop timeout at durationMs; cleared on early end. */
     endTimerHandle: NodeJS.Timeout | null;
     botTimerHandle: NodeJS.Timeout | null;
+    /** When the pending bot guess fires (epoch ms), and time a Scramble
+     *  added while the bot was mid-guess, paid by its next think time. */
+    botDueAt?: number;
+    botPenaltyMs?: number;
     /** Reconnect grace timers. When a player drops, we set this; if they
      *  reconnect before it fires we cancel; otherwise we forfeit them. */
     p1GraceTimer: NodeJS.Timeout | null;
@@ -93,6 +98,8 @@ interface ActiveMatch {
  *  back before they forfeit. 60 s catches typical mobile network handovers
  *  (wifi → cellular while leaving a building) and brief app-switches. */
 const RECONNECT_GRACE_MS = 60_000;
+/** How long a Scramble jumbles the rival's board (or holds a bot back). */
+export const SCRAMBLE_MS = 5_000;
 
 interface StartArgs {
     p1SocketId: string;
@@ -529,10 +536,10 @@ export class MatchRegistry {
      *
      * - REVEAL: tell only the requesting player one position+letter that
      *   they haven't yet greened. Consumes 1 from inventory.
-     * - SCRAMBLE: opposing player's tile-typing UI is visually scrambled
-     *   for 1.5s (their typed letters render in random positions).
-     *   Doesn't affect their actual guess submission, just confuses them.
-     *   Consumes 1 from inventory.
+     * - SCRAMBLE: for SCRAMBLE_MS the opposing player's board shows its
+     *   letters in jumbled positions (visual only: their guesses submit as
+     *   typed). A bot opponent loses the same time instead: its next guess
+     *   comes SCRAMBLE_MS later. Consumes 1 from inventory.
      * - LOCK: opposing player can't use powerups for 8 seconds. Server
      *   tracks lock expiry on the match record. Consumes 1.
      *
@@ -606,9 +613,8 @@ export class MatchRegistry {
         }
 
         if (kind === 'scramble') {
-            if (opponentSocketId) {
-                io.to(opponentSocketId).emit('opponent_scramble');
-            }
+            if (isP1 ? match.p2IsBot : match.p1IsBot) this.delayBot(io, match, SCRAMBLE_MS);
+            else if (opponentSocketId) io.to(opponentSocketId).emit('opponent_scramble', { durationMs: SCRAMBLE_MS });
             return { ok: true };
         }
 
@@ -688,15 +694,13 @@ export class MatchRegistry {
         const usedSoFar = isP1 ? match.p1HintsUsed : match.p2HintsUsed;
         const target = isP1 ? match.p1Word : match.p2Word;
 
-        // Hint cap is word-length-aware: short words (4-7) get 1 hint,
-        // long words (8-10) get 2 since they're meaningfully harder to
-        // crack and a single positional reveal is less impactful.
-        const hintCap = target.length >= 8 ? 2 : 1;
-        if (usedSoFar >= hintCap) {
+        // Word-length-aware: 1 hint for 4-5 letters, 2 for 6+ (hintCap).
+        const cap = hintCap(target.length);
+        if (usedSoFar >= cap) {
             return {
                 ok: false,
                 error:
-                    hintCap === 1
+                    cap === 1
                         ? 'You already used your hint for this match.'
                         : `You've used both hints for this match.`,
                 errorCode: 'PER_MATCH_LIMIT',
@@ -957,11 +961,26 @@ export class MatchRegistry {
         const delay = thinkTimeMs(match.botDifficulty ?? 'medium', {
             wordLength: (match.p1IsBot ? match.p1Word : match.p2Word).length,
             guessCount: (match.p1IsBot ? match.p1Guesses : match.p2Guesses).length,
-        });
+        }) + (match.botPenaltyMs ?? 0);
+        match.botPenaltyMs = 0;
+        match.botDueAt = Date.now() + delay;
         match.botTimerHandle = setTimeout(() => this.botStep(io, match), delay);
     }
 
+    /** Scramble against a bot: its pending guess comes `ms` later. If it is
+     *  thinking right now (no timer pending), the next one pays instead. */
+    private delayBot(io: AppIOServer, match: ActiveMatch, ms: number): void {
+        if (!match.botTimerHandle || !match.botDueAt) {
+            match.botPenaltyMs = (match.botPenaltyMs ?? 0) + ms;
+            return;
+        }
+        clearTimeout(match.botTimerHandle);
+        match.botDueAt += ms;
+        match.botTimerHandle = setTimeout(() => this.botStep(io, match), Math.max(0, match.botDueAt - Date.now()));
+    }
+
     private async botStep(io: AppIOServer, match: ActiveMatch): Promise<void> {
+        match.botTimerHandle = null;
         if (match.ended) return;
         try {
             const isP1Bot = match.p1IsBot;

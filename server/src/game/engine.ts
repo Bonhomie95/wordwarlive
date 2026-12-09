@@ -25,6 +25,9 @@ export interface ValidationError {
 /** Maximum guesses per player per match. Matches the brief (6-row grid). */
 export const MAX_GUESSES = 6;
 
+/** Hints allowed per match (and per daily word): 2 for words of 6+ letters, else 1. */
+export const hintCap = (wordLength: number): number => (wordLength >= 6 ? 2 : 1);
+
 /**
  * Score a guess against the target word using standard Wordle/Mastermind
  * rules: every letter is exactly one of correct / misplaced / wrong, and

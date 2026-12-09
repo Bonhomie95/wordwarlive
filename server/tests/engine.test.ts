@@ -7,7 +7,14 @@ import {
     shouldEnd,
     MAX_GUESSES,
     outOfGuesses,
+    hintCap,
 } from '../src/game/engine.js';
+
+describe('hintCap', () => {
+    it('allows 2 hints from 6 letters up, 1 below', () => {
+        expect([4, 5, 6, 7, 8, 10].map(hintCap)).toEqual([1, 1, 2, 2, 2, 2]);
+    });
+});
 
 describe('scoreGuess', () => {
     it('returns all correct for an exact match', () => {

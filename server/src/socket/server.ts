@@ -155,6 +155,10 @@ export function createSocketServer(http: HttpServer): AppIOServer {
         });
         socket.on('error', (err) => logger.warn({ err }, 'Socket command rejected'));
 
+        socket.on('net_ping', (ack) => {
+            if (typeof ack === 'function') ack();
+        });
+
         socket.on('queue_join', () => {
             matchmakingHub.enqueue(io, socket).catch((err) => {
                 logger.error({ err }, 'queue_join failed');

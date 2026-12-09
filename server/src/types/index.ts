@@ -84,6 +84,8 @@ export interface BattlePassReward {
 // ─── Socket.io protocol ────────────────────────────────────────────────────
 
 export interface ClientToServerEvents {
+    /** Answered at once, so the app can time its connection (slow-network notice). */
+    net_ping: (ack: () => void) => void;
     /** Enter the matchmaking queue. */
     queue_join: () => void;
     /** Leave the queue (the user backed out before a match was found). */
@@ -167,8 +169,8 @@ export interface ServerToClientEvents {
     match_start: (payload: MatchStart) => void;
     /** Pushed to BOTH players whenever either submits a guess. */
     guess_result: (payload: GuessBroadcast) => void;
-    /** Push that the opponent's screen got scrambled (visual only). */
-    opponent_scramble: () => void;
+    /** The opponent scrambled this player's board for durationMs (visual only). */
+    opponent_scramble: (payload: { durationMs: number }) => void;
     /** Reveal-powerup result: a single (position, letter) tuple sent only
      *  to the requester. */
     powerup_reveal_letter: (payload: { position: number; letter: string }) => void;

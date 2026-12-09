@@ -14,7 +14,7 @@
 
 import { col, newId, registerIndexes } from '../db/mongo.js';
 import { spendCoins, HINT_COIN_COST } from './coinsService.js';
-import type { GuessResult } from '../game/engine.js';
+import { hintCap, type GuessResult } from '../game/engine.js';
 
 registerIndexes('hint_uses', [
     { key: { id: 1 }, unique: true },
@@ -40,7 +40,7 @@ export interface HintError {
     error:
         | 'NO_POSITIONS_LEFT'   // every position is already greened in their grid
         | 'NOT_AFFORDABLE'      // no credits + insufficient coins
-        | 'PER_MATCH_LIMIT'     // already used their one hint this match
+        | 'PER_MATCH_LIMIT'     // already used every hint this match allows
         | 'NOT_FOUND';
 }
 
@@ -84,7 +84,7 @@ export async function redeemHint(args: RedeemArgs): Promise<HintResult | HintErr
     if (!u) return { ok: false, error: 'NOT_FOUND' };
     const prior = await col<{ position: number }>('hint_uses')
         .find({ match_id: args.matchId, user_id: args.userId }, { projection: { _id: 0, position: 1 } }).toArray();
-    if (prior.length >= (args.target.length >= 8 ? 2 : 1)) return { ok: false, error: 'PER_MATCH_LIMIT' };
+    if (prior.length >= hintCap(args.target.length)) return { ok: false, error: 'PER_MATCH_LIMIT' };
     const pick = pickHintPosition(args.target, args.history, [...(args.excluded ?? []), ...prior.map((h) => h.position)]);
     if (!pick) return { ok: false, error: 'NO_POSITIONS_LEFT' };
     const paidWith = u.lifetime_hints_used === 0 ? 'free' : u.hint_credits > 0 ? 'credit' : 'coins';

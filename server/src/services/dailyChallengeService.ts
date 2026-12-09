@@ -13,7 +13,7 @@ import { persistedDailySolvers } from './syntheticHistory.js';
 import { col, registerIndexes } from '../db/mongo.js';
 import { isValidWord, pickRandomWord } from '../game/words.js';
 import { warmMeaning } from './wordMeaningService.js';
-import { scoreGuess, validateGuess, type GuessResult } from '../game/engine.js';
+import { scoreGuess, validateGuess, hintCap, type GuessResult } from '../game/engine.js';
 import { redeemHint, type HintResult, type HintError } from './hintService.js';
 import { grantCoins } from './coinsService.js';
 import { logger } from '../utils/logger.js';
@@ -239,8 +239,8 @@ export async function submitGuess(
 
 // ─── Hints ──────────────────────────────────────────────────────────────────
 //
-// Same rules as live matches: word-length-aware cap (1 hint for 4-7 letter
-// words, 2 for 8+), paid via the shared waterfall (first-ever free → hint
+// Same rules as live matches: word-length-aware cap (hintCap: 1 hint for 4-5
+// letter words, 2 for 6+), paid via the shared waterfall (first-ever free → hint
 // credits → 50 coins). Audited in hint_uses under a synthetic
 // 'daily:YYYY-MM-DD' key so reveals survive app restarts.
 
@@ -248,9 +248,7 @@ function dailyHintKey(date: string): string {
     return `daily:${date}`;
 }
 
-export function dailyHintCap(wordLength: number): number {
-    return wordLength >= 8 ? 2 : 1;
-}
+export const dailyHintCap = hintCap;
 
 export interface DailyHintState {
     hintsUsed: number;
