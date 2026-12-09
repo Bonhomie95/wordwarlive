@@ -172,10 +172,11 @@ Identifiers:
     questions answered No on the 1.0.9 app info (rating stays 4+). Still
     open: "Contests" (compete for rankings or rewards) is None; answering it
     makes WordWar 13+ and drops Afghanistan and Morocco — owner's call.
-  - China mainland: selected in availability but never on sale (MISSING_GRN:
-    games need a China game licence). Apple wants a Security Assessment and
-    an AIGC declaration by 2027-01-31 for China; deselecting China mainland
-    makes both moot — owner's call.
+  - China mainland: was selected in availability but never on sale
+    (MISSING_GRN: games need a China game licence). Deselected 2026-12-09 on
+    the owner's word, so Apple's China Security Assessment and AIGC
+    declaration (due 2027-01-31) no longer apply. 174 territories remain
+    (Hong Kong, Macau, Taiwan included).
 - ✅ 2026-12-07/08 **1.0.8 live on both stores.**
 - 2026-12-07 **1.0.8 submitted to both stores**: lighter welcome screen (big
   gameplay preview, PLAY NOW, Apple full width on iOS, Google | Email), the
