@@ -32,6 +32,9 @@ import { colors, useThemeStore, type ThemeId } from '../src/theme/colors';
 import { AlertHost, appAlert } from '../src/components/ui/AppAlert';
 import { RewardToastHost } from '../src/components/ui/RewardToast';
 import { LaunchScreen } from '../src/components/ui/LaunchScreen';
+import { UpdateRequired } from '../src/components/ui/UpdateRequired';
+import { useUpdateRequired } from '../src/hooks/useUpdateRequired';
+import { disconnectSocket } from '../src/socket/client';
 
 // The launch intro hides the native splash once it's on screen (seamless
 // hand-over); the timeout is a safety net if that render never happens.
@@ -40,7 +43,7 @@ setTimeout(() => SplashScreen.hideAsync().catch(() => {}), 4000);
 
 const THEME_STORAGE_KEY = 'wordwar.theme';
 
-function useAuthGate() {
+function useAuthGate(blocked: boolean) {
     const router = useRouter();
     const segments = useSegments();
     const hydrated = useAuthStore((s) => s.hydrated);
@@ -48,7 +51,7 @@ function useAuthGate() {
     const suspended = useAuthStore((s) => s.suspended);
 
     useEffect(() => {
-        if (!hydrated) return;
+        if (!hydrated || blocked) return;
         // `segments` is a typed tuple whose length varies with the generated
         // route types; read it as a plain string[] so deeper indices typecheck.
         const segs = segments as readonly string[];
@@ -66,7 +69,7 @@ function useAuthGate() {
         } else if (token && inAuthGroup) {
             router.replace('/(app)');
         }
-    }, [hydrated, token, suspended, segments, router]);
+    }, [hydrated, blocked, token, suspended, segments, router]);
 }
 
 export default function RootLayout() {
@@ -87,6 +90,9 @@ export default function RootLayout() {
     // changes. We never read the bump value — we just want the re-render.
     useThemeStore((s) => s.bump);
     const applyTheme = useThemeStore((s) => s.applyTheme);
+    // When the server says this version is too old, the update screen
+    // replaces the whole app: no screens, popups, socket or push routing.
+    const updateRequired = useUpdateRequired();
 
     useEffect(() => {
         initObservability();
@@ -111,6 +117,10 @@ export default function RootLayout() {
     // the player even when they're idle on the home screen. Also register
     // this device for push so challenges reach a backgrounded app.
     useEffect(() => {
+        if (updateRequired) {
+            disconnectSocket();
+            return;
+        }
         if (token) {
             connectPersistent(token);
             // Silent: registers only if permission is already granted. The
@@ -122,12 +132,13 @@ export default function RootLayout() {
                 if (count > 0) return useAuthStore.getState().refreshMe();
             }).catch(() => {});
         }
-    }, [token, connectPersistent]);
+    }, [token, connectPersistent, updateRequired]);
 
     // Tapping a challenge push routes the player to the app; the server
     // re-sends a still-open invite when the app connects. If none shows up,
     // it lapsed while the app was closed: offer to challenge them back.
     useEffect(() => {
+        if (updateRequired) return;
         const unsub = onNotificationResponse((data) => {
             if (data?.type !== 'friend_challenge') return;
             router.navigate('/(app)');
@@ -151,9 +162,9 @@ export default function RootLayout() {
             }, 5000);
         });
         return unsub;
-    }, [router]);
+    }, [router, updateRequired]);
 
-    useAuthGate();
+    useAuthGate(updateRequired);
 
     const ready = hydrated && fontsLoaded;
     const [launchDone, setLaunchDone] = useState(false);
@@ -165,7 +176,7 @@ export default function RootLayout() {
                 <SafeAreaProvider>
                     <ReducedMotionConfig mode={reducedMotion ? ReduceMotion.Always : ReduceMotion.System} />
                     <StatusBar style="light" />
-                    {ready ? (
+                    {ready && !updateRequired ? (
                         <Stack
                             screenOptions={{
                                 headerShown: false,
@@ -177,8 +188,9 @@ export default function RootLayout() {
                             <Stack.Screen name="(app)" />
                         </Stack>
                     ) : null}
-                    {ready ? <AlertHost /> : null}
-                    {ready ? <RewardToastHost /> : null}
+                    {ready && !updateRequired ? <AlertHost /> : null}
+                    {ready && !updateRequired ? <RewardToastHost /> : null}
+                    {ready && updateRequired ? <UpdateRequired /> : null}
                     {/* Branded intro over the app while it loads underneath. */}
                     {!launchDone ? (
                         <LaunchScreen ready={ready} fontsReady={fontsLoaded} onDone={onLaunchDone} />
