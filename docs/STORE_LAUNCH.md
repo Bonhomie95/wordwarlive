@@ -146,8 +146,9 @@ Identifiers:
   - ✅ **iOS 1.0.7 build 33 live** (32 + iOS keyboard fix for the
     Mystery word fields; released automatically on approval). What's New
     covers 1.0.6 + 1.0.7 in all 78 listings.
-- ⏳ 2026-12-09 **1.0.10 built (iOS 38, Android 31), held until Sunday 2026-12-13** (owner's
-  word: build both today, send to both stores on Sunday).
+- ⏳ 2026-12-10 **1.0.10 in review on both stores (iOS 38, Android 31)**. Built
+  2026-12-09 to be held until Sunday; the owner said to send it the next
+  morning.
   - App: an "Update required" screen when the server says this version is
     too old (Update now → the store page); 2 hints for words of 6+ letters
     (was 8+); Scramble jumbles the rival's board letters for 5 s (visual
@@ -179,15 +180,21 @@ Identifiers:
     match after the connection drops; Android reporting no internet while
     the game socket is up (the false-"offline" case; the emulator can't
     produce it, so that fix is logic only).
-  - Sunday, iOS: first check 1.0.9 (build 36). If it is still Waiting for
-    Review, 1.0.10 has to wait for it (or replace it). Upload with
-    `eas submit -p ios --profile production --path /Users/bonhomie/Documents/DEV/mobile/wordwar-builds/1.0.10/wordwar-1.0.10-38.ipa --non-interactive`
-    (1.0.9's build was still processing 20 min after upload; it was ready
-    by the next morning),
-    create version 1.0.10 in App Store Connect, attach the build, paste
-    What's New, submit for review (releases automatically on approval).
-  - Sunday, Android: `node store-assets/localized/release-play.cjs /Users/bonhomie/Documents/DEV/mobile/wordwar-builds/1.0.10/wordwar-1.0.10-31.aab`
-    (production track, What's New from every listing).
+  - ✅ 2026-12-10 ~06:30Z **submitted to both stores** (owner: "send the
+    latest update to both stores", so not waiting for Sunday). iOS 1.0.9
+    (36) had already been approved and released (Ready for Sale).
+  - iOS: build 38 uploaded with `eas submit` (EAS submission 73ab71fa),
+    VALID within ~5 min. New version 1.0.10
+    (5bc5d302-79a0-4721-88c1-b9b185d37fc9) created through ASC's iris API:
+    it inherited all 50 localizations, the screenshots, the app preview and
+    the App Review details. What's New set in all 50 languages from the
+    listing files @9d9a5ac; review notes unchanged. Review submission
+    339d59e2-c2c8-4fd1-a9b9-5b61eda4bedc → Waiting for Review, releases
+    automatically on approval.
+  - Android: versionCode 31 committed to the production track with
+    `release-play.cjs` (full rollout, notes in 80 languages) → Google
+    review. Publishing is managed: after approval someone presses Publish
+    in Play Console (the browser's Play Console sign-in had expired).
   - Update screen: only apps from 1.0.10 on ask the server, so it can
     first be used when 1.0.11 ships: once 1.0.11 is live in a store (allow
     about a day), set `MIN_IOS_VERSION` / `MIN_ANDROID_VERSION` to 1.0.11 on
