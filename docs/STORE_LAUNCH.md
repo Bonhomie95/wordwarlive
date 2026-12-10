@@ -170,12 +170,15 @@ Identifiers:
     are in `superseded-do-not-upload/`, never uploaded. What's New in all 78
     listings (4adb7a8). Checked in the simulator against a local server: 2
     hints on a 6-letter word, a rival's Scramble jumbling typed letters and
-    the hint, the toast for the player who scrambles, the slow notice in a
-    match (2 s delay proxy). Android 31 itself (universal APK via
+    the hint, the toast for the player who scrambles, the slow notice on the
+    results screen after a match through a 2 s delay proxy (not caught on
+    the match screen itself). Android 31 itself (universal APK via
     bundletool) on an Android 17 emulator: launches, no false "offline" in
     the first 20 s, the offline notice wraps to 2 lines at 360 dp and
     clears ~3 s after the network returns. Not tested: getting back into a
-    match after the connection drops.
+    match after the connection drops; Android reporting no internet while
+    the game socket is up (the false-"offline" case; the emulator can't
+    produce it, so that fix is logic only).
   - Sunday, iOS: first check 1.0.9 (build 36). If it is still Waiting for
     Review, 1.0.10 has to wait for it (or replace it). Upload with
     `eas submit -p ios --profile production --path /Users/bonhomie/Documents/DEV/mobile/wordwar-builds/1.0.10/wordwar-1.0.10-38.ipa --non-interactive`
