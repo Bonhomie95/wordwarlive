@@ -43,16 +43,26 @@ const TIERS: Record<RewardBoard, readonly [number, number][]> = {
 const PAYOUTS_FROM = Date.parse('2026-11-19T00:00:00Z');
 const DAY_MS = 86_400_000;
 
+/** Holiday Double Prizes (the App Store in-app event): every board closing
+ *  after Dec 20 00:00 and by Jan 5 00:00 UTC, i.e. every board played
+ *  Dec 20–Jan 4, pays double. The prize strips show the doubled amounts. */
+const DOUBLE_AFTER = Date.parse('2026-12-20T00:00:00Z');
+const DOUBLE_UNTIL = Date.parse('2027-01-05T00:00:00Z');
+export function prizeMultiplier(endsAt: Date): number {
+    const t = endsAt.getTime();
+    return t > DOUBLE_AFTER && t <= DOUBLE_UNTIL ? 2 : 1;
+}
+
 export function prizeFor(board: RewardBoard, rank: number): number {
     for (const [last, coins] of TIERS[board]) if (rank <= last) return coins;
     return 0;
 }
 
-/** The prize table for the app: [{ from, to, coins }]. */
-export function prizeTable(board: RewardBoard): { from: number; to: number; coins: number }[] {
+/** The prize table for the app: [{ from, to, coins }] for the bucket closing at endsAt. */
+export function prizeTable(board: RewardBoard, endsAt = currentEndsAt(board)): { from: number; to: number; coins: number }[] {
     let from = 1;
     return TIERS[board].map(([to, coins]) => {
-        const row = { from, to, coins };
+        const row = { from, to, coins: coins * prizeMultiplier(endsAt) };
         from = to + 1;
         return row;
     });
@@ -140,7 +150,7 @@ async function payBucket(board: RewardBoard, bucket: string, endsAt: Date): Prom
     // ponytail: one insert per real player; batch with insertMany(ordered:false) if boards reach thousands.
     for (const s of standings) {
         if (!s.real) continue;
-        const coins = prizeFor(board, s.rank);
+        const coins = prizeFor(board, s.rank) * prizeMultiplier(endsAt);
         try {
             await rewards.insertOne({
                 id: newId(), board, bucket, user_id: s.userId, rank: s.rank, coins, label, seen: false, created_at: new Date(),
