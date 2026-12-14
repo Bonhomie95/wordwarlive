@@ -191,8 +191,13 @@ class MysteryHub {
 
             const human = await findUserById(entry.userId);
             if (!human) return;
-            // Matched another way meanwhile: keep their word for next time.
-            if (matchRegistry.isBusy(entry.userId)) return;
+            // Matched another way meanwhile: no bot, and their word stays
+            // unplayed for next time (pairing only looks at queued players).
+            if (matchRegistry.isBusy(entry.userId)) {
+                this.queue.delete(entry.userId);
+                logger.info({ userId: entry.userId }, 'Matched another way before the Mystery bot match; no bot');
+                return;
+            }
 
             // The human races a DIFFERENT random word of the same length —
             // solving their OWN submission would be trivial. We retry a few

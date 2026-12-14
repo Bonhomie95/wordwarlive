@@ -300,10 +300,7 @@ export class MatchRegistry {
             throw new Error('Player already has an active match');
         }
         ids.forEach((id) => this.startingPlayers.add(id));
-        try {
-            for (const id of ids) this.onPlayerMatched.forEach((leaveQueue) => leaveQueue(id));
-            await this.createMatch(io, args);
-        }
+        try { await this.createMatch(io, args); }
         finally { ids.forEach((id) => this.startingPlayers.delete(id)); }
     }
 
@@ -392,6 +389,8 @@ export class MatchRegistry {
             this.byMatchId.delete(match.id);this.byUserId.delete(p1.id);this.byUserId.delete(p2.id);
             throw error;
         }
+        // Only now that the match exists: a refused start must not cost anyone their queue spot.
+        for (const id of [p1.id, p2.id]) this.onPlayerMatched.forEach((leaveQueue) => leaveQueue(id));
         // The results screen shows each answer's meaning: look it up while the match runs.
         for (const w of new Set([p1Word, p2Word])) warmMeaning(w);
         const p1Public: PublicUser = userToPublic(p1);

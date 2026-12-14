@@ -197,16 +197,23 @@ class MatchmakingHub {
                 p2IsBot: false,
             });
         } catch (err) {
-            // One side got into a match another way while we paired them
-            // (friend challenge, private code, Mystery). Put the other one back
-            // in the queue, with its original wait time, instead of dropping it.
-            const free = [myMeta, oppMeta].filter((m) => !matchRegistry.isBusy(m.userId));
-            if (free.length !== 1) throw err;
-            const back = free[0]!;
-            await redis.zadd(QUEUE_KEY, back.rankPoints, back.userId);
-            await redis.set(META_KEY(back.userId), JSON.stringify(back), 'EX', 600);
-            logger.info({ userId: back.userId }, 'Opponent was matched elsewhere; back in the queue');
+            // Refused because one side got into a match another way while we
+            // paired them (friend challenge, private code, Mystery). Put them
+            // back instead of dropping them; anything else is unexpected.
+            if (!matchRegistry.isBusy(myMeta.userId) && !matchRegistry.isBusy(oppMeta.userId)) throw err;
+            await this.putBack(myMeta);
+            await this.putBack(oppMeta);
+            logger.info({ p1: myMeta.userId, p2: oppMeta.userId }, 'Pairing lost a player to another match; requeued');
         }
+    }
+
+    /** Undo taking a player out of the queue for a match that didn't start:
+     *  their entry goes back as it was, unless they are in a live match now.
+     *  If a match they are still starting does go ahead, it takes them out. */
+    private async putBack(m: QueueMeta): Promise<void> {
+        if (matchRegistry.isInMatch(m.userId)) return;
+        await redis.zadd(QUEUE_KEY, m.rankPoints, m.userId);
+        await redis.set(META_KEY(m.userId), JSON.stringify(m), 'EX', 600);
     }
 
     /**
@@ -286,7 +293,12 @@ class MatchmakingHub {
         if (removed === 0) { this.botSpawning.delete(humanMeta.userId); return; }
         await redis.del(META_KEY(humanMeta.userId));
         // Matched another way meanwhile: don't create a bot that can't start.
-        if (matchRegistry.isBusy(humanMeta.userId)) { this.botSpawning.delete(humanMeta.userId); return; }
+        if (matchRegistry.isBusy(humanMeta.userId)) {
+            await this.putBack(humanMeta);
+            this.botSpawning.delete(humanMeta.userId);
+            logger.info({ userId: humanMeta.userId }, 'Matched another way before the bot match; no bot');
+            return;
+        }
 
         // Create a bot user with a fresh realistic username and plausible
         // stats — generated each match so the player doesn't see the same
