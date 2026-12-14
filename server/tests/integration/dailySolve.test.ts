@@ -1,11 +1,12 @@
-// Solving the daily challenge grants coins exactly once. Self-skips
-// without MONGODB_URL. Uses today's real challenge word (read straight from
-// the collection) so nothing about the shared challenge is modified.
+// Solving the daily challenge pays nothing on the spot (prizes come by rank
+// when the day closes) and a day can be solved once. Self-skips without
+// MONGODB_URL. Uses today's real challenge word (read straight from the
+// collection) so nothing about the shared challenge is modified.
 
 import { describe, it, expect, afterAll } from 'vitest';
 import { hasDb, mongo, useDb } from './db.js';
 
-describe.skipIf(!hasDb)('daily solve reward (integration)', () => {
+describe.skipIf(!hasDb)('daily solve (integration)', () => {
     useDb();
     let userId: string | null = null;
 
@@ -16,11 +17,11 @@ describe.skipIf(!hasDb)('daily solve reward (integration)', () => {
         await col('users').deleteOne({ id: userId });
     });
 
-    it('grants DAILY_SOLVE_COINS on solve, refuses a second solve', async () => {
+    it('grants no coins on solve, refuses a second solve', async () => {
         const { col } = await mongo();
         const { createUser } = await import('../../src/services/userService.js');
         const { getCoinBalance } = await import('../../src/services/coinsService.js');
-        const { getOrCreateTodaysChallenge, submitGuess, getMyAttempt, DAILY_SOLVE_COINS } =
+        const { getOrCreateTodaysChallenge, submitGuess, getMyAttempt } =
             await import('../../src/services/dailyChallengeService.js');
         const { loadWordBank } = await import('../../src/game/words.js');
         await loadWordBank();
@@ -41,13 +42,13 @@ describe.skipIf(!hasDb)('daily solve reward (integration)', () => {
         expect(r.ok).toBe(true);
         if (!r.ok) return;
         expect(r.solved).toBe(true);
-        expect(r.coinsAwarded).toBe(DAILY_SOLVE_COINS);
-        expect(await getCoinBalance(u.id)).toBe(before + DAILY_SOLVE_COINS);
-        expect((await getMyAttempt(u.id))?.coinsAwarded).toBe(DAILY_SOLVE_COINS);
+        expect(r.coinsAwarded).toBe(0); // apps up to 1.0.12 show coins only when above 0
+        expect(await getCoinBalance(u.id)).toBe(before);
+        expect((await getMyAttempt(u.id))?.coinsAwarded).toBe(0);
 
         const again = await submitGuess(u.id, word);
         expect(again.ok).toBe(false);
         if (!again.ok) expect(again.errorCode).toBe('ALREADY_SOLVED');
-        expect(await getCoinBalance(u.id)).toBe(before + DAILY_SOLVE_COINS);
+        expect(await getCoinBalance(u.id)).toBe(before);
     });
 });

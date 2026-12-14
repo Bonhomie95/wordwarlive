@@ -15,8 +15,6 @@ import { isValidWord, pickRandomWord } from '../game/words.js';
 import { warmMeaning } from './wordMeaningService.js';
 import { scoreGuess, validateGuess, hintCap, type GuessResult } from '../game/engine.js';
 import { redeemHint, type HintResult, type HintError } from './hintService.js';
-import { grantCoins } from './coinsService.js';
-import { logger } from '../utils/logger.js';
 
 registerIndexes('daily_challenges', [{ key: { challenge_date: 1 }, unique: true }]);
 registerIndexes('daily_challenge_attempts', [
@@ -26,8 +24,8 @@ registerIndexes('daily_challenge_attempts', [
 ]);
 registerIndexes('hint_uses', [{ key: { match_id: 1, user_id: 1 } }]);
 
-/** Coins for solving the day's word. Once per day; a hint costs 50. */
-export const DAILY_SOLVE_COINS = 15;
+// Solving pays nothing on the spot: when the day closes, the top 100 win a
+// prize by rank, claimed on the Daily screen (leaderboardRewardsService).
 
 export interface DailyChallenge {
     challengeDate: string; // YYYY-MM-DD
@@ -40,6 +38,8 @@ export interface DailyAttempt {
     guessCount: number;
     durationMs: number;
     startedAt: number;
+    /** Solve coins from before prizes moved to the day's close; 0 since. Apps
+     *  up to 1.0.12 show it only when above 0. */
     coinsAwarded: number;
 }
 
@@ -194,7 +194,7 @@ export async function submitGuess(
 
     // The `solved: false` filter makes a racing second solve a no-op: the
     // upsert then tries to insert a duplicate (challenge_date, user_id) and
-    // fails with 11000, so the coin grant below can only happen once per day.
+    // fails with 11000, so a day is solved once.
     const attempts = col<AttemptDoc>('daily_challenge_attempts');
     try {
         await attempts.updateOne(
@@ -205,7 +205,6 @@ export async function submitGuess(
                     solved,
                     guess_count: newGuesses.length,
                     duration_ms: durationMs,
-                    coins_awarded: solved ? DAILY_SOLVE_COINS : 0,
                 },
                 $setOnInsert: { challenge_date: date, user_id: userId, created_at: new Date(startedAt) },
             },
@@ -220,21 +219,9 @@ export async function submitGuess(
         };
     }
 
-    let coinsAwarded = 0;
-    if (solved) {
-        standingsMemo = null; // the solver should see themselves on the board right away
-        try {
-            await grantCoins({ userId, amount: DAILY_SOLVE_COINS, source: 'daily_solve', metadata: { date } });
-            coinsAwarded = DAILY_SOLVE_COINS;
-        } catch (err) {
-            logger.error({ err, userId, date }, 'daily solve coin grant failed');
-            await attempts
-                .updateOne({ challenge_date: date, user_id: userId }, { $set: { coins_awarded: 0 } })
-                .catch(() => {});
-        }
-    }
+    if (solved) standingsMemo = null; // the solver should see themselves on the board right away
 
-    return { ok: true, tiles, solved, guessCount: newGuesses.length, coinsAwarded };
+    return { ok: true, tiles, solved, guessCount: newGuesses.length, coinsAwarded: 0 };
 }
 
 // ─── Hints ──────────────────────────────────────────────────────────────────

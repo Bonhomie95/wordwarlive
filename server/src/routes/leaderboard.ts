@@ -5,6 +5,8 @@
 // 100 win when the bucket closes (none for all_time).
 //
 // GET  /api/rewards/pending   leaderboard prizes the player hasn't seen yet
+//                             (?dailyClaim=1: the app claims Daily Challenge
+//                             prizes on the Daily screen, so leave them out)
 // POST /api/rewards/seen      { ids: string[] } — dismissed in the app
 // GET  /api/leaderboard/player/:userId  one player's place on each board
 
@@ -12,6 +14,7 @@ import { Router } from 'express';
 import { z } from 'zod';
 import { requireAuth } from '../auth/middleware.js';
 import {
+    claimDailyPrizes,
     currentEndsAt,
     markRewardsSeen,
     pendingRewards,
@@ -79,7 +82,12 @@ leaderboardRouter.get('/leaderboard', requireAuth, async (req, res) => {
 });
 
 leaderboardRouter.get('/rewards/pending', requireAuth, async (req, res) => {
-    res.json({ rewards: await pendingRewards(req.session!.userId) });
+    const userId = req.session!.userId;
+    const claimsOnDailyScreen = req.query.dailyClaim === '1';
+    // Apps up to 1.0.12 can't claim: pay their Daily Challenge prizes now and
+    // list them (still unseen) in the popup, as before.
+    if (!claimsOnDailyScreen) await claimDailyPrizes(userId, false);
+    res.json({ rewards: await pendingRewards(userId, !claimsOnDailyScreen) });
 });
 
 const seenSchema = z.object({ ids: z.array(z.string().max(64)).max(50) });

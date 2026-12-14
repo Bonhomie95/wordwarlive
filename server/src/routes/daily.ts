@@ -1,10 +1,12 @@
 // Daily challenge endpoints.
 //
-//   GET  /api/daily        — today's metadata + my attempt
-//   POST /api/daily/guess  — submit a guess
-//   GET  /api/daily/board  — today's leaderboard
+//   GET  /api/daily          — today's metadata + my attempt (starts today's clock)
+//   POST /api/daily/guess    — submit a guess
+//   GET  /api/daily/board    — today's leaderboard
+//   GET  /api/daily/results  — closed days' prizes to claim + unseen misses
+//   POST /api/daily/claim    — pay every unclaimed prize; returns what it paid
 
-import { currentEndsAt, prizeTable } from '../services/leaderboardRewardsService.js';
+import { claimDailyPrizes, currentEndsAt, dailyResults, prizeTable } from '../services/leaderboardRewardsService.js';
 import { Router } from 'express';
 import { requireAuth } from '../auth/middleware.js';
 import {
@@ -54,6 +56,15 @@ dailyRouter.post('/daily/guess', requireAuth, async (req, res) => {
             .json(result);
     }
     res.json(result);
+});
+
+// Separate from GET /daily so claiming before play doesn't count toward solve time.
+dailyRouter.get('/daily/results', requireAuth, async (req, res) => {
+    res.json({ rewards: await dailyResults(req.session!.userId) });
+});
+
+dailyRouter.post('/daily/claim', requireAuth, async (req, res) => {
+    res.json({ rewards: await claimDailyPrizes(req.session!.userId, true) });
 });
 
 dailyRouter.get('/daily/board', requireAuth, async (req, res) => {

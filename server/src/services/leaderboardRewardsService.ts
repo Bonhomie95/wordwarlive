@@ -9,6 +9,11 @@
 // notifies twice. leaderboard_payouts marks a closed bucket as handled. Each
 // player gets one push per payout run and, in the app, a popup listing unseen
 // results (GET /api/rewards/pending).
+//
+// Daily Challenge prizes are not granted at close: they are stored with
+// claimed: false and paid when the player claims them on the Daily screen
+// (POST /api/daily/claim), or, for apps up to 1.0.12 that can't claim, when
+// they open the app (GET /api/rewards/pending without ?dailyClaim=1).
 
 import { col, newId, registerIndexes } from '../db/mongo.js';
 import { grantCoins } from './coinsService.js';
@@ -113,6 +118,9 @@ interface RewardDoc {
     label: string;
     seen: boolean;
     created_at: Date;
+    /** Only on Daily Challenge prizes from 2026-12 on; older docs were paid at close. */
+    claimed?: boolean;
+    claimed_at?: Date;
 }
 
 interface Notice {
@@ -124,7 +132,7 @@ interface Notice {
 
 /** Pay one closed bucket. Safe to call again: claims the run, skips players
  *  already handled. Returns the results created by this call. */
-async function payBucket(board: RewardBoard, bucket: string, endsAt: Date): Promise<Notice[]> {
+export async function payBucket(board: RewardBoard, bucket: string, endsAt: Date): Promise<Notice[]> {
     const runs = col<{ id: string; done: boolean; started_at: Date }>('leaderboard_payouts');
     const id = `${board}:${bucket}`;
     try {
@@ -151,16 +159,18 @@ async function payBucket(board: RewardBoard, bucket: string, endsAt: Date): Prom
     for (const s of standings) {
         if (!s.real) continue;
         const coins = prizeFor(board, s.rank) * prizeMultiplier(endsAt);
+        const toClaim = board === 'daily_challenge' && coins > 0; // paid by claimDailyPrizes
         try {
             await rewards.insertOne({
                 id: newId(), board, bucket, user_id: s.userId, rank: s.rank, coins, label, seen: false, created_at: new Date(),
+                ...(toClaim ? { claimed: false } : {}),
             });
         } catch (err) {
             if ((err as { code?: number }).code === 11000) continue; // paid on an earlier run
             throw err;
         }
         // ponytail: a crash between the insert and the grant drops that one prize; add a granted flag if it ever matters.
-        if (coins) {
+        if (coins && !toClaim) {
             await grantCoins({ userId: s.userId, amount: coins, source: 'leaderboard_reward', metadata: { board, bucket, rank: s.rank } });
         }
         notices.push({ userId: s.userId, rank: s.rank, coins, label });
@@ -230,11 +240,51 @@ export function startLeaderboardPayouts(): void {
     setInterval(tick, 10 * 60_000).unref();
 }
 
-export async function pendingRewards(userId: string) {
+const toReward = (r: RewardDoc) => ({ id: r.id, board: r.board, rank: r.rank, coins: r.coins, label: r.label, createdAt: r.created_at.toISOString() });
+
+/** Unseen results for the welcome-back popup. Apps that claim Daily Challenge
+ *  prizes on the Daily screen leave those out. */
+export async function pendingRewards(userId: string, withDailyChallenge = true) {
     const rows = await col<RewardDoc>('leaderboard_rewards')
-        .find({ user_id: userId, seen: false }, { projection: { _id: 0 }, sort: { created_at: -1 }, limit: 20 })
+        .find(
+            { user_id: userId, seen: false, ...(withDailyChallenge ? {} : { board: { $ne: 'daily_challenge' as const } }) },
+            { projection: { _id: 0 }, sort: { created_at: -1 }, limit: 20 }
+        )
         .toArray();
-    return rows.map((r) => ({ id: r.id, board: r.board, rank: r.rank, coins: r.coins, label: r.label, createdAt: r.created_at.toISOString() }));
+    return rows.map(toReward);
+}
+
+/** What the Daily screen shows before play: prizes to claim and misses not seen yet. */
+export async function dailyResults(userId: string) {
+    const rows = await col<RewardDoc>('leaderboard_rewards')
+        .find(
+            { user_id: userId, board: 'daily_challenge', $or: [{ claimed: false }, { coins: 0, seen: false }] },
+            { projection: { _id: 0 }, sort: { created_at: -1 }, limit: 20 }
+        )
+        .toArray();
+    return rows.map(toReward);
+}
+
+/** Pay the player's unclaimed Daily Challenge prizes. Each is flipped to
+ *  claimed before its coins are granted, so a double tap, a second device or
+ *  a retry never pays twice. `seen` keeps prizes claimed on the Daily screen
+ *  out of an older app's popup. Returns what this call paid. */
+export async function claimDailyPrizes(userId: string, seen: boolean) {
+    const rewards = col<RewardDoc>('leaderboard_rewards');
+    // `claimed: false` never matches older docs, which have no such field and were paid at close.
+    const open = await rewards.find({ user_id: userId, claimed: false }, { projection: { _id: 0 } }).toArray();
+    const paid: RewardDoc[] = [];
+    for (const r of open) {
+        const flipped = await rewards.findOneAndUpdate(
+            { id: r.id, user_id: userId, claimed: false },
+            { $set: { claimed: true, claimed_at: new Date(), ...(seen ? { seen: true } : {}) } }
+        );
+        if (!flipped) continue; // claimed by a parallel call
+        // ponytail: a crash between the flip and the grant drops that prize, as in payBucket.
+        await grantCoins({ userId, amount: r.coins, source: 'leaderboard_reward', metadata: { board: r.board, bucket: r.bucket, rank: r.rank } });
+        paid.push(r);
+    }
+    return paid.map(toReward);
 }
 
 export async function markRewardsSeen(userId: string, ids: string[]): Promise<void> {
