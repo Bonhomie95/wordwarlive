@@ -34,7 +34,7 @@ import { useAuthStore } from '../../src/store/authStore';
 import { showInterstitial } from '../../src/ads';
 import { PassProgress } from '../../src/components/ui/PassProgress';
 import { WordMeaning } from '../../src/components/ui/WordMeaning';
-import { maybeAskForReview } from '../../src/lib/reviewPrompt';
+import { maybeAskForReview, recordWin } from '../../src/lib/reviewPrompt';
 import { buildMatchShareMessage, shareText } from '../../src/share/shareResult';
 import type { MatchOver } from '../../src/types/index';
 import {
@@ -154,6 +154,8 @@ export default function PostGame() {
         // The video was preloaded during the match; if it isn't ready the
         // break is skipped and retried after the next game.
         const adsRemoved = user && 'ads' in user ? user.ads.removed : false;
+        // Every win counts toward the rating prompt, even one followed by an ad.
+        if (matchOver.result === 'win') void recordWin();
         if (!adsRemoved && shouldShowInterstitial()) {
             // Small delay so the user sees their result first.
             setTimeout(() => {

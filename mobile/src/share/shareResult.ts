@@ -6,6 +6,7 @@
 import { Share } from 'react-native';
 import type { Tile } from '../types/index';
 import { apiUrl } from '../api/client';
+import { invitesApi } from '../api/resources';
 import { track } from '../observability';
 
 /** Install link appended to every share: the server sends iPhones to the
@@ -119,13 +120,31 @@ export function buildLeaderboardShareMessage(args: LeaderboardShareArgs): string
     return [`WordWar 🏆 I finished #${args.rank.toLocaleString()} on ${args.board}${prize}!`, `Can you beat me? ${STORE_LINK}`].join('\n');
 }
 
+/** The Friends screen's invite share. */
+export function buildInviteMessage(code: string, reward: number): string {
+    return [
+        `Play me on WordWar, live 1v1 word duels! ${STORE_LINK}`,
+        `New player? Enter my invite code ${code} in Friends and we both get ${reward} coins.`,
+    ].join('\n');
+}
+
+/** The player's invite line, added to every other share. Skipped when it
+ *  doesn't arrive within 1.5 s, so the share sheet is never held up. */
+async function inviteLine(): Promise<string | null> {
+    const timeout = new Promise<null>((resolve) => setTimeout(() => resolve(null), 1500));
+    const invite = await Promise.race([invitesApi.me(), timeout]).catch(() => null);
+    return invite && `New to WordWar? Enter my invite code ${invite.code} in Friends for ${invite.reward} bonus coins.`;
+}
+
 /** Open the native share sheet. Resolves once dismissed; errors swallowed
  *  (a cancelled share is not an error worth surfacing). `source` is recorded
- *  as a share_tap event. */
+ *  as a share_tap event. Adds the player's invite code unless the message is
+ *  the invite itself. */
 export async function shareText(message: string, source?: string): Promise<void> {
     if (source) track('share_tap', { offer: source });
+    const invite = source === 'invite' ? null : await inviteLine();
     try {
-        await Share.share({ message });
+        await Share.share({ message: invite ? `${message}\n${invite}` : message });
     } catch {
         // User cancelled or share sheet unavailable — nothing to do.
     }

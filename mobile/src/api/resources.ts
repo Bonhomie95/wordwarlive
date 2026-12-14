@@ -335,6 +335,26 @@ export const friendsApi = {
         }),
 };
 
+/** Invite reward: the player's permanent code and where they stand. */
+export interface MyInvite {
+    code: string;
+    reward: number;
+    rewarded: number;
+    cap: number;
+    /** May still enter a friend's code (first week, none entered yet). */
+    canRedeem: boolean;
+}
+
+export const invitesApi = {
+    me: () => apiRequest<MyInvite>('/api/invites/me'),
+    /** Throws ApiError with the server's reason when the code can't be used. */
+    redeem: (code: string) =>
+        apiRequest<{ ok: true; friendUsername: string }>('/api/invites/redeem', {
+            method: 'POST',
+            body: { code },
+        }),
+};
+
 export interface ReplayMeta {
     matchId: string;
     mode: string;

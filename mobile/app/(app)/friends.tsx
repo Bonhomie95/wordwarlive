@@ -3,6 +3,9 @@
 // - Tap an online friend to CHALLENGE them to a live match
 // - Play with a friend by code: generate + share a code; when they enter it the
 //   match starts for both of you and you become friends
+// - Invite friends: your permanent 8-character invite code. A new player who
+//   enters it (in the same field as match codes, which have 6) becomes your
+//   friend, and their next match pays you both coins (server: inviteService)
 //
 // Live challenge flow: tapping an online friend fires a real-time invite.
 // They get a prompt instantly; if they accept, both players drop straight
@@ -24,7 +27,8 @@ import { Pressable } from '../../src/components/ui/Pressable';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
-import { friendsApi, type FriendInfo } from '../../src/api/resources';
+import { friendsApi, invitesApi, type FriendInfo, type MyInvite } from '../../src/api/resources';
+import { buildInviteMessage, shareText } from '../../src/share/shareResult';
 import { registerForPush } from '../../src/lib/notifications';
 import { Button } from '../../src/components/ui/Button';
 import { RankBadge } from '../../src/components/ui/RankBadge';
@@ -39,6 +43,7 @@ export default function FriendsScreen() {
     const [friends, setFriends] = useState<FriendInfo[]>([]);
     const [redeemCode, setRedeemCode] = useState('');
     const [myCode, setMyCode] = useState<string | null>(null);
+    const [invite, setInvite] = useState<MyInvite | null>(null);
     const [busy, setBusy] = useState(false);
     const [challenging, setChallenging] = useState(false);
 
@@ -54,6 +59,7 @@ export default function FriendsScreen() {
         } catch {
             // soft fail
         }
+        invitesApi.me().then(setInvite).catch(() => {});
     }, []);
 
     useFocusEffect(
@@ -88,9 +94,32 @@ export default function FriendsScreen() {
         }
     }
 
+    async function onShareInvite() {
+        if (invite) await shareText(buildInviteMessage(invite.code, invite.reward), 'invite');
+    }
+
+    /** 8 characters: a friend's invite code (match codes have 6). */
+    async function onRedeemInvite(code: string) {
+        setBusy(true);
+        try {
+            const r = await invitesApi.redeem(code);
+            setRedeemCode('');
+            load();
+            appAlert(
+                'Invite accepted',
+                `You and ${r.friendUsername} are now friends. Play your next match and you both get ${invite?.reward ?? 100} coins.`
+            );
+        } catch (err) {
+            appAlert('Could not use that code', err instanceof Error ? err.message : 'Try again.');
+        } finally {
+            setBusy(false);
+        }
+    }
+
     async function onJoin() {
         const code = redeemCode.trim().toUpperCase();
         if (!code) return;
+        if (code.length === 8) return onRedeemInvite(code);
         setBusy(true);
         try {
             const r = await joinPrivateMatch(code);
@@ -156,7 +185,12 @@ export default function FriendsScreen() {
 
     return (
         <SafeAreaView style={styles.safe} edges={['top']}>
-            <ScrollView contentContainerStyle={styles.scroll}>
+            {/* Keeps the code field above the keyboard (the invite card pushed it down). */}
+            <ScrollView
+                contentContainerStyle={styles.scroll}
+                automaticallyAdjustKeyboardInsets
+                keyboardShouldPersistTaps="handled"
+            >
                 <View style={styles.header}>
                     <Pressable
                         onPress={() => router.back()}
@@ -171,6 +205,24 @@ export default function FriendsScreen() {
                         Friends
                     </Text>
                 </View>
+
+                {/* Invite friends */}
+                {invite && (
+                    <View style={styles.card}>
+                        <Text style={styles.cardLabel} allowFontScaling={false}>
+                            INVITE FRIENDS
+                        </Text>
+                        <Text style={styles.codeText} allowFontScaling={false} selectable>
+                            {invite.code}
+                        </Text>
+                        <Text style={styles.hint} allowFontScaling={false}>
+                            {invite.rewarded < invite.cap
+                                ? `When a new player enters your invite code and plays a match, you both get ${invite.reward} coins. ${invite.rewarded} of ${invite.cap} friends so far.`
+                                : `New players who enter your invite code still get ${invite.reward} coins. You've had the bonus for all ${invite.cap} friends.`}
+                        </Text>
+                        <Button label="SHARE INVITE" onPress={onShareInvite} icon="share-social" />
+                    </View>
+                )}
 
                 {/* Play with a friend */}
                 <View style={styles.card}>
@@ -205,19 +257,25 @@ export default function FriendsScreen() {
                     <Text style={styles.cardLabel} allowFontScaling={false}>
                         JOIN A FRIEND
                     </Text>
+                    {invite?.canRedeem && (
+                        <Text style={styles.hint} allowFontScaling={false}>
+                            New here? Enter a friend&apos;s 8-character invite code and you both
+                            get {invite.reward} coins after your next match.
+                        </Text>
+                    )}
                     <TextInput
                         value={redeemCode}
                         onChangeText={setRedeemCode}
-                        placeholder="Enter their code"
+                        placeholder="Match or invite code"
                         placeholderTextColor={colors.textMuted}
                         style={styles.input}
                         autoCapitalize="characters"
                         autoCorrect={false}
                         maxLength={8}
-                        accessibilityLabel="Friend's match code"
+                        accessibilityLabel="Friend's match or invite code"
                     />
                     <Button
-                        label="JOIN MATCH"
+                        label={redeemCode.trim().length === 8 ? 'USE INVITE CODE' : 'JOIN MATCH'}
                         onPress={onJoin}
                         busy={busy}
                         disabled={redeemCode.trim().length < 4}
