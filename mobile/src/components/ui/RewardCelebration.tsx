@@ -2,8 +2,10 @@
 // a gold, silver or bronze trophy for 1st–3rd, a medal for the top 10, a
 // star for the top 100, with a coin burst sized to the placing and the
 // coins counting up. A player who missed the prizes sees how close they were.
+// With onClaim (Daily Challenge prizes) it shows the prize with a Claim button
+// first, and the coins burst and count up once the server has paid them.
 
-import React, { useEffect, useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Modal, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import Animated, {
@@ -41,7 +43,7 @@ function lookFor(r: LeaderboardReward): Look {
     return { icon: 'star', color: colors.warning, title: 'TOP 100!', coins: 6 };
 }
 
-function line(r: LeaderboardReward): string {
+export function rewardLine(r: LeaderboardReward): string {
     const rank = r.rank.toLocaleString();
     if (r.coins) return `+${r.coins} coins · #${rank} on ${r.label}`;
     const gap = gapFor(r);
@@ -69,8 +71,20 @@ const Coin: React.FC<{ angle: number; dist: number; delayMs: number }> = ({ angl
     );
 };
 
-export const RewardCelebration: React.FC<{ rewards: LeaderboardReward[]; onDone: () => void }> = ({ rewards, onDone }) => {
+export const RewardCelebration: React.FC<{
+    rewards: LeaderboardReward[];
+    onDone: () => void;
+    /** Pays the prizes; resolves true once they're paid. */
+    onClaim?: () => Promise<boolean>;
+}> = ({ rewards, onDone, onClaim }) => {
     const reduced = useReducedMotion();
+    const [claimed, setClaimed] = useState(!onClaim);
+    const [claiming, setClaiming] = useState(false);
+    async function claim() {
+        setClaiming(true);
+        if (await onClaim!()) setClaimed(true);
+        setClaiming(false);
+    }
     // Lead with the biggest prize (then the best placing); a miss only if nothing paid.
     const ordered = useMemo(
         () => [...rewards].sort((a, b) => b.coins - a.coins || a.rank - b.rank),
@@ -81,25 +95,26 @@ export const RewardCelebration: React.FC<{ rewards: LeaderboardReward[]; onDone:
     const total = rewards.reduce((n, r) => n + r.coins, 0);
     const coins = useMemo(
         () =>
-            Array.from({ length: reduced ? 0 : look.coins }, (_, i) => ({
+            Array.from({ length: reduced || !claimed ? 0 : look.coins }, (_, i) => ({
                 // Mostly upward fan, a little spread.
                 angle: -Math.PI / 2 + (i / Math.max(1, look.coins - 1) - 0.5) * Math.PI * 1.3,
                 dist: 70 + ((i * 37) % 60),
                 delayMs: 250 + (i % 6) * 40,
             })),
-        [reduced, look.coins]
+        [reduced, look.coins, claimed]
     );
 
     const glow = useSharedValue(0);
     useEffect(() => {
+        if (!claimed) return;
         notify(total ? NotificationType.Success : NotificationType.Warning);
         if (total) playSound('coins');
         if (!reduced) glow.value = withRepeat(withSequence(withTiming(1, { duration: 900 }), withTiming(0, { duration: 900 })), 3);
-    }, [reduced, glow, total]);
+    }, [reduced, glow, total, claimed]);
     const glowStyle = useAnimatedStyle(() => ({ opacity: 0.25 + 0.35 * glow.value, transform: [{ scale: 1 + 0.12 * glow.value }] }));
 
     return (
-        <Modal transparent animationType="fade" statusBarTranslucent onRequestClose={onDone}>
+        <Modal transparent animationType="fade" statusBarTranslucent onRequestClose={() => { if (!claiming) onDone(); }}>
             <View style={styles.backdrop}>
                 <View style={styles.card}>
                     <View style={styles.hero}>
@@ -119,7 +134,13 @@ export const RewardCelebration: React.FC<{ rewards: LeaderboardReward[]; onDone:
                         #{best.rank.toLocaleString()} on {best.label}
                     </Text>
 
-                    {total ? (
+                    {!total ? (
+                        <Text style={styles.miss} allowFontScaling={false}>
+                            {gapFor(best) <= CLOSE_MISS
+                                ? `${gapFor(best)} ${gapFor(best) === 1 ? 'place' : 'places'} from a prize. The top 100 win coins, so play today to climb in!`
+                                : 'The top 100 win coins. Play today to climb in!'}
+                        </Text>
+                    ) : claimed ? (
                         <View style={styles.coinsRow}>
                             <Ionicons name="ellipse" size={18} color={colors.warning} />
                             <CountUp to={total} prefix="+" delayMs={350} durationMs={900} style={styles.coinsText} allowFontScaling={false} />
@@ -127,25 +148,23 @@ export const RewardCelebration: React.FC<{ rewards: LeaderboardReward[]; onDone:
                                 coins
                             </Text>
                         </View>
-                    ) : (
-                        <Text style={styles.miss} allowFontScaling={false}>
-                            {gapFor(best) <= CLOSE_MISS
-                                ? `${gapFor(best)} ${gapFor(best) === 1 ? 'place' : 'places'} from a prize. The top 100 win coins, so play today to climb in!`
-                                : 'The top 100 win coins. Play today to climb in!'}
-                        </Text>
-                    )}
+                    ) : null}
 
                     {ordered.length > 1 ? (
                         <View style={styles.more}>
                             {ordered.slice(1, 6).map((r) => (
                                 <Text key={r.id} style={styles.moreLine} allowFontScaling={false} numberOfLines={2}>
-                                    {line(r)}
+                                    {rewardLine(r)}
                                 </Text>
                             ))}
                         </View>
                     ) : null}
 
-                    <Button label={total ? 'Collect' : "Let's go"} icon={total ? 'checkmark' : 'flash'} onPress={onDone} style={styles.btn} />
+                    {claimed ? (
+                        <Button label={total ? 'Collect' : "Let's go"} icon={total ? 'checkmark' : 'flash'} onPress={onDone} style={styles.btn} />
+                    ) : (
+                        <Button label={`Claim ${total} coins`} icon="gift" busy={claiming} onPress={claim} style={styles.btn} />
+                    )}
                     {best.coins > 0 ? (
                         <Button
                             label="Share"

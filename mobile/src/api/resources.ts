@@ -167,8 +167,10 @@ export const wordsApi = {
 };
 
 export const rewardsApi = {
-    /** Leaderboard prizes the player hasn't been shown yet. */
-    pending: () => apiRequest<{ rewards: LeaderboardReward[] }>('/api/rewards/pending'),
+    /** Leaderboard prizes the player hasn't been shown yet. dailyClaim=1: this
+     *  app claims Daily Challenge prizes on the Daily screen, so the server
+     *  leaves them out (and doesn't pay them on open, as it does for 1.0.12). */
+    pending: () => apiRequest<{ rewards: LeaderboardReward[] }>('/api/rewards/pending?dailyClaim=1'),
     markSeen: (ids: string[]) =>
         apiRequest<{ ok: boolean }>('/api/rewards/seen', { method: 'POST', body: { ids } }),
 };
@@ -198,8 +200,6 @@ export interface DailyAttempt {
     guessCount: number;
     durationMs: number;
     startedAt: number;
-    /** Coins granted for solving (0 until solved). */
-    coinsAwarded: number;
 }
 /** Server-tracked hint state for today's challenge. Cap is word-length
  *  aware: 1 hint for 4–5 letter words, 2 for 6+. */
@@ -235,10 +235,14 @@ export const dailyApi = {
             tiles: ('correct' | 'misplaced' | 'wrong')[];
             solved: boolean;
             guessCount: number;
-            coinsAwarded?: number;
             error?: string;
             errorCode?: string;
         }>('/api/daily/guess', { method: 'POST', body: { guess } }),
+    /** Closed days' prizes to claim (coins > 0) and misses not shown yet.
+     *  Doesn't start today's clock, unlike today(). */
+    results: () => apiRequest<{ rewards: LeaderboardReward[] }>('/api/daily/results'),
+    /** Pays every unclaimed prize; returns what this call paid. */
+    claim: () => apiRequest<{ rewards: LeaderboardReward[] }>('/api/daily/claim', { method: 'POST', body: {} }),
     leaderboard: () =>
         apiRequest<{
             entries: {

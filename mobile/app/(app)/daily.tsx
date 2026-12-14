@@ -3,6 +3,7 @@
 // solved or until you give up.
 //
 // UI:
+//   - First, closed days' prizes to claim (top 100 by rank) and near misses
 //   - The current attempt (whatever guesses you've made so far)
 //   - A keyboard to type
 //   - When solved: see your stats + the leaderboard
@@ -20,6 +21,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import {
     dailyApi,
+    rewardsApi,
     type DailyAttempt,
     type DailyChallengeMeta,
     type DailyHintState,
@@ -29,7 +31,9 @@ import { useAuthStore } from '../../src/store/authStore';
 import { Grid } from '../../src/components/game/Grid';
 import { HintButton } from '../../src/components/game/HintButton';
 import { PrizeStrip } from '../../src/components/ui/PrizeStrip';
-import type { LeaderboardPrize } from '../../src/types/index';
+import { RewardCelebration, rewardLine } from '../../src/components/ui/RewardCelebration';
+import { appAlert } from '../../src/components/ui/AppAlert';
+import type { LeaderboardPrize, LeaderboardReward } from '../../src/types/index';
 import { Keyboard, deriveLetterStates } from '../../src/components/game/Keyboard';
 import { buildDailyShareMessage, shareText } from '../../src/share/shareResult';
 import { makeThemedStyles, colors, useThemeStore } from '../../src/theme/colors';
@@ -37,7 +41,6 @@ import { typography, radius, spacing } from '../../src/theme/typography';
 import { contentColumn } from '../../src/theme/layout';
 import { Podium } from '../../src/components/ui/Podium';
 import { PopIn } from '../../src/components/ui/PopIn';
-import { CountUp } from '../../src/components/ui/CountUp';
 import { notify, NotificationType } from '../../src/lib/haptics';
 import { playSound } from '../../src/lib/sound';
 import { WordMeaning } from '../../src/components/ui/WordMeaning';
@@ -75,8 +78,10 @@ export default function DailyChallengeScreen() {
         { userId: string; username: string; guessCount: number; durationMs: number }[]
     >([]);
     const [prizes, setPrizes] = useState<{ list: LeaderboardPrize[]; endsAt?: string }>({ list: [] });
+    // Closed days' results: prizes (coins > 0) to claim, and misses shown once.
+    const [results, setResults] = useState<LeaderboardReward[]>([]);
 
-    const load = useCallback(async () => {
+    const loadToday = useCallback(async () => {
         try {
             const r = await dailyApi.today();
             setMeta(r.challenge);
@@ -92,6 +97,37 @@ export default function DailyChallengeScreen() {
             console.warn('daily today failed', err);
         }
     }, []);
+
+    // Prizes come first and are claimed before play. today() starts today's
+    // clock, so it waits until they're claimed; claiming never costs solve time.
+    const load = useCallback(async () => {
+        const { rewards } = await dailyApi.results().catch(() => ({ rewards: [] as LeaderboardReward[] }));
+        setResults(rewards);
+        const misses = rewards.filter((x) => !x.coins);
+        if (misses.length) rewardsApi.markSeen(misses.map((x) => x.id)).catch(() => {});
+        if (misses.length === rewards.length) await loadToday(); // nothing to claim
+    }, [loadToday]);
+
+    function closePrizes() {
+        setResults((rs) => rs.filter((x) => !x.coins));
+        loadToday();
+    }
+
+    async function claimPrizes(): Promise<boolean> {
+        try {
+            const { rewards } = await dailyApi.claim();
+            refreshMe().catch(() => {}); // coin balance
+            if (rewards.length) {
+                // Count up what the server paid (another device may have claimed some).
+                setResults((rs) => [...rewards, ...rs.filter((x) => !x.coins)]);
+                return true;
+            }
+        } catch {
+            appAlert('Could not claim', 'Your prize is kept for you. Try again later.');
+        }
+        closePrizes(); // nothing left to claim, or the claim failed: play on
+        return false;
+    }
 
     useFocusEffect(
         useCallback(() => {
@@ -169,12 +205,10 @@ export default function DailyChallengeScreen() {
                 guessCount: r.guessCount,
                 durationMs: prev?.durationMs ?? 0,
                 startedAt: prev?.startedAt ?? Date.now(),
-                coinsAwarded: r.coinsAwarded ?? 0,
             }));
             if (r.solved) {
                 notify(NotificationType.Success);
                 playSound('win');
-                refreshMe().catch(() => {}); // coin balance in the top bar
             }
             // Reset input row.
             setBoard(new Array(meta.wordLength).fill(null));
@@ -221,12 +255,19 @@ export default function DailyChallengeScreen() {
         }
     }
 
+    const toClaim = results.filter((x) => x.coins > 0);
+    const claimModal = toClaim.length ? (
+        <RewardCelebration rewards={toClaim} onClaim={claimPrizes} onDone={closePrizes} />
+    ) : null;
+
     if (!meta) {
         return (
             <SafeAreaView style={styles.safe} edges={['top']}>
-                <Text style={styles.loading} allowFontScaling={false}>
-                    Loading today&apos;s puzzle…
-                </Text>
+                {claimModal ?? (
+                    <Text style={styles.loading} allowFontScaling={false}>
+                        Loading today&apos;s puzzle…
+                    </Text>
+                )}
             </SafeAreaView>
         );
     }
@@ -252,6 +293,7 @@ export default function DailyChallengeScreen() {
 
     return (
         <SafeAreaView style={styles.safe} edges={['top']}>
+            {claimModal}
             <ScrollView contentContainerStyle={styles.scroll}>
                 <View style={styles.header}>
                     <Pressable
@@ -272,6 +314,12 @@ export default function DailyChallengeScreen() {
                         </Text>
                     </View>
                 </View>
+
+                {results.filter((x) => !x.coins).map((x) => (
+                    <Text key={x.id} style={styles.result} allowFontScaling={false}>
+                        {rewardLine(x)}
+                    </Text>
+                ))}
 
                 {!attempt?.solved ? (
                     <PrizeStrip prizes={prizes.list} endsAt={prizes.endsAt} compact who="solvers" />
@@ -335,15 +383,9 @@ export default function DailyChallengeScreen() {
                             {Math.round((attempt.durationMs ?? 0) / 1000)}s
                         </Text>
                         <WordMeaning word={guesses[guesses.length - 1]?.guess ?? ''} />
-                        {attempt.coinsAwarded > 0 ? (
-                            <CountUp
-                                to={attempt.coinsAwarded}
-                                prefix="+"
-                                suffix=" coins"
-                                delayMs={900}
-                                style={styles.solvedCoins}
-                            />
-                        ) : null}
+                        <Text style={styles.solvedStats} allowFontScaling={false}>
+                            The top 100 win coins at 00:00 UTC. Claim yours here.
+                        </Text>
                         </PopIn>
 
                         <Pressable
@@ -554,11 +596,12 @@ const styles = makeThemedStyles(() => StyleSheet.create({
         fontSize: typography.sizes.sm,
         fontWeight: typography.weights.bold,
     },
-    solvedCoins: {
-        color: colors.warning,
-        fontSize: typography.sizes.md,
-        fontWeight: typography.weights.bold,
+    result: {
         fontFamily: typography.familyMono,
+        color: colors.textDim,
+        fontSize: typography.sizes.xs,
+        textAlign: 'center',
+        marginBottom: spacing.sm,
     },
     solvedStats: {
         fontFamily: typography.family,
