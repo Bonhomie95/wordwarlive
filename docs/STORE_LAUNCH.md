@@ -146,7 +146,7 @@ Identifiers:
   - ✅ **iOS 1.0.7 build 33 live** (32 + iOS keyboard fix for the
     Mystery word fields; released automatically on approval). What's New
     covers 1.0.6 + 1.0.7 in all 78 listings.
-- ⏳ 2026-12-14 **1.0.11 submitted to both stores (iOS 39, Android 32), plus
+- ⏳ 2026-12-14 **1.0.11 submitted to both stores (iOS 39, Android 33), plus
   the Holiday Double Prizes event.**
   - App: invite codes. Every player has a permanent 8-character code on the
     Friends screen (INVITE FRIENDS card, SHARE INVITE) and in every result
@@ -182,18 +182,32 @@ Identifiers:
     Review at 09:47Z; releases automatically on approval. Apple accepted it
     while the event's submission was still waiting.
   - Android: versionCode 32 committed to the production track with
-    `release-play.cjs` (full rollout, notes in 80 languages) → Google
-    review. If managed publishing holds it after approval, press Publish.
+    `release-play.cjs` (full rollout, notes in 80 languages), then replaced
+    the same day by **versionCode 33** (979b70b, `wordwar-1.0.11-33.aab`,
+    sha256 0bdd1ac9…97ce) → Google review. If managed publishing holds it
+    after approval, press Publish.
+  - Why 33: testing 32 on an Android 17 emulator showed the keyboard covering
+    the Friends code field. The app runs edge-to-edge (React Native 0.86),
+    where `adjustResize` no longer shrinks the screen. 33 pads the screen by
+    the keyboard on Android (the ScrollView then scrolls the focused field
+    into view), and the keyboard's Go key submits the code. Checked on 33 at
+    full size and at a 2200 px tall screen (field scrolled from y 1581 to
+    1045, typed code visible, Go submitted it). The Go key reaches iOS with
+    its next build; iOS 39 keeps automaticallyAdjustKeyboardInsets.
   - Tested: server suite (151 passed), invite tests on real matches, CI
     green on 2aeedf0, f34b762 and 0a6d85d, `check:release` endpoints. In the
     iOS simulator (dev build, local server): invite card, a wrong and a right
     code, payout after a match with a computer player (inviter +100, new
     player +100), the rating sheet after the 2nd win, the invite line in
-    shared results. Not tested: Android (the WordWar emulator was in use by
-    another project), the bonus push notifications, the release binaries
-    themselves. Android risk: the app runs edge-to-edge (React Native 0.86),
-    where `adjustResize` may not lift the screen, so the keyboard may cover
-    the Friends code field (the iOS fix doesn't apply on Android).
+    shared results. Android 32 and 33 themselves (universal APK via
+    bundletool, installed over 1.0.10 with the login kept) against
+    production: invite card and code, SHARE INVITE text, the invite line in
+    leaderboard and match shares, a made-up code refused, three ranked
+    matches (2 wins, 1 loss), Play's in-app review requested 1.8 s after the
+    2nd win (logcat; Play shows no sheet for sideloaded builds), every tab,
+    no crash. Server log: invites endpoints 200/304/400 as expected, no 5xx.
+    Not tested: the bonus push notifications (would need a second
+    production account), the iOS store binary (simulators can't run it).
 - ✅ 2026-12-11 **1.0.10 live on both stores (iOS 38, Android 31).** iOS
   released 2026-12-11 04:41 UTC (iTunes lookup: 1.0.10); the public Play page
   shows the 1.0.10 What's New ("Updated on Dec 10"). Built 2026-12-09 to be
