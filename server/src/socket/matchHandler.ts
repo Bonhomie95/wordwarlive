@@ -561,11 +561,11 @@ export class MatchRegistry {
      * uses (e.g. tried to scramble after match ended) don't consume.
      */
     private itemRequests = new Set<string>();
-    async handlePowerUp(io: AppIOServer, socket: AppSocket, kind: 'reveal' | 'scramble' | 'lock', target: number | null): Promise<{ ok: boolean; error?: string }> {
+    async handlePowerUp(io: AppIOServer, socket: AppSocket, kind: 'reveal' | 'scramble' | 'lock', target: number | null, typed?: string): Promise<{ ok: boolean; error?: string }> {
         const userId = socket.data.session.userId;
         if (this.itemRequests.has(userId)) return { ok: false, error: 'Wait for the previous item request.' };
         this.itemRequests.add(userId);
-        try { return await this.usePowerUp(io, socket, kind, target); }
+        try { return await this.usePowerUp(io, socket, kind, target, typed); }
         finally { this.itemRequests.delete(userId); }
     }
 
@@ -573,7 +573,8 @@ export class MatchRegistry {
         io: AppIOServer,
         socket: AppSocket,
         kind: 'reveal' | 'scramble' | 'lock',
-        _targetGuessIndex: number | null
+        _targetGuessIndex: number | null,
+        typed?: string
     ): Promise<{ ok: boolean; error?: string }> {
         const userId = socket.data.session.userId;
         const matchId = this.byUserId.get(userId);
@@ -591,8 +592,8 @@ export class MatchRegistry {
         }
 
         const revealed = isP1 ? (match.p1Revealed ??= {}) : (match.p2Revealed ??= {});
-        const pick = kind === 'reveal' ? pickHintPosition(isP1 ? match.p1Word : match.p2Word, isP1 ? match.p1Guesses : match.p2Guesses, Object.keys(revealed).map(Number)) : null;
-        if (kind === 'reveal' && !pick) return { ok: false, error: 'No positions left to reveal.' };
+        const pick = kind === 'reveal' ? pickHintPosition(isP1 ? match.p1Word : match.p2Word, isP1 ? match.p1Guesses : match.p2Guesses, Object.keys(revealed).map(Number), typed) : null;
+        if (kind === 'reveal' && !pick) return { ok: false, error: 'Nothing left to reveal: every letter is already in place.' };
 
         // Check + decrement inventory atomically. `kind` is whitelisted below
         // (never trust the wire type at runtime) and mapped to a fixed column
@@ -677,15 +678,15 @@ export class MatchRegistry {
         }
     }
 
-    async handleHint(socket: AppSocket): Promise<HintAck> {
+    async handleHint(socket: AppSocket, typed?: string): Promise<HintAck> {
         const id = socket.data.session.userId;
         if (this.itemRequests.has(id)) return { ok: false, error: 'Wait for the previous item request.', errorCode: 'PER_MATCH_LIMIT' };
         this.itemRequests.add(id);
-        try { return await this.useHint(socket); }
+        try { return await this.useHint(socket, typed); }
         finally { this.itemRequests.delete(id); }
     }
 
-    private async useHint(socket: AppSocket): Promise<HintAck> {
+    private async useHint(socket: AppSocket, typed?: string): Promise<HintAck> {
         const userId = socket.data.session.userId;
         const matchId = this.byUserId.get(userId);
         if (!matchId) {
@@ -727,11 +728,12 @@ export class MatchRegistry {
             target,
             history,
             excluded: Object.keys((isP1 ? match.p1Revealed : match.p2Revealed) ?? {}).map(Number),
+            typed,
         });
         if (!result.ok) {
             const message =
                 result.error === 'NO_POSITIONS_LEFT'
-                    ? "You've already revealed everything we could hint at."
+                    ? 'Nothing left to hint: every letter is already in place.'
                     : result.error === 'NOT_AFFORDABLE'
                     ? 'Not enough coins to buy a hint.'
                     : result.error === 'PER_MATCH_LIMIT'

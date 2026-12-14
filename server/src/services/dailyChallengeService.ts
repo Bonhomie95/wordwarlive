@@ -272,7 +272,9 @@ export async function getMyDailyHints(userId: string): Promise<DailyHintState> {
 }
 
 export async function redeemDailyHint(
-    userId: string
+    userId: string,
+    /** The row being typed; see pickHintPosition. */
+    typed?: string
 ): Promise<HintResult | HintError | { ok: false; error: 'PER_MATCH_LIMIT' | 'ALREADY_SOLVED' | 'NO_CHALLENGE' }> {
     const date = todayUtc();
     const word = await getWord(date);
@@ -307,6 +309,7 @@ export async function redeemDailyHint(
         matchId: dailyHintKey(date),
         target: word,
         history,
+        typed,
     });
 }
 

@@ -30,7 +30,10 @@ dailyRouter.get('/daily', requireAuth, async (req, res) => {
 });
 
 dailyRouter.post('/daily/hint', requireAuth, async (req, res) => {
-    const result = await redeemDailyHint(req.session!.userId);
+    // Optional row being typed (apps before 1.0.12 send none); bad input just loses the skip.
+    const current = req.body?.current;
+    const typed = typeof current === 'string' && current.length <= 16 ? current : undefined;
+    const result = await redeemDailyHint(req.session!.userId, typed);
     if (!result.ok) {
         const status =
             result.error === 'NOT_AFFORDABLE' ? 402 :

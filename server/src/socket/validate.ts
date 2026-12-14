@@ -12,12 +12,20 @@ export const guessSubmitSchema = z.object({
     guess: z.string().min(1).max(16),
 });
 
+/** The row the player is typing (not entered yet), one character per cell,
+ *  space for an empty cell. Hints skip cells that already hold the right
+ *  letter. Optional: apps before 1.0.12 don't send it. */
+const typedRow = z.string().max(16).optional();
+
 export const powerUpSchema = z.object({
     // Whitelisted — this value ends up selecting a DB column, so it must be
     // one of exactly these three. Never trust the wire type at runtime.
     kind: z.enum(['reveal', 'scramble', 'lock']),
     targetGuessIndex: z.number().int().nonnegative().optional(),
+    current: typedRow,
 });
+
+export const hintRequestSchema = z.object({ current: typedRow });
 
 /** Reactions players may send an opponent. A fixed set, so the relay can
  *  never carry free text (it would otherwise be an unmoderated chat channel). */

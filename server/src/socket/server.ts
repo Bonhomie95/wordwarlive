@@ -31,6 +31,7 @@ import {
     parse,
     guessSubmitSchema,
     powerUpSchema,
+    hintRequestSchema,
     emojiSchema,
     privateJoinSchema,
     friendChallengeSchema,
@@ -195,7 +196,7 @@ export function createSocketServer(http: HttpServer): AppIOServer {
                 return;
             }
             matchRegistry
-                .handlePowerUp(io, socket, data.kind, data.targetGuessIndex ?? null)
+                .handlePowerUp(io, socket, data.kind, data.targetGuessIndex ?? null, data.current)
                 .then(async (result) => { await matchRegistry.checkpointUser(socket.data.session.userId); ack(result); })
                 .catch((err) => {
                     logger.error({ err }, 'powerup_use failed');
@@ -203,9 +204,11 @@ export function createSocketServer(http: HttpServer): AppIOServer {
                 });
         });
 
-        socket.on('hint_request', (_payload, ack) => {
+        socket.on('hint_request', (payload, ack) => {
+            // A malformed typed row only loses the skip-typed-letters nicety.
+            const typed = parse(hintRequestSchema, payload)?.current;
             matchRegistry
-                .handleHint(socket)
+                .handleHint(socket, typed)
                 .then(async (result) => { await matchRegistry.checkpointUser(socket.data.session.userId); ack(result); })
                 .catch((err) => {
                     logger.error({ err }, 'hint_request failed');

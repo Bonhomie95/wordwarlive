@@ -38,7 +38,7 @@ export interface HintResult {
 export interface HintError {
     ok: false;
     error:
-        | 'NO_POSITIONS_LEFT'   // every position is already greened in their grid
+        | 'NO_POSITIONS_LEFT'   // every position is already green, typed right or revealed
         | 'NOT_AFFORDABLE'      // no credits + insufficient coins
         | 'PER_MATCH_LIMIT'     // already used every hint this match allows
         | 'NOT_FOUND';
@@ -46,13 +46,16 @@ export interface HintError {
 
 /**
  * Pick a position to reveal. We pick from positions where the player has
- * NOT yet placed the correct letter (no green tile at that index in any
- * of their guesses).
+ * NOT yet placed the correct letter: no green tile at that index in any of
+ * their guesses, and not typed there in the row they're still writing
+ * (`typed`, one character per cell). A letter they have in the wrong place
+ * can still be revealed where it belongs.
  */
 export function pickHintPosition(
     target: string,
     history: GuessResult[],
-    excluded: number[] = []
+    excluded: number[] = [],
+    typed = ''
 ): { position: number; letter: string } | null {
     const t = target.toUpperCase();
     const greened = new Set<number>(excluded);
@@ -61,9 +64,10 @@ export function pickHintPosition(
             if (g.tiles[i] === 'correct') greened.add(i);
         }
     }
+    const row = typed.toUpperCase();
     const candidates: number[] = [];
     for (let i = 0; i < t.length; i++) {
-        if (!greened.has(i)) candidates.push(i);
+        if (!greened.has(i) && row[i] !== t[i]) candidates.push(i);
     }
     if (candidates.length === 0) return null;
     const pos = candidates[Math.floor(Math.random() * candidates.length)]!;
@@ -76,6 +80,8 @@ interface RedeemArgs {
     target: string;
     history: GuessResult[];
     excluded?: number[];
+    /** The row the player is typing; see pickHintPosition. */
+    typed?: string;
 }
 
 export async function redeemHint(args: RedeemArgs): Promise<HintResult | HintError> {
@@ -85,7 +91,7 @@ export async function redeemHint(args: RedeemArgs): Promise<HintResult | HintErr
     const prior = await col<{ position: number }>('hint_uses')
         .find({ match_id: args.matchId, user_id: args.userId }, { projection: { _id: 0, position: 1 } }).toArray();
     if (prior.length >= hintCap(args.target.length)) return { ok: false, error: 'PER_MATCH_LIMIT' };
-    const pick = pickHintPosition(args.target, args.history, [...(args.excluded ?? []), ...prior.map((h) => h.position)]);
+    const pick = pickHintPosition(args.target, args.history, [...(args.excluded ?? []), ...prior.map((h) => h.position)], args.typed);
     if (!pick) return { ok: false, error: 'NO_POSITIONS_LEFT' };
     const paidWith = u.lifetime_hints_used === 0 ? 'free' : u.hint_credits > 0 ? 'credit' : 'coins';
     const coinsSpent = paidWith === 'coins' ? HINT_COIN_COST : 0;

@@ -97,13 +97,15 @@ export interface ClientToServerEvents {
     ) => void;
     /** Spend a power-up. */
     powerup_use: (
-        payload: { kind: PowerUp; targetGuessIndex?: number },
+        payload: { kind: PowerUp; targetGuessIndex?: number; current?: string },
         ack: (resp: { ok: boolean; error?: string }) => void
     ) => void;
     /** Request a hint. The server picks an unrevealed correct letter and
      *  charges the user (free / credit / coins waterfall). */
     hint_request: (
-        payload: Record<string, never>,
+        /** `current`: the row being typed (space = empty cell); hints skip
+         *  cells that already hold the right letter. */
+        payload: { current?: string },
         ack: (resp: HintAck) => void
     ) => void;
     /** Reattach to an in-flight match after a brief disconnect. The server
