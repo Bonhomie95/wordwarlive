@@ -38,6 +38,7 @@ import { settingsRouter } from './routes/settings.js';
 import { seasonsRouter } from './routes/seasons.js';
 import { mysteryRouter } from './routes/mystery.js';
 import { friendsRouter } from './routes/friends.js';
+import { invitesRouter } from './routes/invites.js';
 import { replaysRouter } from './routes/replays.js';
 import { reportsRouter } from './routes/reports.js';
 import { pushRouter } from './routes/push.js';
@@ -158,6 +159,7 @@ async function main() {
     app.use('/api', seasonsRouter);
     app.use('/api', mysteryRouter);
     app.use('/api', friendsRouter);
+    app.use('/api', invitesRouter);
     app.use('/api', replaysRouter);
     app.use('/api', reportsRouter);
     app.use('/api', pushRouter);

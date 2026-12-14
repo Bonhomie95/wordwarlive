@@ -31,6 +31,7 @@ import { recordMatchResult } from '../services/leaderboardService.js';
 import { updatePeak as updateSeasonPeak } from '../services/rankSeasonService.js';
 import { saveReplay } from '../services/replayService.js';
 import { warmMeaning } from '../services/wordMeaningService.js';
+import { payInviteIfDue } from '../services/inviteService.js';
 import { chooseBotGuess, thinkTimeMs, type BotDifficulty } from '../ai/bot.js';
 import type { AppIOServer, AppSocket } from './server.js';
 import type { GuessAck, HintAck, MatchOver, PublicUser } from '../types/index.js';
@@ -1053,6 +1054,14 @@ export class MatchRegistry {
             if(result){
                 if(match.p1SocketId)io.to(match.p1SocketId).emit('match_over',result.p1);
                 if(match.p2SocketId)io.to(match.p2SocketId).emit('match_over',result.p2);
+                // A match the player really played (guessed, didn't quit, and it pays
+                // rewards at all) pays an invited player's invite, once.
+                const noRewards = !!match.unranked && opts.forfeitedSlot != null;
+                for (const [slot, userId, isBot, guesses] of [[1, match.p1UserId, match.p1IsBot, match.p1Guesses], [2, match.p2UserId, match.p2IsBot, match.p2Guesses]] as const) {
+                    if (!isBot && !noRewards && opts.forfeitedSlot !== slot && guesses.length > 0) {
+                        void payInviteIfDue(userId).catch((err) => logger.error({ err, userId }, 'invite reward failed'));
+                    }
+                }
             }
             this.byMatchId.delete(match.id);this.byUserId.delete(match.p1UserId);this.byUserId.delete(match.p2UserId);this.stopTickerIfIdle();
         } catch(error) {

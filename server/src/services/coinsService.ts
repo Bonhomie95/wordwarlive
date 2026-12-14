@@ -112,7 +112,8 @@ export type CoinSource =
     | 'boost_spend'
     | 'username_spend'
     | 'bundle'
-    | 'leaderboard_reward';
+    | 'leaderboard_reward'
+    | 'invite_reward';
 
 // Match coins. Small on purpose (a hint is 50): a win pays a hint every
 // five games, a loser still edges toward one. Nothing for quitting or for a
