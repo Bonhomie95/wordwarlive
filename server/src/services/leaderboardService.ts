@@ -129,7 +129,7 @@ export interface LeaderboardEntry {
 export interface LeaderboardResponse {
     period: LeaderboardPeriod;
     bucket: string;
-    /** Top-N entries by wins desc, rank_points desc as tiebreak. */
+    /** Top-N entries in board order (compareStandings). */
     entries: LeaderboardEntry[];
     /** The requesting user's own rank in this leaderboard (or null if they
      *  haven't played in this period yet). */
@@ -165,6 +165,29 @@ function hiddenUserIds(): Promise<string[]> {
 /** Live-board filter, served by the compound (period, bucket, mode, wins, …) index. */
 function boardMatch(period: LeaderboardPeriod, bucket: string, mode: string, hidden: string[], extra: Document = {}): Document {
     return { period, bucket, mode, ...(hidden.length ? { user_id: { $nin: hidden } } : {}), ...extra };
+}
+
+// Board order (compareStandings): wins - losses desc, losses asc, rank_points
+// desc, user_id asc. ponytail: computed per read, so sorts and counts scan the
+// bucket; store a net field + index if a bucket grows past ~100k rows.
+const NET = { $subtract: ['$wins', '$losses'] };
+const SORT_STAGES: Document[] = [{ $addFields: { net: NET } }, { $sort: { net: -1, losses: 1, rank_points: -1, user_id: 1 } }];
+
+/** Rows strictly ahead of `r` in board order, as a filter. */
+function aheadOf(r: { wins: number; losses: number; rankPoints: number; userId: string }): Document {
+    const net = r.wins - r.losses;
+    const sameNet = { $eq: [NET, net] };
+    const sameLosses = { $eq: ['$losses', r.losses] };
+    return {
+        $expr: {
+            $or: [
+                { $gt: [NET, net] },
+                { $and: [sameNet, { $lt: ['$losses', r.losses] }] },
+                { $and: [sameNet, sameLosses, { $gt: ['$rank_points', r.rankPoints] }] },
+                { $and: [sameNet, sameLosses, { $eq: ['$rank_points', r.rankPoints] }, { $lt: ['$user_id', r.userId] }] },
+            ],
+        },
+    };
 }
 
 /** Display fields for rows that are already selected. The bot/banned match is a
@@ -215,8 +238,8 @@ function toEntry(r: RankedRow, rank: number): LeaderboardEntry {
 
 /**
  * Fetch the top-N leaderboard for a period. Joins with users to get the
- * display info. Tiebreaks on rank_points (so two players tied on wins are
- * ordered by skill).
+ * display info. Ordered by wins minus losses, then fewer losses, then
+ * rank_points (see compareStandings).
  */
 export async function getLeaderboard(args: {
     period: LeaderboardPeriod;
@@ -249,7 +272,7 @@ export async function getLeaderboard(args: {
         const topRows = await entriesCol
             .aggregate<RankedRow>([
                 { $match: boardMatch(args.period, bucket, mode, hidden) },
-                { $sort: { wins: -1, rank_points: -1, user_id: 1 } },
+                ...SORT_STAGES,
                 { $limit: limit },
                 ...JOIN_USER,
                 PROJECT_ROW,
@@ -269,16 +292,9 @@ export async function getLeaderboard(args: {
             .aggregate<RankedRow>([{ $match: { period: args.period, bucket, mode, user_id: args.requesterId } }, ...JOIN_USER, PROJECT_ROW])
             .toArray();
         if (r) {
-            // ROW_NUMBER() equivalent: 1 + humans strictly ahead in (wins desc, rank_points desc, user_id asc).
-            // Index-only count: no per-row join.
+            // ROW_NUMBER() equivalent: 1 + humans strictly ahead in board order. No per-row join.
             const ahead = await entriesCol.countDocuments(
-                boardMatch(args.period, bucket, mode, hidden, {
-                    $or: [
-                        { wins: { $gt: r.wins } },
-                        { wins: r.wins, rank_points: { $gt: r.rank_points } },
-                        { wins: r.wins, rank_points: r.rank_points, user_id: { $lt: r.user_id } },
-                    ],
-                })
+                boardMatch(args.period, bucket, mode, hidden, aheadOf({ wins: r.wins, losses: r.losses, rankPoints: r.rank_points, userId: r.user_id }))
             );
             you = toEntry(r, 1 + ahead);
         }
@@ -289,17 +305,17 @@ export async function getLeaderboard(args: {
         ({ ...entry, avatarId: null, profileBorderId: null, rankInLeaderboard: 0 });
 
     if (args.around && you && args.requesterId) {
-        // ponytail: reads every human's (wins, points) in the bucket to place the
+        // ponytail: reads every human's (wins, losses, points) in the bucket to place the
         // requester among the synthetic players, but joins users only for the
         // visible window; rank by counting if humans grow past ~100k.
         const humans = await entriesCol
-            .find<{ user_id: string; wins: number; rank_points: number }>(boardMatch(args.period, bucket, mode, hidden), {
-                projection: { _id: 0, user_id: 1, wins: 1, rank_points: 1 },
+            .find<{ user_id: string; wins: number; losses: number; rank_points: number }>(boardMatch(args.period, bucket, mode, hidden), {
+                projection: { _id: 0, user_id: 1, wins: 1, losses: 1, rank_points: 1 },
             })
             .toArray();
-        const standings: Array<{ userId: string; wins: number; rankPoints: number; filler?: LeaderboardEntry }> = [
-            ...humans.map((h) => ({ userId: h.user_id, wins: h.wins, rankPoints: h.rank_points })),
-            ...fillers.map((f) => ({ userId: f.userId, wins: f.wins, rankPoints: f.rankPoints, filler: asFiller(f) })),
+        const standings: Array<{ userId: string; wins: number; losses: number; rankPoints: number; filler?: LeaderboardEntry }> = [
+            ...humans.map((h) => ({ userId: h.user_id, wins: h.wins, losses: h.losses, rankPoints: h.rank_points })),
+            ...fillers.map((f) => ({ userId: f.userId, wins: f.wins, losses: f.losses, rankPoints: f.rankPoints, filler: asFiller(f) })),
         ].sort(compareStandings);
         const idx = standings.findIndex((e) => e.userId === args.requesterId);
         const from = Math.max(0, idx - Math.floor(limit / 2));
@@ -353,13 +369,7 @@ export async function playerStandings(
             const filler = fillers.find((e) => e.userId === userId);
             if (!filler) return null;
             const humansAhead = await col('leaderboard_entries').countDocuments(
-                boardMatch(period, bucketFor(period), mode, await hiddenUserIds(), {
-                    $or: [
-                        { wins: { $gt: filler.wins } },
-                        { wins: filler.wins, rank_points: { $gt: filler.rankPoints } },
-                        { wins: filler.wins, rank_points: filler.rankPoints, user_id: { $lt: filler.userId } },
-                    ],
-                })
+                boardMatch(period, bucketFor(period), mode, await hiddenUserIds(), aheadOf(filler))
             );
             const fillersAhead = fillers.filter((e) => compareStandings(e, filler) < 0).length;
             return { rank: 1 + humansAhead + fillersAhead, wins: filler.wins, losses: filler.losses };
@@ -383,8 +393,8 @@ export async function finalStandings(
         .toArray();
     const fillers = await persistedSyntheticLeaderboard(period, 'overall', nowMs);
     return [
-        ...humans.map((r) => ({ userId: r.user_id, wins: r.wins, rankPoints: r.rank_points, real: true })),
-        ...fillers.map((f) => ({ userId: f.userId, wins: f.wins, rankPoints: f.rankPoints, real: false })),
+        ...humans.map((r) => ({ userId: r.user_id, wins: r.wins, losses: r.losses, rankPoints: r.rank_points, real: true })),
+        ...fillers.map((f) => ({ userId: f.userId, wins: f.wins, losses: f.losses, rankPoints: f.rankPoints, real: false })),
     ]
         .sort(compareStandings)
         .map((e, i) => ({ userId: e.userId, rank: i + 1, real: e.real }));

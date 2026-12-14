@@ -180,9 +180,19 @@ export interface SyntheticEntry {
     rankPoints: number;
 }
 
-/** Stable total ordering shared by synthetic and persisted standings. */
-export function compareStandings(a: Pick<SyntheticEntry, 'wins' | 'rankPoints' | 'userId'>, b: Pick<SyntheticEntry, 'wins' | 'rankPoints' | 'userId'>): number {
-    return b.wins - a.wins || b.rankPoints - a.rankPoints || (a.userId < b.userId ? -1 : a.userId > b.userId ? 1 : 0);
+type Standing = Pick<SyntheticEntry, 'wins' | 'losses' | 'rankPoints' | 'userId'>;
+
+/** Stable total ordering shared by synthetic and persisted standings: wins
+ *  minus losses, then fewer losses (the better win rate), then rank points.
+ *  So 5-0 is ahead of 5-1, and 1-0 behind 20-5. leaderboardService.aheadOf
+ *  is the same order as a Mongo filter; keep the two in step. */
+export function compareStandings(a: Standing, b: Standing): number {
+    return (
+        b.wins - b.losses - (a.wins - a.losses) ||
+        a.losses - b.losses ||
+        b.rankPoints - a.rankPoints ||
+        (a.userId < b.userId ? -1 : a.userId > b.userId ? 1 : 0)
+    );
 }
 
 const boardMemo = new Map<string, SyntheticEntry[]>();

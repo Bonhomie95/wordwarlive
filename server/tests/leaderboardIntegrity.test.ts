@@ -50,9 +50,23 @@ describe('combined leaderboard integrity', () => {
         // top-N rows, then the requester's own row; the "humans ahead" count is 0.
         mocks.aggregate.mockResolvedValueOnce([raw]).mockResolvedValueOnce([raw]);
         const board = await getLeaderboard({ period: 'daily', requesterId: raw.user_id });
-        const expected = 1 + syntheticLeaderboard('daily', 'overall', NOW).filter((s) => compareStandings(s, { userId: raw.user_id, wins: raw.wins, rankPoints: raw.rank_points }) < 0).length;
+        const expected = 1 + syntheticLeaderboard('daily', 'overall', NOW).filter((s) => compareStandings(s, { userId: raw.user_id, wins: raw.wins, losses: raw.losses, rankPoints: raw.rank_points }) < 0).length;
         expect(board.you?.rankInLeaderboard).toBe(expected);
         expect(board.entries.find((entry) => entry.userId === raw.user_id)?.rankInLeaderboard).toBe(expected);
+    });
+    it('ranks by wins minus losses, then fewer losses', () => {
+        const p = (userId: string, wins: number, losses: number, rankPoints = 0) => ({ userId, wins, losses, rankPoints });
+        const board = [p('a', 5, 1, 900), p('b', 5, 0, 100), p('c', 1, 0, 2000), p('d', 20, 5), p('e', 10, 5), p('f', 6, 1)].sort(compareStandings);
+        expect(board.map((e) => e.userId)).toEqual(['d', 'b', 'f', 'e', 'a', 'c']);
+    });
+    it('counts humans ahead with the same order', async () => {
+        const raw = { user_id: '22222222-2222-4222-8222-222222222222', username: 'player', rank_tier: 'Bronze',
+            wins: 5, losses: 1, rank_points: 900, equipped_avatar: null, equipped_profile_border: null };
+        mocks.aggregate.mockResolvedValueOnce([]).mockResolvedValueOnce([raw]);
+        await getLeaderboard({ period: 'daily', requesterId: raw.user_id });
+        const filter = mocks.count.mock.calls[0]![0] as { $expr: { $or: unknown[] } };
+        expect(filter.$expr.$or[0]).toEqual({ $gt: [{ $subtract: ['$wins', '$losses'] }, 4] });
+        expect(JSON.stringify(filter.$expr.$or[1])).toContain('"$lt":["$losses",1]');
     });
     it('combines daily solvers and keeps a one-guess human solution first', async () => {
         mocks.aggregate.mockResolvedValue([{ user_id: 'one', username: 'player', guess_count: 1, duration_ms: 10000 }]);
