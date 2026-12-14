@@ -162,6 +162,8 @@ export async function submitGuess(
           solved: boolean;
           guessCount: number;
           coinsAwarded: number;
+          /** Solve time so far (final once solved), so the app shows it without a reload. */
+          durationMs: number;
       }
     | { ok: false; error: string; errorCode: string }
 > {
@@ -221,7 +223,7 @@ export async function submitGuess(
 
     if (solved) standingsMemo = null; // the solver should see themselves on the board right away
 
-    return { ok: true, tiles, solved, guessCount: newGuesses.length, coinsAwarded: 0 };
+    return { ok: true, tiles, solved, guessCount: newGuesses.length, coinsAwarded: 0, durationMs };
 }
 
 // ─── Hints ──────────────────────────────────────────────────────────────────

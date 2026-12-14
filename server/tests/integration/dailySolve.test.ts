@@ -43,6 +43,7 @@ describe.skipIf(!hasDb)('daily solve (integration)', () => {
         if (!r.ok) return;
         expect(r.solved).toBe(true);
         expect(r.coinsAwarded).toBe(0); // apps up to 1.0.12 show coins only when above 0
+        expect(r.durationMs).toBe((await getMyAttempt(u.id))?.durationMs);
         expect(await getCoinBalance(u.id)).toBe(before);
         expect((await getMyAttempt(u.id))?.coinsAwarded).toBe(0);
 
