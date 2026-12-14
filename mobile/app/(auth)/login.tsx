@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import {
+    Keyboard,
     KeyboardAvoidingView,
     Platform,
     ScrollView,
@@ -38,11 +39,17 @@ export default function Login() {
             appAlert('Check your email', 'Enter the email address you play with.');
             return;
         }
+        // Android: close the keyboard first. A screen that opens while it is up
+        // never hears it open, so its KeyboardAvoidingView leaves the form under it.
+        const toRegister = () => {
+            if (Platform.OS === 'android') Keyboard.dismiss();
+            router.push({ pathname: '/(auth)/register', params: { email: address } });
+        };
         setChecking(true);
         try {
             const { exists, provider } = await checkEmail(address);
             if (!exists) {
-                router.push({ pathname: '/(auth)/register', params: { email: address } });
+                toRegister();
             } else if (provider === 'google' || provider === 'apple') {
                 const via = provider === 'apple' ? 'Apple' : 'Google';
                 // Android has no Apple button.
@@ -67,7 +74,7 @@ export default function Login() {
                 { text: 'Sign in', onPress: () => setKnownEmail(address) },
                 {
                     text: "I'm new",
-                    onPress: () => router.push({ pathname: '/(auth)/register', params: { email: address } }),
+                    onPress: toRegister,
                 },
             ]);
         } finally {
