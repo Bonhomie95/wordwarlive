@@ -83,10 +83,17 @@ interface ActiveMatch {
      *  added while the bot was mid-guess, paid by its next think time. */
     botDueAt?: number;
     botPenaltyMs?: number;
-    /** Reconnect grace timers. When a player drops, we set this; if they
-     *  reconnect before it fires we cancel; otherwise we forfeit them. */
-    p1GraceTimer: NodeJS.Timeout | null;
-    p2GraceTimer: NodeJS.Timeout | null;
+    /** When each player was last heard (any packet: the 5 s pong, a guess…)
+     *  and whether their opponent was told they've gone quiet. See
+     *  watchConnections. */
+    p1HeardAt?: number;
+    p2HeardAt?: number;
+    p1Quiet?: boolean;
+    p2Quiet?: boolean;
+    /** Bot match whose player went quiet: when the bot and the clock stopped
+     *  to wait. botHeld: a bot guess (due at botDueAt) waits for them too. */
+    pausedAt?: number | null;
+    botHeld?: boolean;
     /** Lock state — if non-null and in the future, the player can't use
      *  powerups. Set by the opponent's Lock powerup. */
     p1LockedUntilMs: number | null;
@@ -96,10 +103,14 @@ interface ActiveMatch {
     p2LastEmojiMs?: number;
 }
 
-/** Grace period for reconnects — players who drop have this long to come
- *  back before they forfeit. 60 s catches typical mobile network handovers
- *  (wifi → cellular while leaving a building) and brief app-switches. */
-const RECONNECT_GRACE_MS = 60_000;
+/** Connection watch (watchConnections). Sockets ping every 5 s (server.ts),
+ *  so a player quiet for QUIET_MS has missed a ping and their opponent is told
+ *  their connection is weak. Against a person, QUIET_FORFEIT_MS without a word
+ *  while the opponent is fine loses the match. A bot waits instead, clock and
+ *  guesses paused, for up to BOT_WAIT_MS. */
+const QUIET_MS = 8_000;
+const QUIET_FORFEIT_MS = 15_000;
+const BOT_WAIT_MS = 10 * 60_000;
 /** How long a Scramble jumbles the rival's board (or holds a bot back). */
 export const SCRAMBLE_MS = 5_000;
 
@@ -205,7 +216,7 @@ export class MatchRegistry {
     private async checkpoint(match: ActiveMatch): Promise<void> {
         match.checkpointVersion = (match.checkpointVersion ?? 0) + 1;
         const state = JSON.parse(JSON.stringify(match, (key, value) =>
-            key.endsWith('Handle') || key.endsWith('GraceTimer') || key.endsWith('SocketId') ? null : value)) as ActiveMatch;
+            key.endsWith('Handle') || key.endsWith('SocketId') ? null : value)) as ActiveMatch;
         // Upsert only over a live, older checkpoint. If the row exists but is
         // ended / newer, the filter misses and the upsert-insert hits the
         // unique id index — that duplicate is the "DO UPDATE ... WHERE" no-op.
@@ -265,16 +276,18 @@ export class MatchRegistry {
             const match = row.state;
             match.p1SocketId = null; match.p2SocketId = null;
             match.timerHandle = null; match.endTimerHandle = null; match.botTimerHandle = null;
-            match.p1GraceTimer = null; match.p2GraceTimer = null;
+            // Everyone gets a fresh QUIET_FORFEIT_MS to reconnect after a restart.
+            match.p1HeardAt = match.p2HeardAt = Date.now();
             this.byMatchId.set(match.id, match);
             this.byUserId.set(match.p1UserId, match.id); this.byUserId.set(match.p2UserId, match.id);
-            const remaining = Math.max(0, match.startedAtMs + match.durationMs - Date.now());
+            // A paused clock stands still.
+            const remaining = Math.max(0, match.startedAtMs + match.durationMs - (match.pausedAt ?? Date.now()));
             if (match.pendingEnd || !remaining || shouldEnd(match.p1Guesses, match.p2Guesses)) {
                 await this.endMatch(io, match, match.pendingEnd ?? { reason: remaining ? 'engine_decided' : 'time_up' });
                 continue;
             }
             this.ensureTicker(io);
-            match.endTimerHandle = setTimeout(() => { void this.endMatch(io, match, { reason: 'time_up' }).catch((err) => logger.error({ err }, 'Recovered match settlement failed')); }, remaining);
+            if (!match.pausedAt) match.endTimerHandle = setTimeout(() => { void this.endMatch(io, match, { reason: 'time_up' }).catch((err) => logger.error({ err }, 'Recovered match settlement failed')); }, remaining);
             if(match.p1IsBot || match.p2IsBot) this.scheduleBotGuess(io, match);
         }
         // Ended checkpoints commit atomically with all rewards and prevent replay after a crash.
@@ -377,8 +390,8 @@ export class MatchRegistry {
             timerHandle: null,
             endTimerHandle: null,
             botTimerHandle: null,
-            p1GraceTimer: null,
-            p2GraceTimer: null,
+            p1HeardAt: Date.now(),
+            p2HeardAt: Date.now(),
             p1LockedUntilMs: null,
             p2LockedUntilMs: null,
         };
@@ -459,6 +472,9 @@ export class MatchRegistry {
     /** Per-second clock tick — emit msRemaining to both sides. */
     private tick(io: AppIOServer, match: ActiveMatch): void {
         if (match.ended) return;
+        this.watchConnections(io, match);
+        // A bot waiting for its player: the clock stands still.
+        if (match.pausedAt || this.settling.has(match.id)) return;
         const elapsed = Date.now() - match.startedAtMs;
         const remaining = Math.max(0, match.durationMs - elapsed);
         if (match.p1SocketId)
@@ -468,6 +484,82 @@ export class MatchRegistry {
         if (remaining === 0 && !match.ended) {
             this.endMatch(io, match, { reason: 'time_up' }).catch(() => {});
         }
+    }
+
+    /**
+     * Who has gone quiet (QUIET_MS without a packet, or no socket). Against a
+     * person: tell the other player, and at QUIET_FORFEIT_MS hand them the
+     * win, but only while they are fine themselves, so a server hiccup that
+     * silences both never decides a match. Against a bot: pause the bot and
+     * the clock until the player is back (BOT_WAIT_MS at most).
+     */
+    private watchConnections(io: AppIOServer, match: ActiveMatch): void {
+        if (this.settling.has(match.id)) return;
+        const now = Date.now();
+        const heard = (socketId: string | null, last = now) =>
+            Math.max(last, (socketId && io.sockets.sockets.get(socketId)?.data.heardAt) || 0);
+        match.p1HeardAt = heard(match.p1SocketId, match.p1HeardAt);
+        match.p2HeardAt = heard(match.p2SocketId, match.p2HeardAt);
+        const quiet1 = now - match.p1HeardAt;
+        const quiet2 = now - match.p2HeardAt;
+        const gone1 = !match.p1SocketId || quiet1 >= QUIET_MS;
+        const gone2 = !match.p2SocketId || quiet2 >= QUIET_MS;
+
+        if (match.p1IsBot || match.p2IsBot) {
+            const human: 1 | 2 = match.p1IsBot ? 2 : 1;
+            if (!(human === 1 ? gone1 : gone2)) this.resumeForPlayer(io, match);
+            else if (!match.pausedAt) this.pauseForPlayer(match);
+            else if (now - match.pausedAt >= BOT_WAIT_MS) {
+                logger.info({ matchId: match.id, slot: human }, 'Player never came back to a bot match — forfeit');
+                void this.endMatch(io, match, { reason: 'disconnect', forfeitedSlot: human }).catch((err) => logger.error({ err }, 'forfeit failed'));
+            }
+            return;
+        }
+
+        const sides = [
+            { slot: 1 as const, gone: gone1, quiet: quiet1, told: !!match.p1Quiet, rival: match.p2SocketId },
+            { slot: 2 as const, gone: gone2, quiet: quiet2, told: !!match.p2Quiet, rival: match.p1SocketId },
+        ];
+        for (const side of sides) {
+            if (side.gone === side.told) continue;
+            if (side.slot === 1) match.p1Quiet = side.gone;
+            else match.p2Quiet = side.gone;
+            if (side.rival) {
+                io.to(side.rival).emit('opponent_connection', side.gone
+                    ? { state: 'weak', forfeitInMs: Math.max(0, QUIET_FORFEIT_MS - side.quiet) }
+                    : { state: 'ok' });
+            }
+        }
+        const loser = quiet1 >= QUIET_FORFEIT_MS && !gone2 ? 1 : quiet2 >= QUIET_FORFEIT_MS && !gone1 ? 2 : null;
+        if (loser) {
+            logger.info({ matchId: match.id, slot: loser }, 'Player quiet too long — opponent wins');
+            void this.endMatch(io, match, { reason: 'disconnect', forfeitedSlot: loser }).catch((err) => logger.error({ err }, 'forfeit failed'));
+        }
+    }
+
+    /** Bot match: stop the clock and the bot's next guess until the player is back. */
+    private pauseForPlayer(match: ActiveMatch): void {
+        if (match.pausedAt || match.ended) return;
+        match.pausedAt = Date.now();
+        if (match.endTimerHandle) { clearTimeout(match.endTimerHandle); match.endTimerHandle = null; }
+        if (match.botTimerHandle) { clearTimeout(match.botTimerHandle); match.botTimerHandle = null; match.botHeld = true; }
+        logger.info({ matchId: match.id }, 'Bot match paused until its player is back');
+    }
+
+    /** The player is back: restart the clock and the bot where they stopped. */
+    private resumeForPlayer(io: AppIOServer, match: ActiveMatch): void {
+        if (!match.pausedAt || match.ended) return;
+        const pausedFor = Date.now() - match.pausedAt;
+        match.pausedAt = null;
+        match.startedAtMs += pausedFor;
+        const remaining = Math.max(0, match.startedAtMs + match.durationMs - Date.now());
+        match.endTimerHandle = setTimeout(() => this.endMatch(io, match, { reason: 'time_up' }).catch(() => {}), remaining);
+        if (match.botHeld && match.botDueAt) {
+            match.botHeld = false;
+            match.botDueAt += pausedFor;
+            match.botTimerHandle = setTimeout(() => this.botStep(io, match), Math.max(0, match.botDueAt - Date.now()));
+        }
+        logger.info({ matchId: match.id, pausedFor }, 'Bot match resumed');
     }
 
     /** True if the user is currently assigned to a live (not-ended) match.
@@ -767,20 +859,12 @@ export class MatchRegistry {
     }
 
     /**
-     * Player's socket disconnected mid-match. Instead of forfeiting
-     * immediately we:
-     *   1. Clear their socketId so we stop trying to send to a dead socket
-     *   2. Start a RECONNECT_GRACE_MS countdown
-     *   3. If they call match_resume before the timer fires, reattach
-     *   4. If the timer fires first, end the match by forfeit
-     *
-     * Match clock keeps ticking, opponent keeps playing (bots especially).
-     * If the opponent solves while the player is away, the match ends
-     * normally and the disconnected player will see the loss screen on
-     * reconnect (the gameStore's match_over still fires per slot).
-     *
-     * If a player rejoins via a fresh socket, the new socket id replaces
-     * the old one in the match record.
+     * Player's socket disconnected mid-match. We only clear their socketId so
+     * we stop sending to a dead socket; watchConnections (every tick) decides
+     * what happens: against a person, the silence counts from their last
+     * packet and loses the match at QUIET_FORFEIT_MS; against a bot, the bot
+     * and the clock wait. A player who calls match_resume in time is
+     * reattached with a fresh socket id.
      */
     async handleDisconnect(io: AppIOServer, socket: AppSocket): Promise<void> {
         const userId = socket.data.session.userId;
@@ -800,28 +884,9 @@ export class MatchRegistry {
 
         logger.info(
             { matchId: match.id, userId, slot: isP1 ? 1 : 2 },
-            'Player dropped — starting reconnect grace'
+            'Player dropped'
         );
-
-        // Schedule forfeit unless they come back. Stash the timer on the
-        // match so handleResume can cancel.
-        const timer = setTimeout(() => {
-            if (match.ended) return;
-            // Still no reconnect — forfeit.
-            const stillDropped = isP1 ? match.p1SocketId === null : match.p2SocketId === null;
-            if (!stillDropped) return;
-            logger.info(
-                { matchId: match.id, userId, slot: isP1 ? 1 : 2 },
-                'Reconnect grace expired — forfeit'
-            );
-            this.endMatch(io, match, {
-                reason: 'disconnect',
-                forfeitedSlot: isP1 ? 1 : 2,
-            }).catch((err) => logger.error({ err }, 'forfeit failed'));
-        }, RECONNECT_GRACE_MS);
-
-        if (isP1) match.p1GraceTimer = timer;
-        else match.p2GraceTimer = timer;
+        void io;
     }
 
     /**
@@ -836,11 +901,11 @@ export class MatchRegistry {
     /**
      * Explicit forfeit by the player. Different from disconnect:
      *   - No grace period — match ends immediately
-     *   - Quitter is recorded as the loser (same outcome as a 60s
-     *     reconnect-grace timeout would have produced)
+     *   - Quitter is recorded as the loser (same outcome as going quiet
+     *     for QUIET_FORFEIT_MS would have produced)
      *
      * Used when the user taps the "Quit Match" button. The opponent
-     * sees match_over right away rather than playing alone for 60s.
+     * sees match_over right away rather than waiting out the silence.
      */
     async handleQuit(
         io: AppIOServer,
@@ -881,14 +946,14 @@ export class MatchRegistry {
 
         const isP1 = match.p1UserId === userId;
         if (isP1) {
-            if (match.p1GraceTimer) clearTimeout(match.p1GraceTimer);
-            match.p1GraceTimer = null;
             match.p1SocketId = socket.id;
+            match.p1HeardAt = Date.now();
         } else {
-            if (match.p2GraceTimer) clearTimeout(match.p2GraceTimer);
-            match.p2GraceTimer = null;
             match.p2SocketId = socket.id;
+            match.p2HeardAt = Date.now();
         }
+        // Back in a bot match: restart its clock before we replay it.
+        this.resumeForPlayer(io, match);
 
         // Replay match state to the new socket — match_found re-establishes
         // opponent info, then match_start so the client phase flips to
@@ -944,8 +1009,10 @@ export class MatchRegistry {
         const lockedUntil = isP1 ? match.p1LockedUntilMs : match.p2LockedUntilMs;
         if (lockedUntil && lockedUntil > Date.now()) socket.emit('powerup_locked', { durationMs: lockedUntil - Date.now() });
         socket.emit('match_tick', { msRemaining: remaining });
-        // Reference io to satisfy the unused-param lint.
-        void io;
+        if (isP1 ? match.p2Quiet : match.p1Quiet) {
+            const quietFor = Date.now() - ((isP1 ? match.p2HeardAt : match.p1HeardAt) ?? Date.now());
+            socket.emit('opponent_connection', { state: 'weak', forfeitInMs: Math.max(0, QUIET_FORFEIT_MS - quietFor) });
+        }
         return { ok: true };
     }
 
@@ -979,7 +1046,10 @@ export class MatchRegistry {
             guessCount: (match.p1IsBot ? match.p1Guesses : match.p2Guesses).length,
         }) + (match.botPenaltyMs ?? 0);
         match.botPenaltyMs = 0;
-        match.botDueAt = Date.now() + delay;
+        // While the bot waits for its player, the guess is due `delay` after
+        // the pause began; resumeForPlayer shifts it past the pause.
+        match.botDueAt = (match.pausedAt ?? Date.now()) + delay;
+        if (match.pausedAt) { match.botHeld = true; return; }
         match.botTimerHandle = setTimeout(() => this.botStep(io, match), delay);
     }
 
@@ -1088,8 +1158,6 @@ export class MatchRegistry {
         if (match.timerHandle) clearInterval(match.timerHandle);
         if (match.endTimerHandle) clearTimeout(match.endTimerHandle);
         if (match.botTimerHandle) clearTimeout(match.botTimerHandle);
-        if (match.p1GraceTimer) clearTimeout(match.p1GraceTimer);
-        if (match.p2GraceTimer) clearTimeout(match.p2GraceTimer);
 
         const outcome = decideOutcome({
             p1Guesses: match.p1Guesses,

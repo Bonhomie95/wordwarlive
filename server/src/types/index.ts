@@ -182,6 +182,10 @@ export interface ServerToClientEvents {
      *  over the opponent's grid. */
     opponent_emoji: (payload: { emoji: string }) => void;
     match_tick: (payload: { msRemaining: number }) => void;
+    /** The opponent's connection: 'weak' when they've been quiet a while or
+     *  dropped (forfeitInMs: when the match goes to you if they stay away and
+     *  you're fine), 'ok' when they're back. Never sent in bot matches. */
+    opponent_connection: (payload: { state: 'ok' | 'weak'; forfeitInMs?: number }) => void;
     match_over: (payload: MatchOver) => void;
     error: (payload: { message: string; code?: string }) => void;
     /** The server is draining for a restart/deploy. Clients may show a brief

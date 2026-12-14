@@ -42,6 +42,9 @@ import { isShuttingDown } from './drain.js';
 
 interface SocketData {
     session: SessionToken;
+    /** Last packet from this client (a pong every 5 s at least): the match
+     *  connection watch reads it. */
+    heardAt?: number;
 }
 
 export type AppIOServer = IOServer<
@@ -66,12 +69,12 @@ export function createSocketServer(http: HttpServer): AppIOServer {
         },
         // Keep the connection light — we don't need binary or large payloads.
         maxHttpBufferSize: 64 * 1024,
-        // Heartbeat tuned for mobile networks. A ping every 25s and a 60s
-        // tolerance means a player on a flaky connection won't get dropped
-        // mid-match just because their packets paused for 30s during a
-        // Wi-Fi → cellular handover.
-        pingInterval: 25_000,
-        pingTimeout: 60_000,
+        // A ping every 5 s gives every app version a pong to answer, so a match
+        // can tell within seconds that a player went quiet (matchHandler's
+        // connection watch: weak at 8 s, the win to the opponent at 15 s).
+        // A socket silent 10 s after a ping is closed; the app reconnects.
+        pingInterval: 5_000,
+        pingTimeout: 10_000,
         // Allow long-polling as a fallback for clients on networks that
         // block websocket upgrades.
         transports: ['websocket', 'polling'],
@@ -134,6 +137,8 @@ export function createSocketServer(http: HttpServer): AppIOServer {
 
     io.on('connection', (socket) => {
         logger.info({ userId: socket.data.session.userId }, 'Socket connected');
+        socket.data.heardAt = Date.now();
+        socket.conn.on('packet', () => { socket.data.heardAt = Date.now(); });
         markOnline(socket.data.session.userId, socket.id).catch(() => {});
         // Invites still waiting for this player (e.g. they opened the app
         // from the challenge notification). A beat later so the app is ready.
