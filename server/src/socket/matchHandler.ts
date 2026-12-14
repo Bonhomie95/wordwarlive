@@ -34,6 +34,7 @@ import { warmMeaning } from '../services/wordMeaningService.js';
 import { payInviteIfDue } from '../services/inviteService.js';
 import { chooseBotGuess, thinkTimeMs, type BotDifficulty } from '../ai/bot.js';
 import type { AppIOServer, AppSocket } from './server.js';
+import { keepLease, LEASE_MS } from './lease.js';
 import type { GuessAck, HintAck, MatchOver, PublicUser } from '../types/index.js';
 
 /** Coins awarded to the winner of a match. Bot games still pay out — the
@@ -141,16 +142,14 @@ registerIndexes('node_leases', [{ key: { id: 1 }, unique: true }]);
 
 // Replaces pg_try_advisory_lock: a lease doc per NODE_ID, renewed by a
 // heartbeat and expiring on its own if the process dies without releasing.
-const LEASE_MS = 30_000;
-const LEASE_HEARTBEAT_MS = 10_000;
 interface NodeLease { id: string; lease_until: Date }
 const LEASE_ACQUIRE_TIMEOUT_MS = 180_000;
 
 export class MatchRegistry {
-    private leaseTimer: NodeJS.Timeout | null = null;
+    private stopLease: (() => void) | null = null;
     async releaseOwnership(): Promise<void> {
-        if (!this.leaseTimer) return;
-        clearInterval(this.leaseTimer); this.leaseTimer = null;
+        if (!this.stopLease) return;
+        this.stopLease(); this.stopLease = null;
         await col<NodeLease>('node_leases').deleteOne({ id: env.nodeId });
     }
     private byMatchId = new Map<string, ActiveMatch>();
@@ -242,21 +241,23 @@ export class MatchRegistry {
         // it is told to stop (which happens once this one is serving), so
         // keep trying for a while instead of dying.
         const deadline = Date.now() + LEASE_ACQUIRE_TIMEOUT_MS;
+        let heldUntil = 0;
         for (;;) {
-            try { await renew(); break; } catch (err) {
+            try { heldUntil = Date.now() + LEASE_MS; await renew(); break; } catch (err) {
                 if ((err as { code?: number }).code !== 11000) throw err;
                 if (Date.now() > deadline) throw new Error('NODE_ID is already running; use one unique stable NODE_ID per instance.');
                 logger.warn({ nodeId: env.nodeId }, 'Match ownership lease held by another instance; retrying');
                 await new Promise((r) => setTimeout(r, 2_000));
             }
         }
-        // Heartbeat renews our own (unexpired) lease; a lost DB kills the node
-        // like the old advisory-lock connection error did.
-        this.leaseTimer = setInterval(() => {
-            leases.updateOne({ id: env.nodeId }, { $set: { lease_until: new Date(Date.now() + LEASE_MS) } })
-                .catch((error) => { logger.fatal({ error }, 'Match ownership lease lost'); process.exit(1); });
-        }, LEASE_HEARTBEAT_MS);
-        this.leaseTimer.unref?.();
+        // Heartbeat renews our own (unexpired) lease. A DB outage that outlasts
+        // it kills the node like the old advisory-lock connection error did.
+        this.stopLease = keepLease(
+            (until) => leases.updateOne({ id: env.nodeId }, { $set: { lease_until: until } }),
+            heldUntil,
+            () => { logger.fatal({ nodeId: env.nodeId }, 'Match ownership lease lost'); process.exit(1); },
+            (err) => logger.warn({ err }, 'Match ownership lease renewal failed; retrying'),
+        );
         const rows = await col<{ state: ActiveMatch }>('match_checkpoints')
             .find({ node_id: env.nodeId, 'state.ended': false }, { projection: { _id: 0, state: 1 } })
             .toArray();
@@ -273,7 +274,7 @@ export class MatchRegistry {
                 continue;
             }
             this.ensureTicker(io);
-            match.endTimerHandle = setTimeout(() => { void this.endMatch(io, match, { reason: 'time_up' }); }, remaining);
+            match.endTimerHandle = setTimeout(() => { void this.endMatch(io, match, { reason: 'time_up' }).catch((err) => logger.error({ err }, 'Recovered match settlement failed')); }, remaining);
             if(match.p1IsBot || match.p2IsBot) this.scheduleBotGuess(io, match);
         }
         // Ended checkpoints commit atomically with all rewards and prevent replay after a crash.

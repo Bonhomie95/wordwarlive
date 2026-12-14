@@ -218,10 +218,15 @@ async function main() {
     setInterval(rollSeason, 3_600_000).unref();
 
     // Render's free plan sleeps after 15 idle minutes; a request to our own
-    // public URL counts as traffic. ponytail: delete once on a paid instance.
+    // public URL counts as traffic. Ping at boot too: a restart re-anchors the
+    // interval, and the gap from the old process's last ping can pass 15 min
+    // (2026-12-14 the server slept 2 h after a crash). ponytail: delete once
+    // on a paid instance.
     const selfUrl = process.env.RENDER_EXTERNAL_URL;
     if (selfUrl) {
-        setInterval(() => void fetch(`${selfUrl}/healthz`).catch(() => {}), 10 * 60_000).unref();
+        const ping = () => void fetch(`${selfUrl}/healthz`).catch(() => {});
+        ping();
+        setInterval(ping, 10 * 60_000).unref();
     }
 
     let shuttingDown = false;
