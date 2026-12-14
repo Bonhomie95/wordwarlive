@@ -20,6 +20,7 @@ import { impact, notify, ImpactStyle, NotificationType } from '../../src/lib/hap
 import { playSound } from '../../src/lib/sound';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import Animated, {
+    FadeIn,
     useAnimatedStyle,
     useSharedValue,
     withSequence,
@@ -31,6 +32,7 @@ import { Keyboard, deriveLetterStates } from '../../src/components/game/Keyboard
 import { Timer } from '../../src/components/game/Timer';
 import { HintButton } from '../../src/components/game/HintButton';
 import { PowerUpBar } from '../../src/components/game/PowerUpBar';
+import { OpponentConnection } from '../../src/components/game/OpponentConnection';
 import { VsSplash } from '../../src/components/game/VsSplash';
 import { PlayerStatsModal } from '../../src/components/game/PlayerStatsModal';
 import { RankBadge } from '../../src/components/ui/RankBadge';
@@ -65,6 +67,7 @@ export default function Match() {
     const phase = useGameStore((s) => s.phase);
     const matchFound = useGameStore((s) => s.matchFound);
     const myGuesses = useGameStore((s) => s.myGuesses);
+    const opponentQuietUntil = useGameStore((s) => s.opponentQuietUntil);
     const oppGuesses = useGameStore((s) => s.oppGuesses);
     const inputCells = useGameStore((s) => s.inputCells);
     const inputCursor = useGameStore((s) => s.inputCursor);
@@ -400,6 +403,7 @@ export default function Match() {
                         hidden={hintsHidden}
                     />
                 </View>
+                {opponentQuietUntil && phase === 'playing' ? <OpponentConnection until={opponentQuietUntil} /> : null}
             </View>
 
             {/* Earned power-ups (hidden when the player owns none). */}
@@ -470,10 +474,16 @@ export default function Match() {
             ) : null}
 
             <View style={styles.kbWrap}>
-                {myGuesses.length >= MAX_GUESSES && phase === 'playing' ? (
-                    <Text style={styles.outOfGuesses} allowFontScaling={false}>
+                {myGuesses.length >= MAX_GUESSES && phase === 'playing' && !myGuesses.at(-1)?.tiles.every((t) => t === 'correct') ? (
+                    // Wait for the last row to flip (Grid: 80 ms stagger + 350 ms flip) so the
+                    // player sees the guess was wrong before being told they're out.
+                    <Animated.Text
+                        entering={FadeIn.delay((matchFound.wordLength - 1) * 80 + 500).duration(250)}
+                        style={styles.outOfGuesses}
+                        allowFontScaling={false}
+                    >
                         Out of guesses. Wait for your opponent, or quit.
-                    </Text>
+                    </Animated.Text>
                 ) : null}
                 <Keyboard
                     onLetter={(l) => appendLetter(l)}

@@ -269,11 +269,13 @@ export interface ClientToServerEvents {
         ack: (resp: GuessAck) => void
     ) => void;
     powerup_use: (
-        payload: { kind: PowerUp; targetGuessIndex?: number },
+        payload: { kind: PowerUp; targetGuessIndex?: number; current?: string },
         ack: (resp: { ok: boolean; error?: string }) => void
     ) => void;
     hint_request: (
-        payload: Record<string, never>,
+        /** `current`: the row being typed (space = empty cell); hints skip
+         *  cells that already hold the right letter. */
+        payload: { current?: string },
         ack: (resp: HintAck) => void
     ) => void;
     match_resume: (
@@ -323,6 +325,10 @@ export interface ServerToClientEvents {
     powerup_locked: (payload: { durationMs: number }) => void;
     opponent_emoji: (payload: { emoji: string }) => void;
     match_tick: (payload: { msRemaining: number }) => void;
+    /** The opponent's connection: 'weak' when they've been quiet a while or
+     *  dropped (forfeitInMs: when the match goes to you if they stay away and
+     *  you're fine), 'ok' when they're back. Never sent in bot matches. */
+    opponent_connection: (payload: { state: 'ok' | 'weak'; forfeitInMs?: number }) => void;
     match_over: (payload: MatchOver) => void;
     error: (payload: { message: string; code?: string }) => void;
     /** The server is draining for a restart/deploy. */

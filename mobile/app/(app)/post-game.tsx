@@ -218,11 +218,12 @@ export default function PostGame() {
         result === 'win' ? colors.primary : result === 'loss' ? colors.danger : colors.textDim;
     const title = result === 'win' ? 'VICTORY!' : result === 'loss' ? 'DEFEAT' : 'DRAW';
     const oppName = matchFound?.opponent?.username ?? 'your rival';
+    const forfeit = matchOver.outcome === 'forfeit';
     const subtitle =
         result === 'win'
-            ? `You defeated ${oppName}`
+            ? forfeit ? `${oppName} left or lost connection` : `You defeated ${oppName}`
             : result === 'loss'
-            ? `${oppName} won this round`
+            ? forfeit ? 'You left or lost connection' : `${oppName} won this round`
             : 'Evenly matched';
     const durationSec = matchOver.matchDurationSec ?? 0;
 

@@ -153,7 +153,7 @@ export default function LeaderboardScreen() {
                     Leaderboard
                 </Text>
                 <Text style={styles.subtitle} allowFontScaling={false}>
-                    Ranked by wins. Ties broken by skill rating.
+                    Ranked by wins minus losses. Fewer losses breaks a tie.
                 </Text>
             </View>
 
@@ -300,7 +300,7 @@ export default function LeaderboardScreen() {
                                 ) : null}
                                 {top3.length > 0 ? (
                                     <Podium
-                                        top3={top3.map((e) => ({ userId: e.userId, username: e.username, score: `${e.wins} W` }))}
+                                        top3={top3.map((e) => ({ userId: e.userId, username: e.username, score: `${e.wins} W · ${e.losses} L` }))}
                                         meId={me?.id ?? null}
                                         onPick={(id) => setPicked(top3.find((e) => e.userId === id) ?? null)}
                                     />

@@ -80,6 +80,9 @@ interface GameState {
     submitting: boolean;
     scrambled: boolean;
     lockedUntilMs: number | null;
+    /** The opponent's connection is weak or gone: when the match goes to us
+     *  if they stay away (server's opponent_connection). Null when fine. */
+    opponentQuietUntil: number | null;
     opponentEmoji: { emoji: string; at: number } | null;
     matchesPlayedSession: number;
     matchesSinceLastInterstitial: number;
@@ -167,6 +170,7 @@ const initial = {
     submitting: false,
     scrambled: false,
     lockedUntilMs: null as number | null,
+    opponentQuietUntil: null as number | null,
     opponentEmoji: null as { emoji: string; at: number } | null,
     hintsRevealed: {} as Record<number, string>,
     freeHintAvailable: true,
@@ -237,6 +241,7 @@ function wireSocket(sock: AppSocket, set: SetFn, get: GetFn): void {
             msRemaining: m.durationSeconds * 1000,
             inputCells: new Array(m.wordLength).fill(null),
             inputCursor: 0,
+            opponentQuietUntil: null,
             // A challenge that produced this match is now resolved.
             incomingChallenge: null,
             pendingChallenge: null,
@@ -278,10 +283,15 @@ function wireSocket(sock: AppSocket, set: SetFn, get: GetFn): void {
         }
     });
 
+    sock.on('opponent_connection', ({ state, forfeitInMs }) => {
+        set({ opponentQuietUntil: state === 'weak' ? Date.now() + (forfeitInMs ?? 0) : null });
+    });
+
     sock.on('match_over', (mo: MatchOver) => {
         set((s) => ({
             phase: 'finished',
             matchOver: mo,
+            opponentQuietUntil: null,
             matchesPlayedSession: s.matchesPlayedSession + 1,
             matchesSinceLastInterstitial: s.matchesSinceLastInterstitial + 1,
             lastMatchDurationSec: mo.matchDurationSec ?? 0,
@@ -407,6 +417,10 @@ function wireSocket(sock: AppSocket, set: SetFn, get: GetFn): void {
     });
 }
 
+/** The row being typed, one character per cell (space = empty), so hints
+ *  skip letters the player already has in the right place. */
+const typedRow = (cells: (string | null)[]) => cells.map((c) => c ?? ' ').join('');
+
 export const useGameStore = create<GameState>((set, get) => ({
     ...initial,
     matchesPlayedSession: 0,
@@ -440,6 +454,7 @@ export const useGameStore = create<GameState>((set, get) => ({
             submitting: false,
             scrambled: false,
             lockedUntilMs: null,
+            opponentQuietUntil: null,
             opponentEmoji: null,
             hintsRevealed: {},
             freeHintAvailable: true,
@@ -515,7 +530,7 @@ export const useGameStore = create<GameState>((set, get) => ({
         return new Promise((resolve) => {
             sock.timeout(8000).emit(
                 'powerup_use',
-                { kind },
+                { kind, current: typedRow(get().inputCells) },
                 (
                     err: Error | null,
                     ack: { ok: boolean; error?: string } = {
@@ -629,7 +644,7 @@ export const useGameStore = create<GameState>((set, get) => ({
         return new Promise<HintAck | null>((resolve) => {
             sock.timeout(8000).emit(
                 'hint_request',
-                {},
+                { current: typedRow(get().inputCells) },
                 (
                     err: Error | null,
                     ack: HintAck = {

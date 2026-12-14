@@ -216,7 +216,9 @@ export const dailyApi = {
             attempt: DailyAttempt | null;
             hints: DailyHintState;
         }>('/api/daily'),
-    hint: () =>
+    /** `current`: the row being typed (space = empty cell); the hint skips
+     *  letters already in the right place. */
+    hint: (current: string) =>
         apiRequest<{
             ok: true;
             position: number;
@@ -226,7 +228,7 @@ export const dailyApi = {
             coinsRemaining: number;
             hintCreditsRemaining: number;
             lifetimeHintsUsed: number;
-        }>('/api/daily/hint', { method: 'POST', body: {} }),
+        }>('/api/daily/hint', { method: 'POST', body: { current } }),
     guess: (guess: string) =>
         apiRequest<{
             ok: boolean;

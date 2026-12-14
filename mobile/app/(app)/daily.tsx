@@ -191,7 +191,7 @@ export default function DailyChallengeScreen() {
         setHintBusy(true);
         setLastError(null);
         try {
-            const r = await dailyApi.hint();
+            const r = await dailyApi.hint(board.map((c) => c ?? ' ').join(''));
             setHintState((prev) => ({
                 hintsUsed: (prev?.hintsUsed ?? 0) + 1,
                 hintCap: prev?.hintCap ?? 1,
