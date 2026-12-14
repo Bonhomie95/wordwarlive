@@ -15,7 +15,9 @@
 import { useCallback, useState } from 'react';
 import {
     ActivityIndicator,
+    KeyboardAvoidingView,
     Modal,
+    Platform,
     ScrollView,
     Share,
     StyleSheet,
@@ -185,198 +187,208 @@ export default function FriendsScreen() {
 
     return (
         <SafeAreaView style={styles.safe} edges={['top']}>
-            {/* Keeps the code field above the keyboard (the invite card pushed it down). */}
-            <ScrollView
-                contentContainerStyle={styles.scroll}
-                automaticallyAdjustKeyboardInsets
-                keyboardShouldPersistTaps="handled"
+            {/* Keeps the code field above the keyboard (the invite card pushed it
+                down). iOS: automaticallyAdjustKeyboardInsets. Android runs
+                edge-to-edge, where adjustResize no longer shrinks the screen,
+                so pad by the keyboard and the ScrollView scrolls to the field. */}
+            <KeyboardAvoidingView
+                style={styles.flex}
+                behavior={Platform.OS === 'android' ? 'padding' : undefined}
             >
-                <View style={styles.header}>
-                    <Pressable
-                        onPress={() => router.back()}
-                        hitSlop={12}
-                        style={styles.backBtn}
-                        accessibilityRole="button"
-                        accessibilityLabel="Go back"
-                    >
-                        <Ionicons name="chevron-back" size={24} color={colors.text} />
-                    </Pressable>
-                    <Text style={styles.title} allowFontScaling={false}>
-                        Friends
-                    </Text>
-                </View>
+                <ScrollView
+                    contentContainerStyle={styles.scroll}
+                    automaticallyAdjustKeyboardInsets
+                    keyboardShouldPersistTaps="handled"
+                >
+                    <View style={styles.header}>
+                        <Pressable
+                            onPress={() => router.back()}
+                            hitSlop={12}
+                            style={styles.backBtn}
+                            accessibilityRole="button"
+                            accessibilityLabel="Go back"
+                        >
+                            <Ionicons name="chevron-back" size={24} color={colors.text} />
+                        </Pressable>
+                        <Text style={styles.title} allowFontScaling={false}>
+                            Friends
+                        </Text>
+                    </View>
 
-                {/* Invite friends */}
-                {invite && (
+                    {/* Invite friends */}
+                    {invite && (
+                        <View style={styles.card}>
+                            <Text style={styles.cardLabel} allowFontScaling={false}>
+                                INVITE FRIENDS
+                            </Text>
+                            <Text style={styles.codeText} allowFontScaling={false} selectable>
+                                {invite.code}
+                            </Text>
+                            <Text style={styles.hint} allowFontScaling={false}>
+                                {invite.rewarded < invite.cap
+                                    ? `When a new player enters your invite code and plays a match, you both get ${invite.reward} coins. ${invite.rewarded} of ${invite.cap} friends so far.`
+                                    : `New players who enter your invite code still get ${invite.reward} coins. You've had the bonus for all ${invite.cap} friends.`}
+                            </Text>
+                            <Button label="SHARE INVITE" onPress={onShareInvite} icon="share-social" />
+                        </View>
+                    )}
+
+                    {/* Play with a friend */}
                     <View style={styles.card}>
                         <Text style={styles.cardLabel} allowFontScaling={false}>
-                            INVITE FRIENDS
+                            PLAY WITH A FRIEND
                         </Text>
-                        <Text style={styles.codeText} allowFontScaling={false} selectable>
-                            {invite.code}
-                        </Text>
-                        <Text style={styles.hint} allowFontScaling={false}>
-                            {invite.rewarded < invite.cap
-                                ? `When a new player enters your invite code and plays a match, you both get ${invite.reward} coins. ${invite.rewarded} of ${invite.cap} friends so far.`
-                                : `New players who enter your invite code still get ${invite.reward} coins. You've had the bonus for all ${invite.cap} friends.`}
-                        </Text>
-                        <Button label="SHARE INVITE" onPress={onShareInvite} icon="share-social" />
+                        {myCode ? (
+                            <>
+                                <Text style={styles.codeText} allowFontScaling={false}>
+                                    {myCode}
+                                </Text>
+                                <Text style={styles.hint} allowFontScaling={false}>
+                                    Keep WordWar open. The match starts the moment your
+                                    friend enters this code, and you become friends.
+                                    Expires in 15 minutes.
+                                </Text>
+                                <Button label="SHARE CODE" onPress={onShareCode} icon="share-social" />
+                            </>
+                        ) : (
+                            <>
+                                <Text style={styles.hint} allowFontScaling={false}>
+                                    Get a code, send it to a friend, and play them 1v1
+                                    as soon as they enter it.
+                                </Text>
+                                <Button label="GENERATE CODE" onPress={onGenerateCode} busy={busy} />
+                            </>
+                        )}
                     </View>
-                )}
 
-                {/* Play with a friend */}
-                <View style={styles.card}>
-                    <Text style={styles.cardLabel} allowFontScaling={false}>
-                        PLAY WITH A FRIEND
-                    </Text>
-                    {myCode ? (
-                        <>
-                            <Text style={styles.codeText} allowFontScaling={false}>
-                                {myCode}
-                            </Text>
-                            <Text style={styles.hint} allowFontScaling={false}>
-                                Keep WordWar open. The match starts the moment your
-                                friend enters this code, and you become friends.
-                                Expires in 15 minutes.
-                            </Text>
-                            <Button label="SHARE CODE" onPress={onShareCode} icon="share-social" />
-                        </>
-                    ) : (
-                        <>
-                            <Text style={styles.hint} allowFontScaling={false}>
-                                Get a code, send it to a friend, and play them 1v1
-                                as soon as they enter it.
-                            </Text>
-                            <Button label="GENERATE CODE" onPress={onGenerateCode} busy={busy} />
-                        </>
-                    )}
-                </View>
-
-                {/* Join a friend */}
-                <View style={styles.card}>
-                    <Text style={styles.cardLabel} allowFontScaling={false}>
-                        JOIN A FRIEND
-                    </Text>
-                    {invite?.canRedeem && (
-                        <Text style={styles.hint} allowFontScaling={false}>
-                            New here? Enter a friend&apos;s 8-character invite code and you both
-                            get {invite.reward} coins after your next match.
+                    {/* Join a friend */}
+                    <View style={styles.card}>
+                        <Text style={styles.cardLabel} allowFontScaling={false}>
+                            JOIN A FRIEND
                         </Text>
-                    )}
-                    <TextInput
-                        value={redeemCode}
-                        onChangeText={setRedeemCode}
-                        placeholder="Match or invite code"
-                        placeholderTextColor={colors.textMuted}
-                        style={styles.input}
-                        autoCapitalize="characters"
-                        autoCorrect={false}
-                        maxLength={8}
-                        accessibilityLabel="Friend's match or invite code"
-                    />
-                    <Button
-                        label={redeemCode.trim().length === 8 ? 'USE INVITE CODE' : 'JOIN MATCH'}
-                        onPress={onJoin}
-                        busy={busy}
-                        disabled={redeemCode.trim().length < 4}
-                    />
-                </View>
-
-                {/* Friend list */}
-                <View style={styles.section}>
-                    <Text style={styles.sectionHeader} allowFontScaling={false}>
-                        Your friends ({friends.length})
-                    </Text>
-                    {friends.length === 0 ? (
-                        <Text style={styles.empty} allowFontScaling={false}>
-                            No friends yet. Play someone with a code above and they&apos;ll show up here.
-                        </Text>
-                    ) : (
-                        <>
-                            <Text style={styles.listHint} allowFontScaling={false}>
-                                Tap an online friend to challenge them to a match.
+                        {invite?.canRedeem && (
+                            <Text style={styles.hint} allowFontScaling={false}>
+                                New here? Enter a friend&apos;s 8-character invite code and you both
+                                get {invite.reward} coins after your next match.
                             </Text>
-                            {friends.map((f) => (
-                                <Pressable
-                                    key={f.userId}
-                                    onPress={() => onChallengeFriend(f)}
-                                    disabled={challenging || !!pendingChallenge}
-                                    style={({ pressed }) => [
-                                        styles.friendRow,
-                                        pressed && f.isOnline
-                                            ? styles.friendRowPressed
-                                            : null,
-                                    ]}
-                                >
-                                    <RankBadge
-                                        tier={f.rankTier as RankTier}
-                                        size="sm"
-                                    />
-                                    <View style={{ flex: 1 }}>
-                                        <Text
-                                            style={styles.friendName}
-                                            allowFontScaling={false}
-                                        >
-                                            {f.username}
-                                        </Text>
-                                        <Text
-                                            style={styles.friendMeta}
-                                            allowFontScaling={false}
-                                        >
-                                            {f.rankPoints} RP
-                                            {f.isOnline ? ' · online' : ' · offline'}
-                                        </Text>
-                                    </View>
-                                    {/* Challenge affordance */}
-                                    <View
-                                        style={[
-                                            styles.challengePill,
-                                            f.isOnline
-                                                ? null
-                                                : styles.challengePillOff,
+                        )}
+                        <TextInput
+                            value={redeemCode}
+                            onChangeText={setRedeemCode}
+                            placeholder="Match or invite code"
+                            placeholderTextColor={colors.textMuted}
+                            style={styles.input}
+                            autoCapitalize="characters"
+                            autoCorrect={false}
+                            maxLength={8}
+                            returnKeyType="go"
+                            onSubmitEditing={() => !busy && redeemCode.trim().length >= 4 && onJoin()}
+                            accessibilityLabel="Friend's match or invite code"
+                        />
+                        <Button
+                            label={redeemCode.trim().length === 8 ? 'USE INVITE CODE' : 'JOIN MATCH'}
+                            onPress={onJoin}
+                            busy={busy}
+                            disabled={redeemCode.trim().length < 4}
+                        />
+                    </View>
+
+                    {/* Friend list */}
+                    <View style={styles.section}>
+                        <Text style={styles.sectionHeader} allowFontScaling={false}>
+                            Your friends ({friends.length})
+                        </Text>
+                        {friends.length === 0 ? (
+                            <Text style={styles.empty} allowFontScaling={false}>
+                                No friends yet. Play someone with a code above and they&apos;ll show up here.
+                            </Text>
+                        ) : (
+                            <>
+                                <Text style={styles.listHint} allowFontScaling={false}>
+                                    Tap an online friend to challenge them to a match.
+                                </Text>
+                                {friends.map((f) => (
+                                    <Pressable
+                                        key={f.userId}
+                                        onPress={() => onChallengeFriend(f)}
+                                        disabled={challenging || !!pendingChallenge}
+                                        style={({ pressed }) => [
+                                            styles.friendRow,
+                                            pressed && f.isOnline
+                                                ? styles.friendRowPressed
+                                                : null,
                                         ]}
                                     >
-                                        <Ionicons
-                                            name="flash"
-                                            size={12}
-                                            color={
-                                                f.isOnline
-                                                    ? colors.bg
-                                                    : colors.textMuted
-                                            }
+                                        <RankBadge
+                                            tier={f.rankTier as RankTier}
+                                            size="sm"
                                         />
-                                        <Text
+                                        <View style={{ flex: 1 }}>
+                                            <Text
+                                                style={styles.friendName}
+                                                allowFontScaling={false}
+                                            >
+                                                {f.username}
+                                            </Text>
+                                            <Text
+                                                style={styles.friendMeta}
+                                                allowFontScaling={false}
+                                            >
+                                                {f.rankPoints} RP
+                                                {f.isOnline ? ' · online' : ' · offline'}
+                                            </Text>
+                                        </View>
+                                        {/* Challenge affordance */}
+                                        <View
                                             style={[
-                                                styles.challengePillText,
-                                                {
-                                                    color: f.isOnline
-                                                        ? colors.bg
-                                                        : colors.textMuted,
-                                                },
+                                                styles.challengePill,
+                                                f.isOnline
+                                                    ? null
+                                                    : styles.challengePillOff,
                                             ]}
-                                            allowFontScaling={false}
                                         >
-                                            VS
-                                        </Text>
-                                    </View>
-                                    <Pressable
-                                        onPress={() => onRemoveFriend(f)}
-                                        hitSlop={12}
-                                        accessibilityRole="button"
-                                        accessibilityLabel={`Remove ${f.username} from friends`}
-                                    >
-                                        <Ionicons
-                                            name="close-circle"
-                                            size={20}
-                                            color={colors.textMuted}
-                                        />
+                                            <Ionicons
+                                                name="flash"
+                                                size={12}
+                                                color={
+                                                    f.isOnline
+                                                        ? colors.bg
+                                                        : colors.textMuted
+                                                }
+                                            />
+                                            <Text
+                                                style={[
+                                                    styles.challengePillText,
+                                                    {
+                                                        color: f.isOnline
+                                                            ? colors.bg
+                                                            : colors.textMuted,
+                                                    },
+                                                ]}
+                                                allowFontScaling={false}
+                                            >
+                                                VS
+                                            </Text>
+                                        </View>
+                                        <Pressable
+                                            onPress={() => onRemoveFriend(f)}
+                                            hitSlop={12}
+                                            accessibilityRole="button"
+                                            accessibilityLabel={`Remove ${f.username} from friends`}
+                                        >
+                                            <Ionicons
+                                                name="close-circle"
+                                                size={20}
+                                                color={colors.textMuted}
+                                            />
+                                        </Pressable>
                                     </Pressable>
-                                </Pressable>
-                            ))}
-                        </>
-                    )}
-                </View>
-            </ScrollView>
+                                ))}
+                            </>
+                        )}
+                    </View>
+                </ScrollView>
+            </KeyboardAvoidingView>
 
             {/* Waiting-for-friend overlay. Same spinner-style wait as
                 matchmaking; closes itself when the friend accepts (the
@@ -413,6 +425,7 @@ export default function FriendsScreen() {
 
 const styles = makeThemedStyles(() => StyleSheet.create({
     safe: { ...contentColumn, backgroundColor: colors.bg },
+    flex: { flex: 1 },
     scroll: { padding: spacing.md, paddingBottom: spacing.xxl, gap: spacing.md },
     header: {
         flexDirection: 'row',
