@@ -7,7 +7,6 @@
 import { useState } from 'react';
 import {
     KeyboardAvoidingView,
-    Platform,
     ScrollView,
     StyleSheet,
     Text,
@@ -132,9 +131,11 @@ export default function LinkAccount() {
 
     return (
         <SafeAreaView style={styles.safe} edges={['top']}>
+            {/* Pad on Android too: it runs edge-to-edge, where adjustResize no longer
+                shrinks the screen, so the keyboard would cover the form. */}
             <KeyboardAvoidingView
                 style={styles.flex}
-                behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+                behavior="padding"
             >
                 <ScrollView
                     contentContainerStyle={styles.scroll}

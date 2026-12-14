@@ -2,6 +2,7 @@ import { useState } from 'react';
 import {
     KeyboardAvoidingView,
     Platform,
+    ScrollView,
     StyleSheet,
     Text,
     TextInput,
@@ -88,90 +89,98 @@ export default function Login() {
 
     return (
         <Screen>
+            {/* Pad on Android too: it runs edge-to-edge, where adjustResize no longer
+                shrinks the screen, so the keyboard would cover the form. */}
             <KeyboardAvoidingView
                 style={styles.kav}
-                behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+                behavior="padding"
             >
-                <View style={styles.flex}>
-                    <Text style={styles.title} allowFontScaling={false}>
-                        {knownEmail ? 'Welcome back' : 'Your email'}
-                    </Text>
-                    <Text style={styles.subtitle} allowFontScaling={false}>
-                        {knownEmail
-                            ? 'Enter your password to pick up where you left off.'
-                            : "We'll sign you in, or set up your account if you're new."}
-                    </Text>
+                <ScrollView
+                    contentContainerStyle={styles.scroll}
+                    keyboardShouldPersistTaps="handled"
+                    showsVerticalScrollIndicator={false}
+                >
+                    <View style={styles.flex}>
+                        <Text style={styles.title} allowFontScaling={false}>
+                            {knownEmail ? 'Welcome back' : 'Your email'}
+                        </Text>
+                        <Text style={styles.subtitle} allowFontScaling={false}>
+                            {knownEmail
+                                ? 'Enter your password to pick up where you left off.'
+                                : "We'll sign you in, or set up your account if you're new."}
+                        </Text>
 
-                    <View style={styles.form}>
-                        <Field
-                            label="Email"
-                            value={email}
-                            onChangeText={setEmail}
-                            autoCapitalize="none"
-                            autoComplete="email"
-                            keyboardType="email-address"
-                            editable={!knownEmail}
-                            autoFocus
-                            onSubmitEditing={onContinue}
-                        />
+                        <View style={styles.form}>
+                            <Field
+                                label="Email"
+                                value={email}
+                                onChangeText={setEmail}
+                                autoCapitalize="none"
+                                autoComplete="email"
+                                keyboardType="email-address"
+                                editable={!knownEmail}
+                                autoFocus
+                                onSubmitEditing={onContinue}
+                            />
+                            {knownEmail ? (
+                                <>
+                                    <Field
+                                        label="Password"
+                                        value={password}
+                                        onChangeText={setPassword}
+                                        secureTextEntry
+                                        autoComplete="password"
+                                        autoFocus
+                                        onSubmitEditing={onSignIn}
+                                    />
+                                    <Pressable
+                                        onPress={() =>
+                                            appAlert(
+                                                'Forgot your password?',
+                                                'Email support from the address you signed up with and we will reset it for you.',
+                                                [
+                                                    { text: 'Cancel', style: 'cancel' },
+                                                    {
+                                                        text: 'Email support',
+                                                        onPress: () => contactSupport('WordWar password reset'),
+                                                    },
+                                                ]
+                                            )
+                                        }
+                                        hitSlop={8}
+                                        accessibilityRole="button"
+                                        accessibilityLabel="Forgot password"
+                                    >
+                                        <Text style={styles.forgot} allowFontScaling={false}>
+                                            Forgot password?
+                                        </Text>
+                                    </Pressable>
+                                </>
+                            ) : null}
+                        </View>
+                    </View>
+
+                    <View style={styles.actions}>
                         {knownEmail ? (
                             <>
-                                <Field
-                                    label="Password"
-                                    value={password}
-                                    onChangeText={setPassword}
-                                    secureTextEntry
-                                    autoComplete="password"
-                                    autoFocus
-                                    onSubmitEditing={onSignIn}
+                                <Button label="Sign in" onPress={onSignIn} busy={busy} />
+                                <Button
+                                    label="Use a different email"
+                                    onPress={() => {
+                                        setKnownEmail(null);
+                                        setPassword('');
+                                    }}
+                                    variant="ghost"
                                 />
-                                <Pressable
-                                    onPress={() =>
-                                        appAlert(
-                                            'Forgot your password?',
-                                            'Email support from the address you signed up with and we will reset it for you.',
-                                            [
-                                                { text: 'Cancel', style: 'cancel' },
-                                                {
-                                                    text: 'Email support',
-                                                    onPress: () => contactSupport('WordWar password reset'),
-                                                },
-                                            ]
-                                        )
-                                    }
-                                    hitSlop={8}
-                                    accessibilityRole="button"
-                                    accessibilityLabel="Forgot password"
-                                >
-                                    <Text style={styles.forgot} allowFontScaling={false}>
-                                        Forgot password?
-                                    </Text>
-                                </Pressable>
                             </>
-                        ) : null}
+                        ) : (
+                            <>
+                                <Button label="Continue" onPress={onContinue} busy={checking} />
+                                <Button label="Back" onPress={() => router.back()} variant="ghost" />
+                            </>
+                        )}
                     </View>
-                </View>
-
-                <View style={styles.actions}>
-                    {knownEmail ? (
-                        <>
-                            <Button label="Sign in" onPress={onSignIn} busy={busy} />
-                            <Button
-                                label="Use a different email"
-                                onPress={() => {
-                                    setKnownEmail(null);
-                                    setPassword('');
-                                }}
-                                variant="ghost"
-                            />
-                        </>
-                    ) : (
-                        <>
-                            <Button label="Continue" onPress={onContinue} busy={checking} />
-                            <Button label="Back" onPress={() => router.back()} variant="ghost" />
-                        </>
-                    )}
-                </View>
+                </ScrollView>
             </KeyboardAvoidingView>
         </Screen>
     );
@@ -216,6 +225,9 @@ function Field(p: FieldProps) {
 
 const styles = makeThemedStyles(() => StyleSheet.create({
     kav: { flex: 1, paddingHorizontal: spacing.xl, paddingTop: spacing.lg },
+    // Grows to the screen so the actions sit at the bottom, and scrolls when
+    // the keyboard leaves too little room (as in register).
+    scroll: { flexGrow: 1 },
     flex: { flex: 1 },
     title: {
         fontFamily: typography.familyDisplay,
