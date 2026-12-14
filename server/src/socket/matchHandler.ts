@@ -1397,10 +1397,13 @@ export class MatchRegistry {
         const p2Result: 'win' | 'loss' | 'tie' =
             winner === 'p2' ? 'win' : winner === 'tie' ? 'tie' : 'loss';
 
+        // Players see 'forfeit' when a quit or a dropped connection decided it;
+        // match history keeps the solved outcome.
+        const shownOutcome: MatchOver['outcome'] = opts.reason === 'disconnect' ? 'forfeit' : outcome;
         const p1Payload: MatchOver = {
             matchId: match.id,
             result: p1Result,
-            outcome,
+            outcome: shownOutcome,
             word: match.p1Word,
             rankDelta: p1Delta,
             previousRankPoints: p1.rank_points,
@@ -1431,7 +1434,7 @@ export class MatchRegistry {
         const p2Payload: MatchOver = {
             matchId: match.id,
             result: p2Result,
-            outcome,
+            outcome: shownOutcome,
             word: match.p2Word,
             rankDelta: p2Delta,
             previousRankPoints: p2.rank_points,

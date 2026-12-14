@@ -96,7 +96,11 @@ describe.skipIf(!hasDb)('invite reward', () => {
                 const ack = await matchRegistry.handleGuess(io, { id: `s-${invitee.id}`, data: { session: { userId: invitee.id } }, emit: () => {} } as any, 'SLATE');
                 expect(ack).toMatchObject({ ok: true });
             }
+            const over: { outcome: string }[] = [];
+            io.to = () => ({ emit: (ev: string, p: { outcome: string }) => ev === 'match_over' && over.push(p) });
             await reg.endMatch(io, match, end);
+            // Both players are told a quit decided it, so the app can say who left.
+            expect(over.map((p) => p.outcome === 'forfeit')).toEqual(end.reason === 'disconnect' ? [true, true] : [false, false]);
             await col('match_checkpoints').deleteOne({ id: match.id });
         };
         const paid = async () => (await col<{ invite_paid?: boolean }>('users').findOne({ id: invitee.id }))!.invite_paid;
