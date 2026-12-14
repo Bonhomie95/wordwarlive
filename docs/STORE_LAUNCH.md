@@ -146,9 +146,10 @@ Identifiers:
   - ✅ **iOS 1.0.7 build 33 live** (32 + iOS keyboard fix for the
     Mystery word fields; released automatically on approval). What's New
     covers 1.0.6 + 1.0.7 in all 78 listings.
-- ⏳ 2026-12-10 **1.0.10 in review on both stores (iOS 38, Android 31)**. Built
-  2026-12-09 to be held until Sunday; the owner said to send it the next
-  morning.
+- ✅ 2026-12-11 **1.0.10 live on both stores (iOS 38, Android 31).** iOS
+  released 2026-12-11 04:41 UTC (iTunes lookup: 1.0.10); the public Play page
+  shows the 1.0.10 What's New ("Updated on Dec 10"). Built 2026-12-09 to be
+  held until Sunday; the owner said to send it the next morning.
   - App: an "Update required" screen when the server says this version is
     too old (Update now → the store page); 2 hints for words of 6+ letters
     (was 8+); Scramble jumbles the rival's board letters for 5 s (visual
@@ -163,7 +164,7 @@ Identifiers:
     `MIN_IOS_VERSION` / `MIN_ANDROID_VERSION` (e8bf705); hint cap 2 from 6
     letters in matches and the daily, Scramble on a computer player delays
     its next guess 5 s, `net_ping` (59041b5, 9b2fb59).
-  - Built 2026-12-09 from 397c3b9, **not uploaded anywhere yet**. Files are
+  - Built 2026-12-09 from 397c3b9 (uploaded 2026-12-10, see below). Files are
     outside the repo in `/Users/bonhomie/Documents/DEV/mobile/wordwar-builds/1.0.10/`: iOS build 38 `wordwar-1.0.10-38.ipa`
     (sha256 aa3aa309…f6a9, App Store profile, Bonhomie LLC) and Android
     versionCode 31 `wordwar-1.0.10-31.aab` (sha256 7caa7c6f…9986, upload key
@@ -199,7 +200,7 @@ Identifiers:
     first be used when 1.0.11 ships: once 1.0.11 is live in a store (allow
     about a day), set `MIN_IOS_VERSION` / `MIN_ANDROID_VERSION` to 1.0.11 on
     Render and every 1.0.10 app shows the update screen. Empty = off.
-- ⏳ 2026-12-08 **1.0.9: store media + polish.** First store item is now a
+- ✅ 2026-12-08 **1.0.9: store media + polish (live on both).** First store item is now a
   24 s gameplay video of one real ranked match (`store-assets/video/`), and
   every screenshot is a real capture with Play-safe captions. App: glow no
   longer boxed in on iOS, tab screens without the empty band above the tab
