@@ -203,7 +203,7 @@ export default function DailyChallengeScreen() {
                 ],
                 solved: r.solved,
                 guessCount: r.guessCount,
-                durationMs: prev?.durationMs ?? 0,
+                durationMs: r.durationMs ?? prev?.durationMs ?? 0, // the server's clock; older servers send none
                 startedAt: prev?.startedAt ?? Date.now(),
             }));
             if (r.solved) {

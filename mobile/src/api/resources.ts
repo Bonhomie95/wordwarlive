@@ -235,6 +235,8 @@ export const dailyApi = {
             tiles: ('correct' | 'misplaced' | 'wrong')[];
             solved: boolean;
             guessCount: number;
+            /** Solve time so far; final once solved. */
+            durationMs?: number;
             error?: string;
             errorCode?: string;
         }>('/api/daily/guess', { method: 'POST', body: { guess } }),
