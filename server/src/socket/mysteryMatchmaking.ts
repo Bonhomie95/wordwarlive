@@ -191,6 +191,8 @@ class MysteryHub {
 
             const human = await findUserById(entry.userId);
             if (!human) return;
+            // Matched another way meanwhile: keep their word for next time.
+            if (matchRegistry.isBusy(entry.userId)) return;
 
             // The human races a DIFFERENT random word of the same length —
             // solving their OWN submission would be trivial. We retry a few
@@ -250,3 +252,4 @@ class MysteryHub {
 }
 
 export const mysteryHub = new MysteryHub();
+matchRegistry.onPlayerMatched.push((userId) => mysteryHub.leave(userId));

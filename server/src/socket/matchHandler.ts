@@ -284,13 +284,26 @@ export class MatchRegistry {
     }
 
     private startingPlayers = new Set<string>();
+    /** Called with each player's id as a match starts. The queues subscribe, so
+     *  a player matched any other way (friend challenge, private code, the other
+     *  queue) can't be paired again from an entry they left behind. */
+    readonly onPlayerMatched: Array<(userId: string) => void> = [];
+
+    /** In a match or starting one: what startMatch refuses. */
+    isBusy(userId: string): boolean {
+        return this.byUserId.has(userId) || this.startingPlayers.has(userId);
+    }
+
     async startMatch(io: AppIOServer, args: StartArgs): Promise<void> {
         const ids = [args.p1UserId, args.p2UserId];
-        if (ids[0] === ids[1] || ids.some((id) => this.byUserId.has(id) || this.startingPlayers.has(id))) {
+        if (ids[0] === ids[1] || ids.some((id) => this.isBusy(id))) {
             throw new Error('Player already has an active match');
         }
         ids.forEach((id) => this.startingPlayers.add(id));
-        try { await this.createMatch(io, args); }
+        try {
+            for (const id of ids) this.onPlayerMatched.forEach((leaveQueue) => leaveQueue(id));
+            await this.createMatch(io, args);
+        }
         finally { ids.forEach((id) => this.startingPlayers.delete(id)); }
     }
 

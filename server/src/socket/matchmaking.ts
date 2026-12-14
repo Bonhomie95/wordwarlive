@@ -187,14 +187,26 @@ class MatchmakingHub {
         const oppMeta: QueueMeta = JSON.parse(opponentMetaRaw);
         const myMeta: QueueMeta = JSON.parse(myMetaRaw);
 
-        await matchRegistry.startMatch(io, {
-            p1SocketId: myMeta.socketId,
-            p2SocketId: oppMeta.socketId,
-            p1UserId: myMeta.userId,
-            p2UserId: oppMeta.userId,
-            p1IsBot: false,
-            p2IsBot: false,
-        });
+        try {
+            await matchRegistry.startMatch(io, {
+                p1SocketId: myMeta.socketId,
+                p2SocketId: oppMeta.socketId,
+                p1UserId: myMeta.userId,
+                p2UserId: oppMeta.userId,
+                p1IsBot: false,
+                p2IsBot: false,
+            });
+        } catch (err) {
+            // One side got into a match another way while we paired them
+            // (friend challenge, private code, Mystery). Put the other one back
+            // in the queue, with its original wait time, instead of dropping it.
+            const free = [myMeta, oppMeta].filter((m) => !matchRegistry.isBusy(m.userId));
+            if (free.length !== 1) throw err;
+            const back = free[0]!;
+            await redis.zadd(QUEUE_KEY, back.rankPoints, back.userId);
+            await redis.set(META_KEY(back.userId), JSON.stringify(back), 'EX', 600);
+            logger.info({ userId: back.userId }, 'Opponent was matched elsewhere; back in the queue');
+        }
     }
 
     /**
@@ -269,8 +281,12 @@ class MatchmakingHub {
         if (!policy.allowed || Date.now()-humanMeta.enqueuedAt < humanMeta.botAfterMs*policy.waitMultiplier) { this.botSpawning.delete(humanMeta.userId); return; }
         // Remove the human from the queue first.
         const removed = await redis.zrem(QUEUE_KEY, humanMeta.userId);
-        if (removed === 0) return; // someone else matched them already
+        // Someone else matched them already. Clear the flag either way, or no
+        // bot would ever be spawned for this player's next search.
+        if (removed === 0) { this.botSpawning.delete(humanMeta.userId); return; }
         await redis.del(META_KEY(humanMeta.userId));
+        // Matched another way meanwhile: don't create a bot that can't start.
+        if (matchRegistry.isBusy(humanMeta.userId)) { this.botSpawning.delete(humanMeta.userId); return; }
 
         // Create a bot user with a fresh realistic username and plausible
         // stats — generated each match so the player doesn't see the same
@@ -309,3 +325,4 @@ class MatchmakingHub {
 }
 
 export const matchmakingHub = new MatchmakingHub();
+matchRegistry.onPlayerMatched.push((userId) => matchmakingHub.leave(userId));
