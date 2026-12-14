@@ -146,6 +146,54 @@ Identifiers:
   - ✅ **iOS 1.0.7 build 33 live** (32 + iOS keyboard fix for the
     Mystery word fields; released automatically on approval). What's New
     covers 1.0.6 + 1.0.7 in all 78 listings.
+- ⏳ 2026-12-14 **1.0.11 submitted to both stores (iOS 39, Android 32), plus
+  the Holiday Double Prizes event.**
+  - App: invite codes. Every player has a permanent 8-character code on the
+    Friends screen (INVITE FRIENDS card, SHARE INVITE) and in every result
+    they share. A player in their first 7 days enters a friend's code in the
+    Friends JOIN field (8 characters = invite code, 6 = match code). Both
+    get 100 coins after the new player's next real match (at least one
+    guess, no quit); an inviter is paid for at most 10 friends. The rating
+    prompt now comes after the 2nd win (was 3 days or 3 launches), still at
+    most 3 asks. On iOS the Friends screen scrolls the code field above the
+    keyboard.
+  - Server (live for every version): `GET /api/invites/me`,
+    `POST /api/invites/redeem`, payout at match end (2aeedf0); grants are in
+    `coin_grants` with source `invite_reward`. Holiday Double Prizes: boards
+    closing after 2026-12-20 00:00Z, up to 2027-01-05 00:00Z, pay double
+    (db0a591).
+  - Store: App Store in-app event "Holiday Double Prizes" (Competition,
+    Dec 20 to Jan 4; appEvent 6847032670; art in
+    `store-assets/events/holiday-2026/`, 2dce46d), submitted 08:56Z (review
+    submission 35285c85-34d1-45b0-aad1-eba368a24b11). English keywords
+    (en-US, en-GB, en-CA): dropped brain and vocabulary, added vs, 2, two,
+    player (94 of 100 characters); en-AU keeps its own list. What's New in
+    all 78 listings (0a6d85d). The 74 non-English texts are machine
+    translations; the least certain are zu, sw, am, my, km, lo, si, or, hy,
+    ka, kk, ky, mn, is.
+  - Built 2026-12-14 from f34b762. Files are outside the repo in
+    `/Users/bonhomie/Documents/DEV/mobile/wordwar-builds/1.0.11/`: iOS build
+    39 `wordwar-1.0.11-39.ipa` (sha256 6315cb8c…b32c) and Android
+    versionCode 32 `wordwar-1.0.11-32.aab` (sha256 7acb3f37…88b0).
+  - iOS: build 39 uploaded with `eas submit` (EAS submission d98486d7),
+    VALID. Version 1.0.11 (0d27f818-b06d-4c36-bcef-22468dba8f69) created
+    through ASC's iris API; What's New in all 50 languages from 0a6d85d.
+    Review submission bac1ebcc-b1df-462b-bf6e-6708b9c6a383 → Waiting for
+    Review at 09:47Z; releases automatically on approval. Apple accepted it
+    while the event's submission was still waiting.
+  - Android: versionCode 32 committed to the production track with
+    `release-play.cjs` (full rollout, notes in 80 languages) → Google
+    review. If managed publishing holds it after approval, press Publish.
+  - Tested: server suite (151 passed), invite tests on real matches, CI
+    green on 2aeedf0, f34b762 and 0a6d85d, `check:release` endpoints. In the
+    iOS simulator (dev build, local server): invite card, a wrong and a right
+    code, payout after a match with a computer player (inviter +100, new
+    player +100), the rating sheet after the 2nd win, the invite line in
+    shared results. Not tested: Android (the WordWar emulator was in use by
+    another project), the bonus push notifications, the release binaries
+    themselves. Android risk: the app runs edge-to-edge (React Native 0.86),
+    where `adjustResize` may not lift the screen, so the keyboard may cover
+    the Friends code field (the iOS fix doesn't apply on Android).
 - ✅ 2026-12-11 **1.0.10 live on both stores (iOS 38, Android 31).** iOS
   released 2026-12-11 04:41 UTC (iTunes lookup: 1.0.10); the public Play page
   shows the 1.0.10 What's New ("Updated on Dec 10"). Built 2026-12-09 to be
