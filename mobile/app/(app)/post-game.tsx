@@ -218,13 +218,8 @@ export default function PostGame() {
         result === 'win' ? colors.primary : result === 'loss' ? colors.danger : colors.textDim;
     const title = result === 'win' ? 'VICTORY!' : result === 'loss' ? 'DEFEAT' : 'DRAW';
     const oppName = matchFound?.opponent?.username ?? 'your rival';
+    // A quit or a dropped connection decided it: say who left.
     const forfeit = matchOver.outcome === 'forfeit';
-    const subtitle =
-        result === 'win'
-            ? forfeit ? `${oppName} left or lost connection` : `You defeated ${oppName}`
-            : result === 'loss'
-            ? forfeit ? 'You left or lost connection' : `${oppName} won this round`
-            : 'Evenly matched';
     const durationSec = matchOver.matchDurationSec ?? 0;
 
     const equippedVictory =
@@ -259,12 +254,17 @@ export default function PostGame() {
                         {title}
                     </HeroTitle>
                     <Text style={styles.subtitle} allowFontScaling={false}>
-                        {result === 'win' ? 'You defeated ' : result === 'loss' ? `${oppName} won ` : subtitle}
-                        {result !== 'tie' ? (
-                            <Text style={{ color: result === 'win' ? colors.danger : colors.primary }}>
-                                {result === 'win' ? oppName : ''}
-                            </Text>
-                        ) : null}
+                        {result === 'win' ? (
+                            <>
+                                {forfeit ? null : 'You defeated '}
+                                <Text style={{ color: colors.danger }}>{oppName}</Text>
+                                {forfeit ? ' left or lost connection' : null}
+                            </>
+                        ) : result === 'loss' ? (
+                            forfeit ? 'You left or lost connection' : `${oppName} won`
+                        ) : (
+                            'Evenly matched'
+                        )}
                     </Text>
                 </View>
 
