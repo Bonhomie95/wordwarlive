@@ -169,6 +169,12 @@ Identifiers:
     solve time (4a1f051); 1,906 more accepted guesses: days, months,
     countries, capitals, major cities, nationalities, languages, holidays
     and modern words (f077747, listed in `server/src/data/dictionary-extra.txt`).
+    On 2026-12-15 the owner asked for current English names only: 73 were
+    dropped (former city and country names such as Bombay, Kiev, Peking,
+    Burma; ancient sites; nicknames such as Vegas, Philly, Joburg, Aussie;
+    foreign forms such as Sevilla, Hannover, Ganga, Kiswahili, Farsi,
+    Shabbat) and Mangaluru, Hubballi and Ogbomoso added, leaving 1,836.
+    Loanwords stay only when English has no other word (ramen, hijab, iftar).
     The first production payout with claimable prizes ran clean at
     2026-12-15 00:07Z.
   - Tested on the WordWar_Test emulator (dev build against a local server):
