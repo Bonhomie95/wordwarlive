@@ -146,7 +146,9 @@ Identifiers:
   - ✅ **iOS 1.0.7 build 33 live** (32 + iOS keyboard fix for the
     Mystery word fields; released automatically on approval). What's New
     covers 1.0.6 + 1.0.7 in all 78 listings.
-- ⏳ 2026-12-15 **1.0.12 submitted to both stores (iOS 41, Android 36).**
+- ⏳ 2026-12-15 **1.0.12: Android 36 live, iOS 41 waiting for review.** Play
+  submission 25 approved 01:24Z and published 01:42Z on 2026-12-15 (full
+  rollout). iOS releases automatically when Apple approves.
   - App: Daily Challenge prizes are claimed on the Daily screen the day
     after, by rank, before the new puzzle starts (claiming never costs solve
     time); solving pays nothing on the spot. Leaderboards say they rank by
