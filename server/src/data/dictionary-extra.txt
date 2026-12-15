@@ -4,6 +4,9 @@
 # One lowercase a-z word per line, 4-10 letters, only words ENABLE lacked.
 # To add more, append them under a heading, then from server/src/data run:
 #   grep -hv '^#' dictionary-extra.txt dictionary.txt | grep . | LC_ALL=C sort -u -o dictionary.txt
+# That command only adds: to drop a word, delete it from both files.
+# Places use their current English names (no former names, nicknames or
+# foreign spellings); loanwords stay only when English has no other word.
 
 # Days of the week
 friday
@@ -65,7 +68,6 @@ dnieper
 ebro
 elbe
 euphrates
-ganga
 ganges
 indus
 irrawaddy
@@ -173,7 +175,7 @@ tuscany
 yucatan
 zanzibar
 
-# Countries and territories, with common alternative names
+# Countries and territories
 albania
 algeria
 andorra
@@ -199,12 +201,10 @@ britain
 brunei
 bulgaria
 burkina
-burma
 burundi
 cambodia
 cameroon
 canada
-ceylon
 colombia
 comoros
 croatia
@@ -258,7 +258,6 @@ liberia
 libya
 lithuania
 luxembourg
-macedonia
 madagascar
 malawi
 malaysia
@@ -289,7 +288,6 @@ palau
 palestine
 papua
 paraguay
-persia
 peru
 poland
 portugal
@@ -303,7 +301,6 @@ scotland
 senegal
 serbia
 seychelles
-siam
 singapore
 slovakia
 slovenia
@@ -311,7 +308,6 @@ somalia
 spain
 sudan
 suriname
-swaziland
 sweden
 syria
 taiwan
@@ -323,7 +319,6 @@ tobago
 togo
 trinidad
 tunisia
-turkiye
 tuvalu
 uganda
 ukraine
@@ -515,7 +510,6 @@ goma
 hargeisa
 ibadan
 ilorin
-joburg
 kaduna
 kananga
 kano
@@ -528,7 +522,6 @@ lubumbashi
 luxor
 maiduguri
 mansoura
-marrakech
 marrakesh
 matola
 meknes
@@ -536,6 +529,7 @@ mombasa
 mwanza
 nakuru
 ogbomosho
+ogbomoso
 omdurman
 onitsha
 oran
@@ -545,7 +539,6 @@ sfax
 sokoto
 soweto
 suez
-tangiers
 tanta
 timbuktu
 touba
@@ -561,41 +554,32 @@ ahvaz
 ajmer
 aleppo
 aligarh
-allahabad
 almaty
 amravati
 amritsar
-angkor
 anshan
 antalya
 aqaba
 asansol
 aurangabad
-babylon
 bahawalpur
 balikpapan
 bandung
-bangalore
 baoding
 baotou
 bareilly
-baroda
 basra
 batam
 batumi
 bekasi
-benares
 bengaluru
 bethlehem
 bhilai
 bhopal
 bikaner
 bogor
-bombay
 bukhara
 busan
-calcutta
-calicut
 caloocan
 cebu
 chandigarh
@@ -607,7 +591,6 @@ chattogram
 chengdu
 chennai
 chiba
-chittagong
 chongqing
 coimbatore
 cuttack
@@ -631,7 +614,6 @@ dongguan
 dubai
 durgapur
 eilat
-ephesus
 erbil
 eskisehir
 faisalabad
@@ -651,7 +633,6 @@ guilin
 guiyang
 gujranwala
 guntur
-gurgaon
 gurugram
 guwahati
 gwalior
@@ -673,7 +654,7 @@ hiroshima
 hohhot
 homs
 howrah
-hubli
+hubballi
 huizhou
 hyderabad
 incheon
@@ -682,7 +663,6 @@ isfahan
 istanbul
 izmir
 jabalpur
-jaffa
 jaipur
 jalalabad
 jalandhar
@@ -732,15 +712,13 @@ ludhiana
 luoyang
 macao
 macau
-madinah
 madurai
 makassar
-makkah
 malang
 malatya
 manado
 mandalay
-mangalore
+mangaluru
 mashhad
 medan
 meerut
@@ -750,7 +728,6 @@ moradabad
 mosul
 multan
 mumbai
-mysore
 mysuru
 nablus
 nagasaki
@@ -759,7 +736,6 @@ nagpur
 najaf
 nanchang
 nanjing
-nanking
 nanning
 nantong
 nanyang
@@ -776,18 +752,13 @@ palembang
 patna
 pattaya
 pekanbaru
-peking
-persepolis
 peshawar
-petra
 phuket
 pokhara
 pontianak
-poona
 prayagraj
 puducherry
 pune
-pusan
 qingdao
 qiqihar
 quanzhou
@@ -796,11 +767,9 @@ raipur
 rajkot
 rajshahi
 ranchi
-rangoon
 rasht
 rawalpindi
 rishikesh
-saigon
 saitama
 sakai
 salem
@@ -842,8 +811,6 @@ taoyuan
 tianjin
 tiruppur
 trabzon
-trichy
-trivandrum
 udaipur
 ulsan
 urmia
@@ -851,7 +818,6 @@ urumqi
 vadodara
 varanasi
 vijayawada
-vizag
 warangal
 weifang
 wenzhou
@@ -894,7 +860,6 @@ bari
 basel
 belfast
 bergen
-berne
 bilbao
 birmingham
 bonn
@@ -905,9 +870,7 @@ cambridge
 cannes
 cardiff
 catania
-chernobyl
 corinth
-cracow
 davos
 delphi
 dnipro
@@ -928,7 +891,6 @@ granada
 graz
 grenoble
 hague
-hannover
 hanover
 heidelberg
 ibiza
@@ -937,29 +899,24 @@ katowice
 kaunas
 kazan
 kharkiv
-kharkov
 kherson
-kiev
 krakow
 krasnodar
 lausanne
 leeds
 leicester
 leipzig
-leningrad
 lille
 linz
 liverpool
 lodz
 lviv
 lyon
-lyons
 malaga
 malmo
 manchester
 mariupol
 marseille
-marseilles
 milan
 mostar
 munich
@@ -967,27 +924,22 @@ nantes
 naples
 newcastle
 nottingham
-novgorod
 nuremberg
 odesa
-odessa
 olympia
 omsk
-oporto
 padua
 palermo
 pamplona
 petersburg
 pisa
 plovdiv
-pompeii
 porto
 poznan
 rennes
 rostov
 rotterdam
 salzburg
-sevilla
 seville
 sheffield
 sochi
@@ -1027,7 +979,6 @@ cucuta
 culiacan
 curitiba
 cusco
-cuzco
 dallas
 denver
 detroit
@@ -1062,7 +1013,6 @@ nashville
 oaxaca
 omaha
 orlando
-philly
 pittsburgh
 portland
 puebla
@@ -1087,7 +1037,6 @@ tulsa
 ushuaia
 valparaiso
 vancouver
-vegas
 veracruz
 winnipeg
 
@@ -1107,7 +1056,6 @@ albanian
 albanians
 algerian
 algerians
-amazigh
 american
 americans
 andorran
@@ -1123,8 +1071,6 @@ armenian
 armenians
 asian
 asians
-aussie
-aussies
 australian
 austrian
 austrians
@@ -1138,7 +1084,6 @@ bahraini
 bahrainis
 barbadian
 barbadians
-basotho
 belarusian
 belgian
 belgians
@@ -1418,9 +1363,7 @@ amharic
 aramaic
 assamese
 aymara
-bahasa
 bambara
-bangla
 bemba
 bengali
 bodo
@@ -1430,17 +1373,14 @@ cantonese
 catalan
 cebuano
 chewa
-chichewa
 cornish
 dari
 dogri
 efik
 esperanto
 fante
-farsi
 finnish
 fulani
-fulfulde
 gaelic
 galician
 gujarati
@@ -1465,7 +1405,6 @@ khmer
 kikongo
 kikuyu
 kirundi
-kiswahili
 konkani
 kurdish
 latin
@@ -1481,7 +1420,6 @@ nahuatl
 ndebele
 nyanja
 odia
-oriya
 oromo
 papiamento
 pashto
@@ -1492,8 +1430,6 @@ quechua
 romani
 sanskrit
 santali
-sesotho
-setswana
 shona
 sindhi
 sinhala
@@ -1606,7 +1542,6 @@ baisakhi
 chanukah
 christmas
 chuseok
-deepavali
 diwali
 dussehra
 halloween
@@ -1893,12 +1828,10 @@ hijab
 hollywood
 iftar
 kente
-kippah
 namaste
 niqab
 nollywood
 reggaeton
-shabbat
 sharia
 suhoor
 umrah

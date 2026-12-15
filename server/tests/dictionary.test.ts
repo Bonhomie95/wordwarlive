@@ -32,4 +32,11 @@ describe('guess dictionary', () => {
             expect(dictionary.has(w)).toBe(true);
         }
     });
+
+    it('uses current English names: no former names, nicknames or foreign forms', () => {
+        const gone = ['bombay', 'kiev', 'peking', 'vegas', 'philly', 'sevilla', 'burma', 'kiswahili', 'shabbat'];
+        expect(gone.filter((w) => dictionary.has(w))).toEqual([]);
+        const current = ['mumbai', 'kyiv', 'beijing', 'seville', 'myanmar', 'swahili', 'sabbath', 'mangaluru'];
+        expect(current.filter((w) => !dictionary.has(w))).toEqual([]);
+    });
 });

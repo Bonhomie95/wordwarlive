@@ -2706,7 +2706,6 @@ alkylic
 alkyls
 alkyne
 alkynes
-allahabad
 allanite
 allanites
 allantoic
@@ -3155,7 +3154,6 @@ amazedly
 amazement
 amazements
 amazes
-amazigh
 amazing
 amazingly
 amazon
@@ -3947,7 +3945,6 @@ angioma
 angiomas
 angiomata
 angiosperm
-angkor
 angle
 angled
 anglepod
@@ -6854,8 +6851,6 @@ auspex
 auspice
 auspices
 auspicious
-aussie
-aussies
 austenite
 austenites
 austenitic
@@ -7452,7 +7447,6 @@ babyhood
 babyhoods
 babying
 babyish
-babylon
 babysitter
 bacalao
 bacalaos
@@ -7763,7 +7757,6 @@ bahai
 bahamas
 bahamian
 bahamians
-bahasa
 bahawalpur
 bahrain
 bahraini
@@ -8105,14 +8098,12 @@ baneful
 banefully
 banes
 bang
-bangalore
 banged
 banger
 bangers
 banging
 bangkok
 bangkoks
-bangla
 bangladesh
 bangle
 bangles
@@ -8443,7 +8434,6 @@ barny
 barnyard
 barnyards
 baroceptor
-baroda
 barogram
 barograms
 barograph
@@ -8688,7 +8678,6 @@ basophiles
 basophilia
 basophilic
 basophils
-basotho
 basque
 basques
 basra
@@ -9911,7 +9900,6 @@ bename
 benamed
 benames
 benaming
-benares
 bench
 benched
 bencher
@@ -10118,7 +10106,6 @@ berms
 bermuda
 bermudas
 bern
-berne
 bernicle
 bernicles
 berobed
@@ -12405,7 +12392,6 @@ bombast
 bombastic
 bombasts
 bombax
-bombay
 bombazine
 bombazines
 bombe
@@ -14871,7 +14857,6 @@ burliness
 burling
 burls
 burly
-burma
 burmese
 burn
 burnable
@@ -15677,7 +15662,6 @@ calculi
 calculous
 calculus
 calculuses
-calcutta
 caldaria
 caldarium
 caldera
@@ -15726,7 +15710,6 @@ calicles
 calico
 calicoes
 calicos
-calicut
 calif
 califate
 califates
@@ -18143,7 +18126,6 @@ cetologist
 cetology
 ceviche
 ceviches
-ceylon
 chablis
 chabouk
 chabouks
@@ -18893,7 +18875,6 @@ cherisher
 cherishers
 cherishes
 cherishing
-chernobyl
 chernozem
 chernozems
 cheroot
@@ -19003,7 +18984,6 @@ chiccories
 chiccory
 chicer
 chicest
-chichewa
 chichi
 chichis
 chick
@@ -19299,7 +19279,6 @@ chitons
 chitosan
 chitosans
 chits
-chittagong
 chitter
 chittered
 chittering
@@ -24616,7 +24595,6 @@ cracksmen
 crackup
 crackups
 cracky
-cracow
 cradle
 cradled
 cradler
@@ -26377,7 +26355,6 @@ cutworm
 cutworms
 cuvette
 cuvettes
-cuzco
 cwms
 cyan
 cyanamid
@@ -27893,7 +27870,6 @@ deems
 deemster
 deemsters
 deep
-deepavali
 deepen
 deepened
 deepener
@@ -36281,7 +36257,6 @@ ephemerid
 ephemerids
 ephemeris
 ephemeron
-ephesus
 ephod
 ephods
 ephor
@@ -39129,7 +39104,6 @@ farrowed
 farrowing
 farrows
 farseeing
-farsi
 farside
 farsides
 farsighted
@@ -43622,7 +43596,6 @@ fulfilling
 fulfills
 fulfilment
 fulfils
-fulfulde
 fulgent
 fulgently
 fulgid
@@ -44489,7 +44462,6 @@ ganefs
 ganev
 ganevs
 gang
-ganga
 gangbang
 gangbanger
 gangbangs
@@ -48423,7 +48395,6 @@ gunwales
 guppies
 guppy
 gurdwara
-gurgaon
 gurge
 gurged
 gurges
@@ -49341,7 +49312,6 @@ hankies
 hanking
 hanks
 hanky
-hannover
 hanoi
 hanover
 hansa
@@ -52457,6 +52427,7 @@ huarache
 huaraches
 huaracho
 huarachos
+hubballi
 hubbies
 hubbly
 hubbub
@@ -52464,7 +52435,6 @@ hubbubs
 hubby
 hubcap
 hubcaps
-hubli
 hubris
 hubrises
 hubristic
@@ -56872,7 +56842,6 @@ jadishly
 jaditic
 jaeger
 jaegers
-jaffa
 jager
 jagers
 jagg
@@ -57501,7 +57470,6 @@ jobless
 jobname
 jobnames
 jobs
-joburg
 jock
 jockette
 jockettes
@@ -58661,7 +58629,6 @@ khans
 khaph
 khaphs
 kharkiv
-kharkov
 khartoum
 khat
 khats
@@ -58805,7 +58772,6 @@ kieserite
 kieserites
 kiester
 kiesters
-kiev
 kifs
 kigali
 kike
@@ -59010,7 +58976,6 @@ kinswoman
 kinswomen
 kiosk
 kiosks
-kippah
 kipped
 kippen
 kipper
@@ -59068,7 +59033,6 @@ kistful
 kistfuls
 kists
 kisumu
-kiswahili
 kitakyushu
 kitchen
 kitchens
@@ -61256,7 +61220,6 @@ leniencies
 leniency
 lenient
 leniently
-leningrad
 lenis
 lenities
 lenition
@@ -63793,7 +63756,6 @@ lynx
 lynxes
 lyon
 lyonnaise
-lyons
 lyophile
 lyophiled
 lyophilic
@@ -63901,7 +63863,6 @@ mace
 maced
 macedoine
 macedoines
-macedonia
 macedonian
 maceio
 macer
@@ -64018,7 +63979,6 @@ madeleine
 madeleines
 madhouse
 madhouses
-madinah
 madly
 madman
 madmen
@@ -64334,7 +64294,6 @@ makimono
 makimonos
 making
 makings
-makkah
 mako
 makos
 makuta
@@ -64658,7 +64617,7 @@ mangabey
 mangabeys
 mangabies
 mangaby
-mangalore
+mangaluru
 manganate
 manganates
 manganese
@@ -65133,7 +65092,6 @@ marquis
 marquisate
 marquise
 marquises
-marrakech
 marrakesh
 marram
 marrams
@@ -65167,7 +65125,6 @@ marsala
 marsalas
 marse
 marseille
-marseilles
 marses
 marsh
 marshal
@@ -70679,7 +70636,6 @@ myrtles
 myself
 mysid
 mysids
-mysore
 mysost
 mysosts
 mystagog
@@ -70879,7 +70835,6 @@ nanjing
 nankeen
 nankeens
 nankin
-nanking
 nankins
 nannie
 nannies
@@ -73076,7 +73031,6 @@ novena
 novenae
 novenas
 novercal
-novgorod
 novice
 novices
 novitiate
@@ -73910,7 +73864,6 @@ odeons
 oder
 odes
 odesa
-odessa
 odeum
 odeums
 odia
@@ -74082,6 +74035,7 @@ ofttimes
 ogam
 ogams
 ogbomosho
+ogbomoso
 ogdoad
 ogdoads
 ogee
@@ -74620,7 +74574,6 @@ opium
 opiumism
 opiumisms
 opiums
-oporto
 opossum
 opossums
 oppidan
@@ -74981,7 +74934,6 @@ orion
 orismology
 orison
 orisons
-oriya
 orlando
 orle
 orles
@@ -79497,7 +79449,6 @@ pekans
 peke
 pekes
 pekin
-peking
 pekins
 pekoe
 pekoes
@@ -80223,12 +80174,10 @@ persecuted
 persecutee
 persecutes
 persecutor
-persepolis
 perses
 persevere
 persevered
 perseveres
-persia
 persian
 persiflage
 persimmon
@@ -80416,7 +80365,6 @@ petnap
 petnapped
 petnapping
 petnaps
-petra
 petrale
 petrales
 petrel
@@ -80644,7 +80592,6 @@ philippics
 philippine
 philistia
 philistine
-philly
 philology
 philomel
 philomels
@@ -83188,7 +83135,6 @@ pompadour
 pompadours
 pompano
 pompanos
-pompeii
 pompom
 pompoms
 pompon
@@ -83289,7 +83235,6 @@ pools
 poolside
 poolsides
 poon
-poona
 poons
 poop
 pooped
@@ -86787,7 +86732,6 @@ purveyors
 purveys
 purview
 purviews
-pusan
 puses
 push
 pushball
@@ -88303,7 +88247,6 @@ rangier
 rangiest
 ranginess
 ranging
-rangoon
 rangy
 rani
 ranid
@@ -95410,7 +95353,6 @@ said
 saids
 saiga
 saigas
-saigon
 sail
 sailable
 sailboard
@@ -98813,7 +98755,6 @@ sesame
 sesames
 sesamoid
 sesamoids
-sesotho
 sessile
 session
 sessional
@@ -98852,7 +98793,6 @@ setouts
 sets
 setscrew
 setscrews
-setswana
 sett
 settee
 settees
@@ -98906,7 +98846,6 @@ severity
 severs
 seviche
 seviches
-sevilla
 seville
 sevruga
 sevrugas
@@ -98995,7 +98934,6 @@ sfumato
 sfumatos
 sgraffiti
 sgraffito
-shabbat
 shabbier
 shabbiest
 shabbily
@@ -100303,7 +100241,6 @@ sialids
 sialkot
 sialoid
 sials
-siam
 siamang
 siamangs
 siamese
@@ -109152,7 +109089,6 @@ swayful
 swaying
 sways
 swazi
-swaziland
 swear
 swearer
 swearers
@@ -110384,7 +110320,6 @@ tangible
 tangibles
 tangibly
 tangier
-tangiers
 tangiest
 tanging
 tangle
@@ -114921,7 +114856,6 @@ trichome
 trichomes
 trichotomy
 trichromat
-trichy
 tricing
 trick
 tricked
@@ -115292,7 +115226,6 @@ triunity
 trivalent
 trivalve
 trivalves
-trivandrum
 trivet
 trivets
 trivia
@@ -116061,7 +115994,6 @@ turk
 turkey
 turkeys
 turkish
-turkiye
 turkmen
 turkois
 turkoises
@@ -120455,7 +120387,6 @@ vegan
 veganism
 veganisms
 vegans
-vegas
 vegetable
 vegetables
 vegetably
@@ -121676,7 +121607,6 @@ vixen
 vixenish
 vixenly
 vixens
-vizag
 vizard
 vizarded
 vizards
