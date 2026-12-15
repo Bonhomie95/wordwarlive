@@ -7,8 +7,8 @@
 // from the much larger public-domain ENABLE dictionary (data/dictionary.txt,
 // 4-10 letters) so a legitimate word is never rejected.
 // data/dictionary-extra.txt lists the words we added to ENABLE (days, months,
-// places, nationalities, modern words); they are already merged into
-// dictionary.txt, which is the only file loaded here.
+// countries, nationalities, languages, modern words; no cities or loanwords);
+// they are already merged into dictionary.txt, which is the only file loaded here.
 
 import { readFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';

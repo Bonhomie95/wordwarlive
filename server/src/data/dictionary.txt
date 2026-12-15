@@ -9,7 +9,6 @@ aardvarks
 aardwolf
 aardwolves
 aargh
-aarhus
 aarrgh
 aarrghh
 aasvogel
@@ -74,7 +73,6 @@ abattoir
 abattoirs
 abaxial
 abaxile
-abaya
 abba
 abbacies
 abbacy
@@ -128,7 +126,6 @@ abelian
 abelias
 abelmosk
 abelmosks
-abeokuta
 aberrance
 aberrances
 aberrancy
@@ -176,7 +173,6 @@ abiders
 abides
 abiding
 abidingly
-abidjan
 abigail
 abigails
 abilities
@@ -465,7 +461,6 @@ absurdness
 absurds
 abubble
 abuilding
-abuja
 abulia
 abulias
 abulic
@@ -523,7 +518,6 @@ academies
 academism
 academisms
 academy
-acai
 acajou
 acajous
 acaleph
@@ -536,7 +530,6 @@ acanthus
 acanthuses
 acapnia
 acapnias
-acapulco
 acari
 acariases
 acariasis
@@ -654,7 +647,6 @@ accoutre
 accoutred
 accoutres
 accoutring
-accra
 accredit
 accredited
 accredits
@@ -871,7 +863,6 @@ acoelomate
 acold
 acolyte
 acolytes
-aconcagua
 aconite
 aconites
 aconitic
@@ -1094,7 +1085,6 @@ adamantly
 adamants
 adamsite
 adamsites
-adana
 adapt
 adaptable
 adaptation
@@ -1174,8 +1164,6 @@ adeem
 adeemed
 adeeming
 adeems
-adelaide
-aden
 adenine
 adenines
 adenitis
@@ -1395,7 +1383,6 @@ adrenal
 adrenaline
 adrenals
 adrenergic
-adriatic
 adrift
 adroit
 adroiter
@@ -1549,7 +1536,6 @@ aedes
 aedile
 aediles
 aedine
-aegean
 aegis
 aegises
 aeneous
@@ -1787,14 +1773,11 @@ afraid
 afreet
 afreets
 afresh
-africa
 african
 africans
 afrikaans
 afrit
 afrits
-afrobeat
-afrobeats
 after
 afterbirth
 aftercare
@@ -1829,7 +1812,6 @@ afterworld
 aftmost
 aftosa
 aftosas
-agadir
 again
 against
 agalloch
@@ -2043,7 +2025,6 @@ agouti
 agouties
 agoutis
 agouty
-agra
 agrafe
 agrafes
 agraffe
@@ -2091,13 +2072,11 @@ ahem
 ahimsa
 ahimsas
 ahistoric
-ahmedabad
 ahold
 aholds
 ahorse
 ahoy
 ahull
-ahvaz
 aiblins
 aide
 aided
@@ -2287,7 +2266,6 @@ ajar
 ajee
 ajiva
 ajivas
-ajmer
 ajowan
 ajowans
 ajuga
@@ -2301,7 +2279,6 @@ akene
 akenes
 akimbo
 akin
-akure
 akvavit
 akvavits
 alabaster
@@ -2473,7 +2450,6 @@ alencon
 alencons
 aleph
 alephs
-aleppo
 alert
 alerted
 alerter
@@ -2493,7 +2469,6 @@ alewife
 alewives
 alexander
 alexanders
-alexandria
 alexia
 alexias
 alexin
@@ -2540,7 +2515,6 @@ algicides
 algid
 algidities
 algidity
-algiers
 algin
 alginate
 alginates
@@ -2600,7 +2574,6 @@ aliens
 alif
 aliform
 alifs
-aligarh
 alight
 alighted
 alighting
@@ -2910,7 +2883,6 @@ almandines
 almandite
 almandites
 almas
-almaty
 alme
 almeh
 almehs
@@ -3117,7 +3089,6 @@ amanitins
 amantadine
 amanuenses
 amanuensis
-amapiano
 amaranth
 amaranths
 amarelle
@@ -3298,9 +3269,7 @@ amerciable
 amercing
 america
 american
-americano
 americans
-americas
 americium
 americiums
 amesace
@@ -3372,7 +3341,6 @@ amitotic
 amitrole
 amitroles
 amity
-amman
 ammeter
 ammeters
 ammine
@@ -3540,13 +3508,10 @@ amputating
 amputation
 amputee
 amputees
-amravati
 amreeta
 amreetas
 amrita
 amritas
-amritsar
-amsterdam
 amtrac
 amtrack
 amtracks
@@ -3555,7 +3520,6 @@ amuck
 amucks
 amulet
 amulets
-amur
 amus
 amusable
 amuse
@@ -3747,7 +3711,6 @@ anatases
 anathema
 anathemas
 anathemata
-anatolia
 anatomic
 anatomical
 anatomies
@@ -3814,13 +3777,11 @@ ancones
 anconoid
 ancress
 ancresses
-andalusia
 andalusite
 andante
 andantes
 andantino
 andantinos
-andes
 andesite
 andesites
 andesitic
@@ -4078,7 +4039,6 @@ anisogamy
 anisole
 anisoles
 anisotropy
-ankara
 ankerite
 ankerites
 ankh
@@ -4110,13 +4070,11 @@ anlages
 anlas
 anlases
 anna
-annaba
 annal
 annalist
 annalistic
 annalists
 annals
-annapurna
 annas
 annates
 annatto
@@ -4267,7 +4225,6 @@ ansated
 anserine
 anserines
 anserous
-anshan
 answer
 answerable
 answered
@@ -4285,9 +4242,7 @@ antagonist
 antagonize
 antalgic
 antalgics
-antalya
 antarctic
-antarctica
 antares
 antas
 antbear
@@ -4461,7 +4416,6 @@ antigenic
 antigens
 antiglare
 antigrowth
-antigua
 antigun
 antihero
 antiheroes
@@ -4656,7 +4610,6 @@ ants
 antsier
 antsiest
 antsy
-antwerp
 anural
 anuran
 anurans
@@ -4732,7 +4685,6 @@ apeak
 aped
 apeek
 apelike
-apennines
 aper
 apercu
 apercus
@@ -4806,7 +4758,6 @@ aphthae
 aphthous
 aphyllies
 aphylly
-apia
 apian
 apiarian
 apiarians
@@ -5165,7 +5116,6 @@ aptnesses
 apyrase
 apyrases
 apyretic
-aqaba
 aqua
 aquacade
 aquacades
@@ -5215,7 +5165,6 @@ arabesk
 arabesks
 arabesque
 arabesques
-arabia
 arabian
 arabians
 arabic
@@ -5244,7 +5193,6 @@ aragonites
 aragonitic
 arak
 araks
-aral
 aramaic
 aramid
 aramids
@@ -5252,7 +5200,6 @@ araneid
 araneids
 arapaima
 arapaimas
-ararat
 araroba
 ararobas
 araucaria
@@ -5449,8 +5396,6 @@ areole
 areoles
 areologies
 areology
-arepa
-arequipa
 ares
 arete
 aretes
@@ -5660,7 +5605,6 @@ arnatto
 arnattos
 arnica
 arnicas
-arno
 arnotto
 arnottos
 aroid
@@ -5884,7 +5828,6 @@ arugula
 arugulas
 arum
 arums
-arusha
 aruspex
 aruspices
 arval
@@ -5902,7 +5845,6 @@ asafetidas
 asafoetida
 asana
 asanas
-asansol
 asarum
 asarums
 asbestic
@@ -5995,7 +5937,6 @@ ashen
 ashes
 ashfall
 ashfalls
-ashgabat
 ashier
 ashiest
 ashiness
@@ -6019,9 +5960,7 @@ ashram
 ashrams
 ashtray
 ashtrays
-ashura
 ashy
-asia
 asian
 asians
 aside
@@ -6046,7 +5985,6 @@ asks
 aslant
 asleep
 aslope
-asmara
 asocial
 asparagine
 asparagus
@@ -6290,7 +6228,6 @@ asswage
 asswaged
 asswages
 asswaging
-astana
 astarboard
 astasia
 astasias
@@ -6378,9 +6315,7 @@ astute
 astutely
 astuteness
 astylar
-asuncion
 asunder
-aswan
 aswarm
 aswirl
 aswoon
@@ -6399,10 +6334,8 @@ asyndeta
 asyndetic
 asyndeton
 asyndetons
-asyut
 atabal
 atabals
-atacama
 atactic
 ataghan
 ataghans
@@ -6455,7 +6388,6 @@ athenaeum
 athenaeums
 atheneum
 atheneums
-athens
 atheroma
 atheromas
 atheromata
@@ -6472,9 +6404,7 @@ athrocytes
 athwart
 atilt
 atingle
-atlanta
 atlantes
-atlantic
 atlas
 atlases
 atlatl
@@ -6689,7 +6619,6 @@ aubrieta
 aubrietas
 auburn
 auburns
-auckland
 auction
 auctioned
 auctioneer
@@ -6800,7 +6729,6 @@ aura
 aurae
 aural
 aurally
-aurangabad
 aurar
 auras
 aurate
@@ -6859,7 +6787,6 @@ austerely
 austerer
 austerest
 austerity
-austin
 austral
 australes
 australia
@@ -7468,7 +7395,6 @@ bacchic
 bacchii
 bacchius
 bach
-bachata
 bached
 bachelor
 bachelors
@@ -7730,7 +7656,6 @@ bagginess
 bagging
 baggings
 baggy
-baghdad
 baghouse
 baghouses
 bagman
@@ -7753,11 +7678,9 @@ bagworm
 bagworms
 bahadur
 bahadurs
-bahai
 bahamas
 bahamian
 bahamians
-bahawalpur
 bahrain
 bahraini
 bahrainis
@@ -7796,7 +7719,6 @@ bairnlier
 bairnliest
 bairnly
 bairns
-baisakhi
 bait
 baited
 baiter
@@ -7829,7 +7751,6 @@ baksheesh
 bakshish
 bakshished
 bakshishes
-baku
 balaclava
 balaclavas
 balalaika
@@ -7886,8 +7807,6 @@ balefully
 baler
 balers
 bales
-bali
-balikpapan
 baling
 balisaur
 balisaurs
@@ -7895,7 +7814,6 @@ balk
 balkanize
 balkanized
 balkanizes
-balkans
 balked
 balker
 balkers
@@ -8002,12 +7920,9 @@ balsamic
 balsaming
 balsams
 balsas
-baltic
-baltimore
 baluster
 balusters
 balustrade
-bamako
 bambara
 bambini
 bambino
@@ -8084,7 +7999,6 @@ bandsman
 bandsmen
 bandstand
 bandstands
-bandung
 bandwagon
 bandwagons
 bandwidth
@@ -8110,7 +8024,6 @@ bangles
 bangs
 bangtail
 bangtails
-bangui
 bani
 banian
 banians
@@ -8134,7 +8047,6 @@ banjoes
 banjoist
 banjoists
 banjos
-banjul
 bank
 bankable
 bankbook
@@ -8213,8 +8125,6 @@ banzai
 banzais
 baobab
 baobabs
-baoding
-baotou
 baps
 baptise
 baptised
@@ -8295,7 +8205,6 @@ barbitone
 barbitones
 barbless
 barbs
-barbuda
 barbule
 barbules
 barbut
@@ -8305,7 +8214,6 @@ barbwires
 barcarole
 barcaroles
 barcarolle
-barcelona
 barchan
 barchans
 barcode
@@ -8333,7 +8241,6 @@ barege
 bareges
 barehead
 bareheaded
-bareilly
 barely
 bareness
 barenesses
@@ -8373,13 +8280,10 @@ barhop
 barhopped
 barhopping
 barhops
-bari
 baric
 barilla
 barillas
 baring
-barista
-baristas
 barite
 barites
 baritonal
@@ -8588,7 +8492,6 @@ baseboard
 baseboards
 baseborn
 based
-basel
 baseless
 baseline
 baseliner
@@ -8680,12 +8583,10 @@ basophilic
 basophils
 basque
 basques
-basra
 bass
 basses
 basset
 basseted
-basseterre
 basseting
 bassets
 bassett
@@ -8734,7 +8635,6 @@ bastion
 bastioned
 bastions
 basts
-batam
 batboy
 batboys
 batch
@@ -8841,13 +8741,11 @@ battu
 battue
 battues
 batty
-batumi
 batwing
 baubee
 baubees
 bauble
 baubles
-bauchi
 baud
 baudekin
 baudekins
@@ -8867,7 +8765,6 @@ bausond
 bauxite
 bauxites
 bauxitic
-bavaria
 bawbee
 bawbees
 bawcock
@@ -9654,10 +9551,8 @@ beiges
 beignet
 beignets
 beigy
-beijing
 being
 beings
-beirut
 bejabers
 bejeezus
 bejesus
@@ -9670,7 +9565,6 @@ bejumble
 bejumbled
 bejumbles
 bejumbling
-bekasi
 bekiss
 bekissed
 bekisses
@@ -9723,10 +9617,8 @@ beleaped
 beleaping
 beleaps
 beleapt
-belem
 belemnite
 belemnites
-belfast
 belfried
 belfries
 belfry
@@ -9735,7 +9627,6 @@ belgas
 belgian
 belgians
 belgium
-belgrade
 belie
 belied
 belief
@@ -9808,7 +9699,6 @@ bellybands
 bellyful
 bellyfuls
 bellying
-belmopan
 belong
 belonged
 belonging
@@ -9952,12 +9842,9 @@ benempt
 benempted
 benes
 benevolent
-bengal
 bengali
 bengaline
 bengalines
-bengaluru
-benghazi
 benighted
 benign
 benignancy
@@ -9993,7 +9880,6 @@ bentonitic
 bents
 bentwood
 bentwoods
-benue
 benumb
 benumbed
 benumbing
@@ -10077,7 +9963,6 @@ berettas
 berg
 bergamot
 bergamots
-bergen
 bergere
 bergeres
 bergs
@@ -10103,9 +9988,7 @@ berm
 berme
 bermes
 berms
-bermuda
 bermudas
-bern
 bernicle
 bernicles
 berobed
@@ -10333,7 +10216,6 @@ bethesdas
 bethink
 bethinking
 bethinks
-bethlehem
 bethorn
 bethorned
 bethorning
@@ -10489,19 +10371,16 @@ bhaktas
 bhakti
 bhaktis
 bhang
-bhangra
 bhangs
 bharal
 bharals
 bheestie
 bheesties
 bheesty
-bhilai
 bhistie
 bhisties
 bhoot
 bhoots
-bhopal
 bhut
 bhutan
 bhutanese
@@ -10544,7 +10423,6 @@ bibcock
 bibcocks
 bibelot
 bibelots
-bibimbap
 bible
 bibles
 bibless
@@ -10742,7 +10620,6 @@ bijouterie
 bijoux
 bijugate
 bijugous
-bikaner
 bike
 biked
 biker
@@ -10764,7 +10641,6 @@ bilanders
 bilateral
 bilayer
 bilayers
-bilbao
 bilberries
 bilberry
 bilbo
@@ -11150,7 +11026,6 @@ birles
 birling
 birlings
 birls
-birmingham
 birr
 birred
 birretta
@@ -11179,7 +11054,6 @@ births
 birthstone
 birthwort
 birthworts
-biryani
 biscuit
 biscuits
 bise
@@ -11195,7 +11069,6 @@ bises
 bisexual
 bisexually
 bisexuals
-bishkek
 bishop
 bishoped
 bishoping
@@ -11214,7 +11087,6 @@ bisons
 bisontine
 bisque
 bisques
-bissau
 bistate
 bister
 bistered
@@ -11453,7 +11325,6 @@ blankly
 blankness
 blanks
 blanquette
-blantyre
 blare
 blared
 blares
@@ -12131,7 +12002,6 @@ boatswain
 boatswains
 boatyard
 boatyards
-boba
 bobbed
 bobber
 bobberies
@@ -12254,8 +12124,6 @@ bogie
 bogies
 bogle
 bogles
-bogor
-bogota
 bogs
 bogus
 bogwood
@@ -12341,7 +12209,6 @@ bolloxing
 bolls
 bollworm
 bollworms
-bollywood
 bolo
 bologna
 bolognas
@@ -12497,7 +12364,6 @@ bonked
 bonkers
 bonking
 bonks
-bonn
 bonne
 bonnes
 bonnet
@@ -12764,7 +12630,6 @@ boringness
 borings
 born
 borne
-borneo
 borneol
 borneols
 bornite
@@ -12826,7 +12691,6 @@ bosoms
 bosomy
 boson
 bosons
-bosphorus
 bosque
 bosques
 bosquet
@@ -13374,7 +13238,6 @@ brashy
 brasier
 brasiers
 brasil
-brasilia
 brasilin
 brasilins
 brasils
@@ -13404,7 +13267,6 @@ brassing
 brassish
 brassy
 brat
-bratislava
 brats
 brattice
 bratticed
@@ -13614,7 +13476,6 @@ breezy
 bregma
 bregmata
 bregmate
-bremen
 bren
 brens
 brent
@@ -13702,7 +13563,6 @@ bridged
 bridgehead
 bridgeless
 bridges
-bridgetown
 bridgework
 bridging
 bridgings
@@ -13817,7 +13677,6 @@ bris
 brisance
 brisances
 brisant
-brisbane
 brisk
 brisked
 brisker
@@ -13863,7 +13722,6 @@ britzka
 britzkas
 britzska
 britzskas
-brno
 broach
 broached
 broacher
@@ -14126,7 +13984,6 @@ brucin
 brucine
 brucines
 brucins
-bruges
 brugh
 brughs
 bruin
@@ -14200,7 +14057,6 @@ brusquely
 brusquer
 brusquerie
 brusquest
-brussels
 brut
 brutal
 brutalise
@@ -14270,7 +14126,6 @@ buccally
 buccaneer
 buccaneers
 buccinator
-bucharest
 buck
 buckaroo
 buckaroos
@@ -14335,7 +14190,6 @@ buckyball
 buckyballs
 bucolic
 bucolics
-budapest
 budded
 budder
 budders
@@ -14463,10 +14317,6 @@ buildup
 buildups
 built
 buirdly
-bujumbura
-bukavu
-bukhara
-bulawayo
 bulb
 bulbar
 bulbed
@@ -14823,7 +14673,6 @@ buriers
 buries
 burin
 burins
-burka
 burke
 burked
 burker
@@ -14891,7 +14740,6 @@ burp
 burped
 burping
 burps
-burqa
 burr
 burred
 burrer
@@ -14951,7 +14799,6 @@ burweed
 burweeds
 bury
 burying
-busan
 busbar
 busbars
 busbies
@@ -15542,7 +15389,6 @@ cairngorm
 cairngorms
 cairns
 cairny
-cairo
 caisson
 caissons
 caitiff
@@ -15576,7 +15422,6 @@ cakier
 cakiest
 caking
 caky
-calabar
 calabash
 calabashes
 calaboose
@@ -15691,8 +15536,6 @@ calflike
 calfs
 calfskin
 calfskins
-calgary
-cali
 caliber
 calibers
 calibrate
@@ -15713,7 +15556,6 @@ calicos
 calif
 califate
 califates
-california
 califs
 caliginous
 calipash
@@ -15802,7 +15644,6 @@ calms
 calo
 calomel
 calomels
-caloocan
 caloric
 calorics
 calorie
@@ -15901,7 +15742,6 @@ cambogia
 cambogias
 cambric
 cambrics
-cambridge
 camcorder
 camcorders
 came
@@ -15991,7 +15831,6 @@ campi
 campier
 campiest
 campily
-campinas
 campiness
 camping
 campings
@@ -16046,7 +15885,6 @@ canaries
 canary
 canasta
 canastas
-canberra
 cancan
 cancans
 cancel
@@ -16068,7 +15906,6 @@ cancha
 canchas
 cancroid
 cancroids
-cancun
 candela
 candelabra
 candelas
@@ -16167,7 +16004,6 @@ canner
 canneries
 canners
 cannery
-cannes
 cannibal
 cannibals
 cannie
@@ -16523,7 +16359,6 @@ caracal
 caracals
 caracara
 caracaras
-caracas
 carack
 caracks
 caracol
@@ -16678,7 +16513,6 @@ cardiac
 cardiacs
 cardiae
 cardias
-cardiff
 cardigan
 cardigans
 cardinal
@@ -16757,7 +16591,6 @@ cargoes
 cargos
 carhop
 carhops
-caribbean
 caribe
 caribes
 caribou
@@ -16993,7 +16826,6 @@ carsick
 cart
 cartable
 cartage
-cartagena
 cartages
 carte
 carted
@@ -17008,7 +16840,6 @@ cartels
 carter
 carters
 cartes
-carthage
 cartilage
 cartilages
 carting
@@ -17064,7 +16895,6 @@ caryotins
 casa
 casaba
 casabas
-casablanca
 casas
 casava
 casavas
@@ -17166,7 +16996,6 @@ caskets
 casking
 casks
 casky
-caspian
 casque
 casqued
 casques
@@ -17235,7 +17064,6 @@ castrator
 castrators
 castratory
 castratos
-castries
 casts
 casual
 casually
@@ -17305,7 +17133,6 @@ catamite
 catamites
 catamount
 catamounts
-catania
 cataphora
 cataphoras
 cataphoric
@@ -17509,7 +17336,6 @@ cattleyas
 catty
 catwalk
 catwalks
-caucasus
 caucus
 caucused
 caucuses
@@ -17693,7 +17519,6 @@ cebid
 cebids
 ceboid
 ceboids
-cebu
 cebuano
 ceca
 cecal
@@ -18174,7 +17999,6 @@ chagrined
 chagrining
 chagrinned
 chagrins
-chai
 chain
 chaine
 chained
@@ -18336,14 +18160,12 @@ chandelier
 chandelle
 chandelled
 chandelles
-chandigarh
 chandler
 chandlers
 chandlery
 chanfron
 chanfrons
 chang
-changchun
 change
 changeable
 changeably
@@ -18357,9 +18179,6 @@ changers
 changes
 changing
 changs
-changsha
-changwon
-changzhou
 channel
 channeled
 channeler
@@ -18388,7 +18207,6 @@ chantries
 chantry
 chants
 chanty
-chanukah
 chao
 chaos
 chaoses
@@ -18637,7 +18455,6 @@ chattiest
 chattily
 chattiness
 chatting
-chattogram
 chatty
 chaufer
 chaufers
@@ -18853,10 +18670,8 @@ chemotaxes
 chemotaxis
 chemurgies
 chemurgy
-chengdu
 chenille
 chenilles
-chennai
 chenopod
 chenopods
 cheongsam
@@ -18964,13 +18779,11 @@ chiasmus
 chiastic
 chiaus
 chiauses
-chiba
 chibouk
 chibouks
 chibouque
 chibouques
 chic
-chicago
 chicane
 chicaned
 chicaner
@@ -19262,7 +19075,6 @@ chiseller
 chisellers
 chiselling
 chisels
-chisinau
 chit
 chital
 chitchat
@@ -19411,7 +19223,6 @@ chondrites
 chondritic
 chondrule
 chondrules
-chongqing
 chook
 chooks
 choose
@@ -19733,10 +19544,7 @@ churns
 churr
 churred
 churring
-churro
-churros
 churrs
-chuseok
 chute
 chuted
 chutes
@@ -19763,7 +19571,6 @@ chymists
 chymosin
 chymosins
 chymous
-ciabatta
 ciao
 cibol
 cibols
@@ -19836,7 +19643,6 @@ cinchona
 cinchonas
 cinchonine
 cinchonism
-cincinnati
 cincture
 cinctured
 cinctures
@@ -20446,7 +20252,6 @@ clerkship
 clerkships
 cleveite
 cleveites
-cleveland
 clever
 cleverer
 cleverest
@@ -21105,7 +20910,6 @@ coccygeal
 coccyges
 coccyx
 coccyxes
-cochabamba
 cochair
 cochaired
 cochairing
@@ -21595,7 +21399,6 @@ coiler
 coilers
 coiling
 coils
-coimbatore
 coin
 coinable
 coinage
@@ -21867,7 +21670,6 @@ cologs
 colombia
 colombian
 colombians
-colombo
 colon
 colone
 colonel
@@ -22458,7 +22260,6 @@ comsymp
 comsymps
 comte
 comtes
-conakry
 conation
 conations
 conative
@@ -23432,7 +23233,6 @@ coped
 copemate
 copemates
 copen
-copenhagen
 copens
 copepod
 copepods
@@ -23666,7 +23466,6 @@ coriaceous
 coriander
 corianders
 coring
-corinth
 corium
 cork
 corkage
@@ -23915,7 +23714,6 @@ corseting
 corsetries
 corsetry
 corsets
-corsica
 corslet
 corslets
 cortege
@@ -24096,7 +23894,6 @@ cotillions
 cotillon
 cotillons
 coting
-cotonou
 cotquean
 cotqueans
 cotransfer
@@ -25006,7 +24803,6 @@ crests
 cresyl
 cresylic
 cresyls
-crete
 cretic
 cretics
 cretin
@@ -25111,7 +24907,6 @@ cringey
 cringing
 cringle
 cringles
-cringy
 crinite
 crinites
 crinkle
@@ -25699,7 +25494,6 @@ cucumber
 cucumbers
 cucurbit
 cucurbits
-cucuta
 cudbear
 cudbears
 cuddie
@@ -25761,7 +25555,6 @@ culches
 culet
 culets
 culex
-culiacan
 culices
 culicid
 culicids
@@ -26050,7 +25843,6 @@ curiousest
 curiously
 curite
 curites
-curitiba
 curium
 curiums
 curl
@@ -26188,7 +25980,6 @@ curvier
 curviest
 curving
 curvy
-cusco
 cuscus
 cuscuses
 cusec
@@ -26327,7 +26118,6 @@ cutpurse
 cutpurses
 cuts
 cuttable
-cuttack
 cuttage
 cuttages
 cutter
@@ -26669,8 +26459,6 @@ dadoing
 dados
 dads
 daedal
-daegu
-daejeon
 daemon
 daemonic
 daemons
@@ -26767,7 +26555,6 @@ daishikis
 daisied
 daisies
 daisy
-dakar
 dakerhen
 dakerhens
 dakoit
@@ -26787,8 +26574,6 @@ dalesman
 dalesmen
 daleth
 daleths
-dalian
-dallas
 dalles
 dalliance
 dalliances
@@ -26820,7 +26605,6 @@ damars
 damascene
 damascened
 damascenes
-damascus
 damask
 damasked
 damasking
@@ -26829,7 +26613,6 @@ dame
 dames
 damewort
 dameworts
-dammam
 dammar
 dammars
 dammed
@@ -26886,7 +26669,6 @@ damselfly
 damsels
 damson
 damsons
-danang
 dance
 danceable
 danced
@@ -26961,9 +26743,6 @@ danseur
 danseurs
 danseuse
 danseuses
-danube
-daoism
-daoist
 daphne
 daphnes
 daphnia
@@ -26982,7 +26761,6 @@ dappling
 daps
 dapsone
 dapsones
-daqing
 darb
 darbies
 darbs
@@ -27004,7 +26782,6 @@ daringness
 darings
 dariole
 darioles
-darjeeling
 dark
 darked
 darken
@@ -27121,7 +26898,6 @@ dative
 datively
 datives
 dato
-datong
 datos
 datto
 dattos
@@ -27170,7 +26946,6 @@ dautie
 dauties
 dauting
 dauts
-davao
 daven
 davened
 davening
@@ -27180,7 +26955,6 @@ davens
 davies
 davit
 davits
-davos
 davy
 dawdle
 dawdled
@@ -28230,7 +28004,6 @@ dehort
 dehorted
 dehorting
 dehorts
-dehradun
 dehumanize
 dehumidify
 dehydrate
@@ -28359,7 +28132,6 @@ delft
 delfts
 delftware
 delftwares
-delhi
 deli
 deliberate
 delicacies
@@ -28421,7 +28193,6 @@ delouser
 delousers
 delouses
 delousing
-delphi
 delphic
 delphinium
 dels
@@ -28642,7 +28413,6 @@ demurring
 demurs
 demy
 demystify
-denali
 denarii
 denarius
 denary
@@ -28691,7 +28461,6 @@ denizen
 denizened
 denizening
 denizens
-denizli
 denmark
 denned
 denning
@@ -28712,7 +28481,6 @@ denouncer
 denouncers
 denounces
 denouncing
-denpasar
 dens
 dense
 densely
@@ -28772,7 +28540,6 @@ denuder
 denuders
 denudes
 denuding
-denver
 deny
 denying
 denyingly
@@ -28875,7 +28642,6 @@ deplume
 deplumed
 deplumes
 depluming
-depok
 depolarize
 depolish
 depolished
@@ -29425,7 +29191,6 @@ detrital
 detrition
 detritions
 detritus
-detroit
 detrude
 detruded
 detrudes
@@ -29643,11 +29408,9 @@ dezincked
 dezincking
 dezincs
 dhak
-dhaka
 dhaks
 dhal
 dhals
-dhanbad
 dharma
 dharmas
 dharmic
@@ -30241,7 +30004,6 @@ dilemmatic
 dilemmic
 dilettante
 dilettanti
-dili
 diligence
 diligences
 diligent
@@ -31523,12 +31285,10 @@ divvied
 divvies
 divvy
 divvying
-diwali
 diwan
 diwans
 dixit
 dixits
-diyarbakir
 dizen
 dizened
 dizening
@@ -31557,8 +31317,6 @@ djinni
 djinns
 djinny
 djins
-dnieper
-dnipro
 doable
 doat
 doated
@@ -31661,7 +31419,6 @@ dodo
 dodoes
 dodoism
 dodoisms
-dodoma
 dodos
 doer
 doers
@@ -31784,7 +31541,6 @@ dogwatches
 dogwood
 dogwoods
 dogy
-doha
 doiled
 doilies
 doily
@@ -31927,11 +31683,9 @@ donee
 donees
 doneness
 donenesses
-donetsk
 dong
 donga
 dongas
-dongguan
 dongle
 dongola
 dongolas
@@ -32113,10 +31867,8 @@ dorsels
 dorser
 dorsers
 dorsum
-dortmund
 dorty
 dory
-dosa
 dosage
 dosages
 dose
@@ -32184,7 +31936,6 @@ dottrel
 dottrels
 dotty
 doty
-douala
 double
 doubled
 doubleness
@@ -32720,7 +32471,6 @@ drencher
 drenchers
 drenches
 drenching
-dresden
 dress
 dressage
 dressages
@@ -33089,7 +32839,6 @@ dualizes
 dualizing
 dually
 duals
-dubai
 dubbed
 dubber
 dubbers
@@ -33103,10 +32852,8 @@ dubious
 dubiously
 dubitable
 dubitation
-dublin
 dubonnet
 dubonnets
-dubrovnik
 dubs
 dubstep
 ducal
@@ -33220,7 +32967,6 @@ dugouts
 dugs
 duiker
 duikers
-duisburg
 duit
 duits
 duke
@@ -33433,7 +33179,6 @@ duration
 durations
 durative
 duratives
-durban
 durbar
 durbars
 dure
@@ -33441,7 +33186,6 @@ dured
 dures
 duress
 duresses
-durgapur
 durian
 durians
 during
@@ -33471,7 +33215,6 @@ durrs
 durst
 durum
 durums
-dushanbe
 dusk
 dusked
 duskier
@@ -33482,8 +33225,6 @@ dusking
 duskish
 dusks
 dusky
-dussehra
-dusseldorf
 dust
 dustbin
 dustbins
@@ -33891,7 +33632,6 @@ ebons
 ebony
 ebook
 ebooks
-ebro
 ebullience
 ebulliency
 ebullient
@@ -34079,7 +33819,6 @@ eczematous
 edacious
 edacities
 edacity
-edamame
 edaphic
 eddied
 eddies
@@ -34130,7 +33869,6 @@ edify
 edifying
 edile
 ediles
-edinburgh
 edit
 editable
 edited
@@ -34145,7 +33883,6 @@ editorship
 editress
 editresses
 edits
-edmonton
 educable
 educables
 educate
@@ -34260,7 +33997,6 @@ effusion
 effusions
 effusive
 effusively
-efik
 efts
 eftsoon
 eftsoons
@@ -34371,8 +34107,6 @@ eighty
 eikon
 eikones
 eikons
-eilat
-eindhoven
 einkorn
 einkorns
 einstein
@@ -34456,14 +34190,12 @@ elation
 elations
 elative
 elatives
-elbe
 elbow
 elbowed
 elbowing
 elbowroom
 elbowrooms
 elbows
-elbrus
 elder
 elderberry
 elderlies
@@ -35006,8 +34738,6 @@ emmet
 emmets
 emodin
 emodins
-emoji
-emojis
 emollient
 emollients
 emolument
@@ -35945,7 +35675,6 @@ entasia
 entasias
 entasis
 entastic
-entebbe
 entelechy
 entellus
 entelluses
@@ -36097,7 +35826,6 @@ entwists
 enucleate
 enucleated
 enucleates
-enugu
 enumerable
 enumerate
 enumerated
@@ -36614,7 +36342,6 @@ erasion
 erasions
 erasure
 erasures
-erbil
 erbium
 erbiums
 erect
@@ -36904,7 +36631,6 @@ eskar
 eskars
 esker
 eskers
-eskisehir
 esophageal
 esophagi
 esophagus
@@ -36960,7 +36686,6 @@ essayist
 essayistic
 essayists
 essays
-essen
 essence
 essences
 essential
@@ -37338,7 +37063,6 @@ euphoric
 euphotic
 euphrasies
 euphrasy
-euphrates
 euphroe
 euphroes
 euphuism
@@ -37356,7 +37080,6 @@ eupneic
 eupnoea
 eupnoeas
 eupnoeic
-eurasia
 eureka
 eurhythmic
 eurhythmy
@@ -37367,7 +37090,6 @@ eurokies
 eurokous
 euroky
 europa
-europe
 european
 europeans
 europium
@@ -37498,7 +37220,6 @@ eventuated
 eventuates
 ever
 everduring
-everest
 everglade
 everglades
 evergreen
@@ -38755,7 +38476,6 @@ fairyisms
 fairyland
 fairylands
 fairylike
-faisalabad
 faith
 faithed
 faithful
@@ -39051,7 +38771,6 @@ farfal
 farfals
 farfel
 farfels
-faridabad
 farina
 farinas
 faring
@@ -41454,7 +41173,6 @@ floriated
 floriation
 floribunda
 florid
-florida
 floridity
 floridly
 floridness
@@ -42603,7 +42321,6 @@ forsworn
 forsythia
 forsythias
 fort
-fortaleza
 fortalice
 fortalices
 forte
@@ -42657,7 +42374,6 @@ forwhy
 forworn
 forzando
 forzandos
-foshan
 foss
 fossa
 fossae
@@ -43025,7 +42741,6 @@ freestones
 freestyle
 freestyler
 freestyles
-freetown
 freeway
 freeways
 freewheel
@@ -43108,7 +42823,6 @@ freshness
 freshwater
 fresnel
 fresnels
-fresno
 fret
 fretful
 fretfully
@@ -43544,7 +43258,6 @@ fuelling
 fuels
 fuelwood
 fuelwoods
-fufu
 fugacious
 fugacities
 fugacity
@@ -43582,8 +43295,6 @@ fuhrer
 fuhrers
 fuji
 fujis
-fukuoka
-fulani
 fulcra
 fulcrum
 fulcrums
@@ -43693,7 +43404,6 @@ fumitory
 fumuli
 fumulus
 fumy
-funafuti
 function
 functional
 functioned
@@ -43900,7 +43610,6 @@ fuselages
 fuseless
 fusels
 fuses
-fushun
 fusibility
 fusible
 fusibly
@@ -43964,7 +43673,6 @@ futilities
 futility
 futon
 futons
-futsal
 futtock
 futtocks
 futural
@@ -43988,7 +43696,6 @@ fuzed
 fuzee
 fuzees
 fuzes
-fuzhou
 fuzil
 fuzils
 fuzing
@@ -44050,7 +43757,6 @@ gabon
 gabonese
 gaboon
 gaboons
-gaborone
 gabs
 gaby
 gadabout
@@ -44176,7 +43882,6 @@ galangal
 galangals
 galantine
 galantines
-galapagos
 galas
 galatea
 galateas
@@ -44469,7 +44174,6 @@ gangbuster
 ganged
 ganger
 gangers
-ganges
 ganging
 gangland
 ganglands
@@ -44529,7 +44233,6 @@ gantries
 gantry
 ganymede
 ganymedes
-ganzhou
 gaol
 gaoled
 gaoler
@@ -44936,7 +44639,6 @@ gayness
 gaynesses
 gays
 gaywings
-gaza
 gazabo
 gazaboes
 gazabos
@@ -44962,7 +44664,6 @@ gazetteer
 gazetteers
 gazettes
 gazetting
-gaziantep
 gazing
 gazogene
 gazogenes
@@ -44974,7 +44675,6 @@ gazumper
 gazumpers
 gazumping
 gazumps
-gdansk
 gear
 gearbox
 gearboxes
@@ -45305,7 +45005,6 @@ geophytes
 geoponic
 geoprobe
 geoprobes
-georgetown
 georgette
 georgettes
 georgia
@@ -45456,12 +45155,10 @@ ghats
 ghaut
 ghauts
 ghazi
-ghaziabad
 ghazies
 ghazis
 ghee
 ghees
-ghent
 gherao
 gheraoed
 gheraoes
@@ -45543,7 +45240,6 @@ gibing
 gibingly
 giblet
 giblets
-gibraltar
 gibs
 gibson
 gibsons
@@ -45794,7 +45490,6 @@ gist
 gists
 gitano
 gitanos
-gitega
 gits
 gittern
 gitterns
@@ -45811,7 +45506,6 @@ giver
 givers
 gives
 giving
-giza
 gizmo
 gizmos
 gizzard
@@ -45928,7 +45622,6 @@ glariest
 glaring
 glaringly
 glary
-glasgow
 glasnost
 glasnosts
 glass
@@ -46495,7 +46188,6 @@ gobbler
 gobblers
 gobbles
 gobbling
-gobi
 gobies
 gobioid
 gobioids
@@ -46581,7 +46273,6 @@ goglet
 goglets
 gogo
 gogos
-goiania
 going
 goings
 goiter
@@ -46650,7 +46341,6 @@ gollywogs
 golosh
 goloshe
 goloshes
-goma
 gombo
 gombos
 gombroon
@@ -46804,7 +46494,6 @@ goosing
 goosy
 gopher
 gophers
-gorakhpur
 goral
 gorals
 gorbellies
@@ -46893,7 +46582,6 @@ gossoons
 gossypol
 gossypols
 goth
-gothenburg
 gothic
 gothically
 gothicize
@@ -46957,7 +46645,6 @@ gowns
 gownsman
 gownsmen
 goxes
-goyang
 goyim
 goyish
 goys
@@ -47089,7 +46776,6 @@ grampuses
 grams
 gran
 grana
-granada
 granadilla
 granaries
 granary
@@ -47361,7 +47047,6 @@ grayouts
 grays
 graywacke
 graywackes
-graz
 grazable
 graze
 grazeable
@@ -47455,7 +47140,6 @@ greeniest
 greening
 greenings
 greenish
-greenland
 greenlet
 greenlets
 greenling
@@ -47516,7 +47200,6 @@ grenadier
 grenadiers
 grenadine
 grenadines
-grenoble
 grew
 grewsome
 grewsomer
@@ -48045,7 +47728,6 @@ guanase
 guanases
 guanay
 guanays
-guangzhou
 guanidin
 guanidine
 guanidines
@@ -48090,14 +47772,12 @@ guards
 guardsman
 guardsmen
 guars
-guarulhos
 guatemala
 guatemalan
 guava
 guavas
 guayabera
 guayaberas
-guayaquil
 guayule
 guayules
 guck
@@ -48186,7 +47866,6 @@ guileful
 guilefully
 guileless
 guiles
-guilin
 guiling
 guillemet
 guillemets
@@ -48226,9 +47905,7 @@ guitarists
 guitars
 guitguit
 guitguits
-guiyang
 gujarati
-gujranwala
 gulag
 gulags
 gular
@@ -48389,12 +48066,10 @@ gunsmith
 gunsmiths
 gunstock
 gunstocks
-guntur
 gunwale
 gunwales
 guppies
 guppy
-gurdwara
 gurge
 gurged
 gurges
@@ -48416,7 +48091,6 @@ gurry
 gursh
 gurshes
 guru
-gurugram
 gurus
 guruship
 guruships
@@ -48494,7 +48168,6 @@ guttural
 gutturals
 gutty
 guvs
-guwahati
 guyana
 guyanese
 guyed
@@ -48510,8 +48183,6 @@ guzzler
 guzzlers
 guzzles
 guzzling
-gwalior
-gwangju
 gweduc
 gweduck
 gweducks
@@ -48817,17 +48488,14 @@ hagrides
 hagriding
 hagrode
 hags
-hague
 haha
 hahaha
 hahas
 hahnium
 hahniums
 hahs
-haifa
 haik
 haika
-haikou
 haiks
 haiku
 hail
@@ -48840,7 +48508,6 @@ hailstone
 hailstones
 hailstorm
 hailstorms
-haiphong
 hair
 hairball
 hairballs
@@ -48912,7 +48579,6 @@ halakic
 halakist
 halakists
 halakoth
-halal
 halala
 halalah
 halalahs
@@ -48964,7 +48630,6 @@ halidome
 halidomes
 halidoms
 halids
-halifax
 haling
 halite
 halites
@@ -49065,13 +48730,11 @@ halving
 halyard
 halyards
 hamada
-hamadan
 hamadas
 hamadryad
 hamadryads
 hamal
 hamals
-hamamatsu
 hamantasch
 hamartia
 hamartias
@@ -49142,7 +48805,6 @@ hanapers
 hance
 hances
 hand
-handan
 handbag
 handbags
 handball
@@ -49297,7 +48959,6 @@ hangtags
 hangul
 hangup
 hangups
-hangzhou
 haniwa
 hank
 hanked
@@ -49312,8 +48973,6 @@ hankies
 hanking
 hanks
 hanky
-hanoi
-hanover
 hansa
 hansas
 hanse
@@ -49332,7 +48991,6 @@ hanting
 hantle
 hantles
 hants
-hanukkah
 hanuman
 hanumans
 haole
@@ -49384,14 +49042,12 @@ haptenic
 haptens
 haptic
 haptical
-haram
 harangue
 harangued
 haranguer
 haranguers
 harangues
 haranguing
-harare
 harass
 harassed
 harasser
@@ -49399,7 +49055,6 @@ harassers
 harasses
 harassing
 harassment
-harbin
 harbinger
 harbingers
 harbor
@@ -49500,12 +49155,10 @@ harelips
 harem
 harems
 hares
-hargeisa
 hariana
 harianas
 haricot
 haricots
-haridwar
 harijan
 harijans
 haring
@@ -49773,7 +49426,6 @@ haunters
 haunting
 hauntingly
 haunts
-hausa
 hausen
 hausens
 hausfrau
@@ -49791,7 +49443,6 @@ hautboys
 haute
 hauteur
 hauteurs
-havana
 havarti
 havartis
 havdalah
@@ -49823,7 +49474,6 @@ havocker
 havockers
 havocking
 havocs
-hawaii
 hawaiian
 hawed
 hawfinch
@@ -50170,7 +49820,6 @@ hebraized
 hebraizes
 hebraizing
 hebrew
-hebron
 hecatomb
 hecatombs
 heck
@@ -50259,7 +49908,6 @@ heeze
 heezed
 heezes
 heezing
-hefei
 heft
 hefted
 hefter
@@ -50285,7 +49933,6 @@ hegumenies
 hegumens
 hegumeny
 hehs
-heidelberg
 heifer
 heifers
 heigh
@@ -50454,7 +50101,6 @@ helpmates
 helpmeet
 helpmeets
 helps
-helsinki
 helve
 helved
 helves
@@ -50575,7 +50221,6 @@ henequen
 henequens
 henequin
 henequins
-hengyang
 henhouse
 henhouses
 heniquen
@@ -50640,7 +50285,6 @@ heralding
 heraldries
 heraldry
 heralds
-herat
 herb
 herbaceous
 herbage
@@ -50747,7 +50391,6 @@ hermitisms
 hermitries
 hermitry
 hermits
-hermosillo
 herms
 hern
 hernia
@@ -51048,7 +50691,6 @@ highway
 highwayman
 highwaymen
 highways
-hijab
 hijack
 hijacked
 hijacker
@@ -51106,8 +50748,6 @@ hiltless
 hilts
 hilum
 hilus
-himalaya
-himalayas
 himatia
 himation
 himations
@@ -51199,7 +50839,6 @@ hirer
 hirers
 hires
 hiring
-hiroshima
 hirple
 hirpled
 hirples
@@ -51333,7 +50972,6 @@ hoaxer
 hoaxers
 hoaxes
 hoaxing
-hobart
 hobbed
 hobbies
 hobbing
@@ -51449,7 +51087,6 @@ hogwash
 hogwashes
 hogweed
 hogweeds
-hohhot
 hoick
 hoicked
 hoicking
@@ -51480,7 +51117,6 @@ hokily
 hokiness
 hokinesses
 hoking
-hokkaido
 hokkien
 hokku
 hokum
@@ -51515,7 +51151,6 @@ holed
 holeless
 holes
 holey
-holi
 holibut
 holibuts
 holiday
@@ -51578,7 +51213,6 @@ hollowware
 holly
 hollyhock
 hollyhocks
-hollywood
 holm
 holmic
 holmium
@@ -51783,7 +51417,6 @@ homosexual
 homospory
 homozygote
 homozygous
-homs
 homunculi
 homunculus
 homy
@@ -51835,7 +51468,6 @@ honeymoons
 honeys
 hong
 hongs
-honiara
 honied
 honing
 honk
@@ -51849,7 +51481,6 @@ honkies
 honking
 honks
 honky
-honolulu
 honor
 honorable
 honorably
@@ -52053,7 +51684,6 @@ hormonally
 hormone
 hormones
 hormonic
-hormuz
 horn
 hornbeam
 hornbeams
@@ -52364,7 +51994,6 @@ housework
 houseworks
 housing
 housings
-houston
 hove
 hovel
 hoveled
@@ -52409,7 +52038,6 @@ howlets
 howling
 howlingly
 howls
-howrah
 hows
 howsoever
 hoya
@@ -52422,12 +52050,10 @@ hoydens
 hoyle
 hoyles
 hoys
-hryvnia
 huarache
 huaraches
 huaracho
 huarachos
-hubballi
 hubbies
 hubbly
 hubbub
@@ -52487,7 +52113,6 @@ huipiles
 huipils
 huisache
 huisaches
-huizhou
 hula
 hulas
 hulk
@@ -52842,7 +52467,6 @@ hydathode
 hydathodes
 hydatid
 hydatids
-hyderabad
 hydra
 hydracid
 hydracids
@@ -53191,15 +52815,12 @@ iambuses
 iatric
 iatrical
 iatrogenic
-ibadan
 ibex
 ibexes
-ibibio
 ibices
 ibidem
 ibis
 ibises
-ibiza
 ibogaine
 ibogaines
 ibuprofen
@@ -53370,7 +52991,6 @@ idles
 idlesse
 idlesses
 idlest
-idli
 idling
 idly
 idocrase
@@ -53415,8 +53035,6 @@ iffiest
 iffiness
 iffinesses
 iffy
-iftar
-igbo
 igloo
 igloos
 iglu
@@ -53470,7 +53088,6 @@ iguanodon
 iguanodons
 ihram
 ihrams
-ijaw
 ikat
 ikats
 ikebana
@@ -53558,7 +53175,6 @@ illy
 ilmenite
 ilmenites
 ilocano
-ilorin
 image
 imaged
 imager
@@ -54278,7 +53894,6 @@ incests
 incestuous
 inch
 inched
-incheon
 inches
 inching
 inchmeal
@@ -54612,7 +54227,6 @@ indonesian
 indoor
 indoors
 indophenol
-indore
 indorse
 indorsed
 indorsee
@@ -54678,7 +54292,6 @@ indurates
 indurating
 induration
 indurative
-indus
 indusia
 indusial
 indusium
@@ -55123,7 +54736,6 @@ injective
 injector
 injectors
 injects
-injera
 injunction
 injunctive
 injure
@@ -55240,7 +54852,6 @@ innovator
 innovators
 innovatory
 inns
-innsbruck
 innuendo
 innuendoed
 innuendoes
@@ -56229,7 +55840,6 @@ iodopsins
 iodous
 iolite
 iolites
-ionian
 ionic
 ionicities
 ionicity
@@ -56371,7 +55981,6 @@ irradiated
 irradiates
 irradiator
 irrational
-irrawaddy
 irreal
 irreality
 irredenta
@@ -56434,10 +56043,8 @@ ischia
 ischial
 ischium
 isentropic
-isfahan
 isinglass
 islam
-islamabad
 islamic
 island
 islanded
@@ -56638,7 +56245,6 @@ issuer
 issuers
 issues
 issuing
-istanbul
 isthmi
 isthmian
 isthmians
@@ -56727,10 +56333,8 @@ ixtle
 ixtles
 izar
 izars
-izmir
 izzard
 izzards
-jabalpur
 jabbed
 jabber
 jabbered
@@ -56889,12 +56493,8 @@ jails
 jain
 jainism
 jains
-jaipur
-jakarta
 jake
 jakes
-jalalabad
-jalandhar
 jalap
 jalapeno
 jalapenos
@@ -56932,10 +56532,8 @@ jammier
 jammies
 jammiest
 jamming
-jammu
 jammy
 jams
-jamshedpur
 jane
 janes
 jangle
@@ -57117,7 +56715,6 @@ jean
 jeans
 jebel
 jebels
-jeddah
 jeed
 jeeing
 jeep
@@ -57198,7 +56795,6 @@ jereed
 jereeds
 jeremiad
 jeremiads
-jericho
 jerid
 jerids
 jerk
@@ -57231,7 +56827,6 @@ jerrycans
 jersey
 jerseyed
 jerseys
-jerusalem
 jess
 jessamine
 jessamines
@@ -57312,9 +56907,7 @@ jezail
 jezails
 jezebel
 jezebels
-jiangmen
 jiao
-jiaxing
 jibb
 jibbed
 jibber
@@ -57360,7 +56953,6 @@ jigsawn
 jigsaws
 jihad
 jihads
-jilin
 jill
 jillion
 jillions
@@ -57384,7 +56976,6 @@ jimpest
 jimply
 jimpy
 jimsonweed
-jinan
 jingal
 jingall
 jingalls
@@ -57408,7 +56999,6 @@ jingoisms
 jingoist
 jingoistic
 jingoists
-jining
 jink
 jinked
 jinker
@@ -57580,7 +57170,6 @@ jollifying
 jollily
 jollities
 jollity
-jollof
 jolly
 jollying
 jolt
@@ -57714,7 +57303,6 @@ joyrode
 joys
 joystick
 joysticks
-juarez
 juba
 jubas
 jubbah
@@ -58014,14 +57602,12 @@ kabobs
 kabs
 kabuki
 kabukis
-kabul
 kachina
 kachinas
 kaddish
 kaddishim
 kadi
 kadis
-kaduna
 kaes
 kaffir
 kaffirs
@@ -58039,7 +57625,6 @@ kahunas
 kaiak
 kaiaks
 kaif
-kaifeng
 kaifs
 kail
 kails
@@ -58071,7 +57656,6 @@ kaki
 kakiemon
 kakiemons
 kakis
-kalahari
 kalam
 kalams
 kalanchoe
@@ -58121,7 +57705,6 @@ kamik
 kamikaze
 kamikazes
 kamiks
-kampala
 kampong
 kampongs
 kamseen
@@ -58131,12 +57714,9 @@ kamsins
 kana
 kanamycin
 kanamycins
-kananga
 kanas
 kanban
 kanbans
-kandahar
-kandy
 kane
 kanes
 kangaroo
@@ -58144,14 +57724,10 @@ kangaroos
 kanji
 kanjis
 kannada
-kano
-kanpur
 kantar
 kantars
 kantele
 kanteles
-kanuri
-kaohsiung
 kaoliang
 kaoliangs
 kaolin
@@ -58176,12 +57752,8 @@ kaput
 kaputt
 karabiner
 karabiners
-karachi
-karaj
-karakoram
 karakul
 karakuls
-karakum
 karaoke
 karaokes
 karat
@@ -58190,7 +57762,6 @@ karateist
 karateists
 karates
 karats
-karbala
 karma
 karmas
 karmic
@@ -58229,7 +57800,6 @@ kasher
 kashered
 kashering
 kashers
-kashgar
 kashmir
 kashmiri
 kashmiris
@@ -58249,19 +57819,15 @@ katcina
 katcinas
 katharses
 katharsis
-kathmandu
 kathodal
 kathode
 kathodes
 kathodic
 kation
 kations
-katowice
 kats
-katsina
 katydid
 katydids
-kaunas
 kauri
 kauries
 kauris
@@ -58272,7 +57838,6 @@ kavakavas
 kavas
 kavass
 kavasses
-kawasaki
 kayak
 kayaked
 kayaker
@@ -58287,13 +57852,11 @@ kayoes
 kayoing
 kayos
 kays
-kayseri
 kazachki
 kazachok
 kazakh
 kazakhs
 kazakhstan
-kazan
 kazatski
 kazatskies
 kazatsky
@@ -58452,7 +58015,6 @@ kenotrons
 kens
 kenspeckle
 kent
-kente
 kentledge
 kentledges
 kenya
@@ -58467,7 +58029,6 @@ keppen
 kepping
 keps
 kept
-kerala
 keramic
 keramics
 keratin
@@ -58499,8 +58060,6 @@ kerfing
 kerfs
 kerfuffle
 kerfuffles
-kerman
-kermanshah
 kermes
 kermess
 kermesse
@@ -58628,8 +58187,6 @@ khanates
 khans
 khaph
 khaphs
-kharkiv
-khartoum
 khat
 khats
 khazen
@@ -58643,7 +58200,6 @@ khedival
 khedive
 khedives
 khedivial
-kherson
 khet
 kheth
 kheths
@@ -58654,7 +58210,6 @@ khis
 khmer
 khoum
 khoums
-khulna
 kiang
 kiangs
 kiaugh
@@ -58773,7 +58328,6 @@ kieserites
 kiester
 kiesters
 kifs
-kigali
 kike
 kikes
 kikongo
@@ -58946,8 +58500,6 @@ kingship
 kingships
 kingside
 kingsides
-kingston
-kingstown
 kingwood
 kingwoods
 kinin
@@ -58967,7 +58519,6 @@ kino
 kinos
 kins
 kinsfolk
-kinshasa
 kinship
 kinships
 kinsman
@@ -58995,7 +58546,6 @@ kirk
 kirkman
 kirkmen
 kirks
-kirkuk
 kirmess
 kirmesses
 kirn
@@ -59009,7 +58559,6 @@ kirtle
 kirtled
 kirtles
 kirundi
-kisangani
 kishka
 kishkas
 kishke
@@ -59032,8 +58581,6 @@ kist
 kistful
 kistfuls
 kists
-kisumu
-kitakyushu
 kitchen
 kitchens
 kite
@@ -59313,12 +58860,9 @@ koalas
 koan
 koans
 koas
-kobe
-kobo
 kobold
 kobolds
 kobs
-kochi
 koel
 koels
 kohl
@@ -59336,14 +58880,12 @@ kolbasi
 kolbasis
 kolbassi
 kolbassis
-kolhapur
 kolhoz
 kolhozes
 kolhozy
 kolinski
 kolinskies
 kolinsky
-kolkata
 kolkhos
 kolkhoses
 kolkhosy
@@ -59358,7 +58900,6 @@ kolo
 kolos
 komatik
 komatiks
-kombucha
 komondor
 komondorok
 komondors
@@ -59367,7 +58908,6 @@ konkani
 konked
 konking
 konks
-konya
 koodoo
 koodoos
 kook
@@ -59392,14 +58932,12 @@ koppie
 koppies
 kops
 korai
-koran
 korat
 korats
 kore
 korea
 korean
 koreans
-korma
 kors
 korun
 koruna
@@ -59413,7 +58951,6 @@ kosovar
 kosovars
 kosovo
 koss
-kota
 koto
 kotos
 kotow
@@ -59436,14 +58973,12 @@ kouroi
 kouros
 kousso
 koussos
-kowloon
 kowtow
 kowtowed
 kowtower
 kowtowers
 kowtowing
 kowtows
-kozhikode
 kraal
 kraaled
 kraaling
@@ -59452,11 +58987,8 @@ kraft
 krafts
 krait
 kraits
-krakatoa
 kraken
 krakens
-krakow
-krasnodar
 krater
 kraters
 kraut
@@ -59519,8 +59051,6 @@ kulaki
 kulaks
 kultur
 kulturs
-kumamoto
-kumasi
 kumiss
 kumisses
 kummel
@@ -59531,7 +59061,6 @@ kumys
 kumyses
 kundalini
 kundalinis
-kunming
 kunzite
 kunzites
 kurbash
@@ -59571,7 +59100,6 @@ kvetching
 kvetchy
 kwacha
 kwanza
-kwanzaa
 kwanzas
 kyack
 kyacks
@@ -59595,7 +59123,6 @@ kybosh
 kyboshed
 kyboshes
 kyboshing
-kyiv
 kylikes
 kylix
 kymogram
@@ -59603,7 +59130,6 @@ kymograms
 kymograph
 kymographs
 kymography
-kyoto
 kyphoses
 kyphosis
 kyphotic
@@ -59876,7 +59402,6 @@ lagomorphs
 lagoon
 lagoonal
 lagoons
-lagos
 lags
 laguna
 lagunas
@@ -59884,7 +59409,6 @@ lagune
 lagunes
 lahar
 lahars
-lahore
 laic
 laical
 laically
@@ -59938,7 +59462,6 @@ lakier
 lakiest
 laking
 lakings
-laksa
 laky
 lall
 lallan
@@ -60235,7 +59758,6 @@ lanugo
 lanugos
 lanyard
 lanyards
-lanzhou
 laos
 laotian
 laotians
@@ -60269,7 +59791,6 @@ lapin
 lapins
 lapis
 lapises
-lapland
 lapped
 lapper
 lappered
@@ -60414,7 +59935,6 @@ lashkars
 lasing
 lass
 lasses
-lassi
 lassie
 lassies
 lassitude
@@ -60624,7 +60144,6 @@ laureling
 laurelled
 laurelling
 laurels
-lausanne
 lauwine
 lauwines
 lava
@@ -61008,7 +60527,6 @@ leeched
 leeches
 leeching
 leechlike
-leeds
 leek
 leeks
 leer
@@ -61144,8 +60662,6 @@ lehr
 lehrs
 lehua
 lehuas
-leicester
-leipzig
 leis
 leishmania
 leister
@@ -61259,7 +60775,6 @@ lentivirus
 lento
 lentoid
 lentos
-leon
 leone
 leones
 leonine
@@ -61493,7 +61008,6 @@ lezzes
 lezzie
 lezzies
 lezzy
-lhasa
 liability
 liable
 liaise
@@ -61591,7 +61105,6 @@ libretti
 librettist
 libretto
 librettos
-libreville
 libri
 libriform
 libs
@@ -61846,10 +61359,8 @@ lilacs
 lilangeni
 lilied
 lilies
-lille
 lilliput
 lilliputs
-lilongwe
 lilt
 lilted
 lilting
@@ -61974,7 +61485,6 @@ limpkins
 limply
 limpness
 limpnesses
-limpopo
 limps
 limpsey
 limpsier
@@ -62150,8 +61660,6 @@ linums
 linuron
 linurons
 liny
-linyi
-linz
 lion
 lioness
 lionesses
@@ -62264,7 +61772,6 @@ liripipe
 liripipes
 lirot
 liroth
-lisbon
 lisente
 lisle
 lisles
@@ -62417,7 +61924,6 @@ liturgies
 liturgist
 liturgists
 liturgy
-liuzhou
 livability
 livable
 live
@@ -62442,7 +61948,6 @@ liver
 liveried
 liveries
 liverish
-liverpool
 livers
 liverwort
 liverworts
@@ -62481,7 +61986,6 @@ lixivium
 lixiviums
 lizard
 lizards
-ljubljana
 llama
 llamas
 llano
@@ -62537,7 +62041,6 @@ loathly
 loathness
 loathsome
 loaves
-lobamba
 lobar
 lobate
 lobated
@@ -62731,7 +62234,6 @@ lodgment
 lodgments
 lodicule
 lodicules
-lodz
 loess
 loessal
 loesses
@@ -62842,7 +62344,6 @@ loin
 loincloth
 loincloths
 loins
-loire
 loiter
 loitered
 loiterer
@@ -62867,7 +62368,6 @@ lollygag
 lollygags
 lollypop
 lollypops
-lome
 lomein
 lomeins
 loment
@@ -62875,7 +62375,6 @@ lomenta
 loments
 lomentum
 lomentums
-london
 lone
 lonelier
 loneliest
@@ -63162,7 +62661,6 @@ loughs
 louie
 louies
 louis
-louisville
 lounge
 lounged
 lounger
@@ -63314,7 +62812,6 @@ loyalties
 loyalty
 lozenge
 lozenges
-luanda
 luau
 luaus
 lubber
@@ -63333,7 +62830,6 @@ lubricator
 lubricious
 lubricity
 lubricous
-lubumbashi
 lucarne
 lucarnes
 luce
@@ -63369,7 +62865,6 @@ luckily
 luckiness
 lucking
 luckless
-lucknow
 lucks
 lucky
 lucrative
@@ -63379,7 +62874,6 @@ luculent
 luculently
 lude
 ludes
-ludhiana
 ludic
 ludicrous
 lues
@@ -63564,7 +63058,6 @@ lunulate
 lunule
 lunules
 luny
-luoyang
 lupanar
 lupanars
 lupin
@@ -63601,7 +63094,6 @@ lurker
 lurkers
 lurking
 lurks
-lusaka
 luscious
 lusciously
 lush
@@ -63695,7 +63187,6 @@ luxations
 luxe
 luxembourg
 luxes
-luxor
 luxuriance
 luxuriant
 luxuriate
@@ -63704,7 +63195,6 @@ luxuriates
 luxuries
 luxurious
 luxury
-lviv
 lwei
 lweis
 lyard
@@ -63754,7 +63244,6 @@ lynchpin
 lynchpins
 lynx
 lynxes
-lyon
 lyonnaise
 lyophile
 lyophiled
@@ -63837,7 +63326,6 @@ macadamia
 macadamias
 macadamize
 macadams
-macao
 macaque
 macaques
 macaroni
@@ -63847,7 +63335,6 @@ macaronies
 macaronis
 macaroon
 macaroons
-macau
 macaw
 macaws
 maccabaw
@@ -63855,7 +63342,6 @@ maccabaws
 maccaboy
 maccaboys
 macchia
-macchiato
 macchie
 maccoboy
 maccoboys
@@ -63864,7 +63350,6 @@ maced
 macedoine
 macedoines
 macedonian
-maceio
 macer
 macerate
 macerated
@@ -63993,7 +63478,6 @@ madrepore
 madrepores
 madreporic
 madres
-madrid
 madrigal
 madrigals
 madrilene
@@ -64005,7 +63489,6 @@ madrones
 madrono
 madronos
 mads
-madurai
 maduro
 maduros
 madwoman
@@ -64053,7 +63536,6 @@ mages
 maggot
 maggots
 maggoty
-maghreb
 magi
 magian
 magians
@@ -64177,7 +63659,6 @@ maidhood
 maidhoods
 maidish
 maids
-maiduguri
 maieutic
 maigre
 maihem
@@ -64265,14 +63746,12 @@ majorities
 majority
 majorly
 majors
-majuro
 majuscular
 majuscule
 majuscules
 makable
 makar
 makars
-makassar
 make
 makeable
 makebate
@@ -64297,7 +63776,6 @@ makings
 mako
 makos
 makuta
-malabo
 malacca
 malaccas
 malachite
@@ -64307,7 +63785,6 @@ maladapted
 maladies
 maladroit
 malady
-malaga
 malagasy
 malaguena
 malaguenas
@@ -64315,7 +63792,6 @@ malaise
 malaises
 malamute
 malamutes
-malang
 malanga
 malangas
 malapert
@@ -64341,7 +63817,6 @@ malate
 malates
 malathion
 malathions
-malatya
 malawi
 malawian
 malawians
@@ -64424,7 +63899,6 @@ malls
 malm
 malmier
 malmiest
-malmo
 malms
 malmsey
 malmseys
@@ -64530,7 +64004,6 @@ manacle
 manacled
 manacles
 manacling
-manado
 manage
 manageable
 manageably
@@ -64542,20 +64015,16 @@ managerial
 managers
 manages
 managing
-managua
 manakin
 manakins
-manama
 manana
 mananas
 manas
 manatee
 manatees
 manatoid
-manaus
 manche
 manches
-manchester
 manchet
 manchets
 manchineel
@@ -64563,7 +64032,6 @@ manciple
 manciples
 mandala
 mandalas
-mandalay
 mandalic
 mandamus
 mandamused
@@ -64612,12 +64080,10 @@ maneuvers
 manful
 manfully
 manfulness
-manga
 mangabey
 mangabeys
 mangabies
 mangaby
-mangaluru
 manganate
 manganates
 manganese
@@ -64782,7 +64248,6 @@ mansion
 mansions
 manslayer
 manslayers
-mansoura
 mansuetude
 manta
 mantas
@@ -64861,7 +64326,6 @@ mappers
 mapping
 mappings
 maps
-maputo
 maquette
 maquettes
 maqui
@@ -64872,9 +64336,7 @@ marabous
 marabout
 marabouts
 maraca
-maracaibo
 maracas
-maracay
 maranta
 marantas
 marasca
@@ -65009,7 +64471,6 @@ marishes
 marital
 maritally
 maritime
-mariupol
 marjoram
 marjorams
 mark
@@ -65092,7 +64553,6 @@ marquis
 marquisate
 marquise
 marquises
-marrakesh
 marram
 marrams
 marrano
@@ -65124,7 +64584,6 @@ mars
 marsala
 marsalas
 marse
-marseille
 marses
 marsh
 marshal
@@ -65195,8 +64654,6 @@ maryjane
 maryjanes
 marzipan
 marzipans
-masai
-masala
 mascara
 mascaraed
 mascaraing
@@ -65210,13 +64667,11 @@ masculine
 masculines
 maser
 masers
-maseru
 mash
 mashed
 masher
 mashers
 mashes
-mashhad
 mashie
 mashies
 mashing
@@ -65343,9 +64798,7 @@ masuriums
 matador
 matadors
 matambala
-matariki
 match
-matcha
 matchable
 matchboard
 matchbook
@@ -65404,7 +64857,6 @@ mating
 matings
 matins
 matless
-matola
 matrass
 matrasses
 matres
@@ -65432,7 +64884,6 @@ matted
 mattedly
 matter
 mattered
-matterhorn
 mattering
 matters
 mattery
@@ -65531,7 +64982,6 @@ mawed
 mawing
 mawkish
 mawkishly
-mawlid
 mawn
 maws
 maxes
@@ -65639,7 +65089,6 @@ mazurkas
 mazy
 mazzard
 mazzards
-mbabane
 mbira
 mbiras
 mead
@@ -65764,7 +65213,6 @@ medallions
 medallist
 medallists
 medals
-medan
 meddle
 meddled
 meddler
@@ -65772,7 +65220,6 @@ meddlers
 meddles
 meddlesome
 meddling
-medellin
 medevac
 medevacked
 medevacs
@@ -65883,7 +65330,6 @@ meeknesses
 meerkat
 meerkats
 meerschaum
-meerut
 meet
 meeter
 meeters
@@ -65968,14 +65414,11 @@ meiny
 meioses
 meiosis
 meiotic
-meknes
-mekong
 melamdim
 melamed
 melamine
 melamines
 melancholy
-melanesia
 melange
 melanges
 melanian
@@ -66006,7 +65449,6 @@ melanotic
 melanous
 melatonin
 melatonins
-melbourne
 meld
 melded
 melder
@@ -66136,7 +65578,6 @@ memorizes
 memorizing
 memory
 memos
-memphis
 mems
 memsahib
 memsahibs
@@ -66175,7 +65616,6 @@ mendigo
 mendigos
 mending
 mendings
-mendoza
 mends
 menfolk
 menfolks
@@ -66318,7 +65758,6 @@ merger
 mergers
 merges
 merging
-merida
 meridian
 meridians
 meridional
@@ -66367,7 +65806,6 @@ merriments
 merriness
 merry
 merrymaker
-mersin
 mesa
 mesally
 mesarch
@@ -66714,7 +66152,6 @@ mewlers
 mewling
 mewls
 mews
-mexicali
 mexican
 mexicans
 mexico
@@ -66743,8 +66180,6 @@ mezzos
 mezzotint
 mezzotints
 mhos
-miami
-mianyang
 miaou
 miaoued
 miaouing
@@ -67079,7 +66514,6 @@ miladis
 milady
 milage
 milages
-milan
 milch
 milchig
 mild
@@ -67283,7 +66717,6 @@ miltiest
 milting
 milts
 milty
-milwaukee
 mimbar
 mimbars
 mime
@@ -67474,7 +66907,6 @@ minority
 minors
 minoxidil
 minoxidils
-minsk
 minster
 minsters
 minstrel
@@ -68189,7 +67621,6 @@ missorts
 missound
 missounded
 missounds
-missouri
 missout
 missouts
 misspace
@@ -68594,7 +68025,6 @@ mofette
 mofettes
 moffette
 moffettes
-mogadishu
 mogged
 moggie
 moggies
@@ -68644,8 +68074,6 @@ moisturise
 moisturize
 mojarra
 mojarras
-mojave
-mojito
 mojo
 mojoes
 mojos
@@ -68734,7 +68162,6 @@ molybdate
 molybdates
 molybdenum
 molybdic
-mombasa
 mome
 moment
 momenta
@@ -69068,7 +68495,6 @@ monovalent
 monovular
 monoxide
 monoxides
-monrovia
 mons
 monsieur
 monsignor
@@ -69098,15 +68524,12 @@ monteiths
 montenegro
 montero
 monteros
-monterrey
 montes
-montevideo
 month
 monthlies
 monthlong
 monthly
 months
-montreal
 monument
 monumental
 monuments
@@ -69255,7 +68678,6 @@ mopy
 moquette
 moquettes
 mora
-moradabad
 morae
 morainal
 moraine
@@ -69313,7 +68735,6 @@ more
 moreen
 moreens
 morel
-morelia
 morelle
 morelles
 morello
@@ -69344,7 +68765,6 @@ moroccans
 morocco
 moroccos
 moron
-moroni
 moronic
 moronism
 moronisms
@@ -69453,7 +68873,6 @@ mosaics
 mosasaur
 mosasaurs
 moschate
-moscow
 mosey
 moseyed
 moseying
@@ -69483,13 +68902,11 @@ mosslike
 mosso
 mossy
 most
-mostar
 moste
 mostest
 mostests
 mostly
 mosts
-mosul
 mote
 motel
 motels
@@ -69939,7 +69356,6 @@ mugwort
 mugworts
 mugwump
 mugwumps
-muharram
 muhlies
 muhly
 mujahedeen
@@ -70009,7 +69425,6 @@ mullock
 mullocks
 mullocky
 mulls
-multan
 multiage
 multiarmed
 multiatom
@@ -70096,7 +69511,6 @@ multiwall
 multiyear
 multure
 multures
-mumbai
 mumble
 mumbled
 mumbler
@@ -70151,7 +69565,6 @@ mungoose
 mungooses
 mungos
 muni
-munich
 municipal
 municipals
 munificent
@@ -70496,7 +69909,6 @@ muzzlers
 muzzles
 muzzling
 muzzy
-mwanza
 myalgia
 myalgias
 myalgic
@@ -70660,7 +70072,6 @@ mystify
 mystifying
 mystique
 mystiques
-mysuru
 myth
 mythic
 mythical
@@ -70705,7 +70116,6 @@ nabbing
 nabe
 nabes
 nabis
-nablus
 nabob
 naboberies
 nabobery
@@ -70738,7 +70148,6 @@ naevoid
 naevus
 nagana
 naganas
-nagasaki
 nagged
 nagger
 naggers
@@ -70747,8 +70156,6 @@ naggiest
 nagging
 naggingly
 naggy
-nagoya
-nagpur
 nags
 nahuatl
 naiad
@@ -70771,8 +70178,6 @@ nailset
 nailsets
 nainsook
 nainsooks
-naira
-nairobi
 naive
 naively
 naiveness
@@ -70783,13 +70188,11 @@ naivete
 naivetes
 naiveties
 naivety
-najaf
 naked
 nakeder
 nakedest
 nakedly
 nakedness
-nakuru
 naled
 naleds
 nalorphine
@@ -70797,7 +70200,6 @@ naloxone
 naloxones
 naltrexone
 namable
-namaste
 name
 nameable
 named
@@ -70813,7 +70215,6 @@ namesake
 namesakes
 nametag
 nametags
-namib
 namibia
 namibian
 namibians
@@ -70822,7 +70223,6 @@ nana
 nanas
 nance
 nances
-nanchang
 nancies
 nancy
 nandin
@@ -70831,14 +70231,12 @@ nandinas
 nandins
 nanism
 nanisms
-nanjing
 nankeen
 nankeens
 nankin
 nankins
 nannie
 nannies
-nanning
 nanny
 nanogram
 nanograms
@@ -70851,9 +70249,6 @@ nanoteslas
 nanowatt
 nanowatts
 nans
-nantes
-nantong
-nanyang
 naoi
 naos
 napalm
@@ -70878,7 +70273,6 @@ naphtols
 napiform
 napkin
 napkins
-naples
 napless
 napoleon
 napoleons
@@ -70895,7 +70289,6 @@ napping
 nappy
 naprapathy
 naps
-nara
 narc
 narcein
 narceine
@@ -70988,12 +70381,9 @@ nascences
 nascencies
 nascency
 nascent
-nashik
-nashville
 nasial
 nasion
 nasions
-nassau
 nastic
 nastier
 nasties
@@ -71126,17 +70516,14 @@ navigating
 navigation
 navigator
 navigators
-navratri
 navvies
 navvy
 navy
 nawab
 nawabs
-naypyidaw
 nays
 naysayer
 naysayers
-nazareth
 nazi
 nazified
 nazifies
@@ -71296,7 +70683,6 @@ negator
 negators
 negatron
 negatrons
-negev
 neglect
 neglected
 neglecter
@@ -71634,13 +71020,11 @@ never
 nevermore
 neves
 nevi
-nevis
 nevoid
 nevus
 newbie
 newborn
 newborns
-newcastle
 newcomer
 newcomers
 newel
@@ -71713,7 +71097,6 @@ next
 nextdoor
 nexus
 nexuses
-ngerulmud
 ngultrum
 ngultrums
 ngwee
@@ -71721,7 +71104,6 @@ niacin
 niacins
 nialamide
 nialamides
-niamey
 nibbed
 nibbing
 nibble
@@ -71781,7 +71163,6 @@ nicknaming
 nicks
 nicol
 nicols
-nicosia
 nicotiana
 nicotianas
 nicotin
@@ -71917,8 +71298,6 @@ nihilists
 nihilities
 nihility
 nihils
-niigata
-nile
 nilgai
 nilgais
 nilgau
@@ -71965,7 +71344,6 @@ nineties
 ninetieth
 ninetieths
 ninety
-ningbo
 ninhydrin
 ninhydrins
 ninja
@@ -72000,7 +71378,6 @@ nippled
 nipples
 nippy
 nips
-niqab
 nirvana
 nirvanas
 nirvanic
@@ -72179,7 +71556,6 @@ noggins
 noggs
 nogs
 nohow
-noida
 noil
 noils
 noily
@@ -72201,7 +71577,6 @@ noising
 noisome
 noisomely
 noisy
-nollywood
 nolo
 nolos
 noma
@@ -72819,7 +72194,6 @@ normalizes
 normally
 normals
 normande
-normandy
 normative
 normed
 normless
@@ -72971,11 +72345,9 @@ notochords
 notoriety
 notorious
 notornis
-nottingham
 notturni
 notturno
 notum
-nouakchott
 nougat
 nougats
 nought
@@ -73047,7 +72419,6 @@ nowhither
 nowise
 nowness
 nownesses
-nowruz
 nows
 nowt
 nowts
@@ -73245,7 +72616,6 @@ nuptiality
 nuptials
 nurd
 nurds
-nuremberg
 nurl
 nurled
 nurling
@@ -73410,7 +72780,6 @@ oatmeal
 oatmeals
 oats
 oaves
-oaxaca
 obbligati
 obbligato
 obbligatos
@@ -73548,7 +72917,6 @@ oboles
 oboli
 obols
 obolus
-obon
 obovate
 obovoid
 obscene
@@ -73728,7 +73096,6 @@ oceanaut
 oceanauts
 oceanfront
 oceangoing
-oceania
 oceanic
 oceanology
 oceans
@@ -73861,9 +73228,7 @@ oddsmakers
 odea
 odeon
 odeons
-oder
 odes
-odesa
 odeum
 odeums
 odia
@@ -74034,8 +73399,6 @@ oftest
 ofttimes
 ogam
 ogams
-ogbomosho
-ogbomoso
 ogdoad
 ogdoads
 ogee
@@ -74130,9 +73493,7 @@ oiticicas
 okapi
 okapis
 okas
-okavango
 okay
-okayama
 okayed
 okaying
 okays
@@ -74141,7 +73502,6 @@ okehs
 okes
 okeydoke
 okeydokey
-okinawa
 okra
 okras
 olden
@@ -74232,11 +73592,8 @@ ololiuqui
 ololiuquis
 oloroso
 olorosos
-olympia
 olympiad
 olympiads
-olympus
-omaha
 oman
 omani
 omanis
@@ -74248,7 +73605,6 @@ ombre
 ombres
 ombudsman
 ombudsmen
-omdurman
 omega
 omegas
 omelet
@@ -74304,11 +73660,9 @@ omophagies
 omophagy
 omphali
 omphalos
-omsk
 onager
 onagers
 onagri
-onam
 onanism
 onanisms
 onanist
@@ -74350,7 +73704,6 @@ onions
 onionskin
 onionskins
 oniony
-onitsha
 onium
 online
 onlooker
@@ -74706,7 +74059,6 @@ oralities
 orality
 orally
 orals
-oran
 orang
 orange
 orangeade
@@ -74927,14 +74279,12 @@ originator
 origins
 orinasal
 orinasals
-orinoco
 oriole
 orioles
 orion
 orismology
 orison
 orisons
-orlando
 orle
 orles
 orlop
@@ -75036,7 +74386,6 @@ oryx
 oryxes
 orzo
 orzos
-osaka
 osar
 oscillate
 oscillated
@@ -75061,7 +74410,6 @@ osculum
 oses
 osier
 osiers
-oslo
 osmatic
 osmeteria
 osmeterium
@@ -75096,7 +74444,6 @@ osmundas
 osmunds
 osnaburg
 osnaburgs
-osogbo
 osprey
 ospreys
 ossa
@@ -75216,7 +74563,6 @@ ottar
 ottars
 ottava
 ottavas
-ottawa
 otter
 otters
 otto
@@ -77161,7 +76507,6 @@ ovule
 ovules
 ovum
 owed
-owerri
 owes
 owing
 owlet
@@ -77412,7 +76757,6 @@ pact
 paction
 pactions
 pacts
-padang
 padauk
 padauks
 padded
@@ -77459,7 +76803,6 @@ padroni
 pads
 padshah
 padshahs
-padua
 paduasoy
 paduasoys
 paean
@@ -77633,13 +76976,11 @@ paled
 paleface
 palefaces
 palely
-palembang
 paleness
 palenesses
 paleosol
 paleosols
 paler
-palermo
 pales
 palest
 palestine
@@ -77660,7 +77001,6 @@ palier
 paliest
 palikar
 palikars
-palikir
 palimonies
 palimony
 palimpsest
@@ -77816,7 +77156,6 @@ pamperos
 pampers
 pamphlet
 pamphlets
-pamplona
 pams
 panacea
 panacean
@@ -77881,7 +77220,6 @@ pandy
 pandying
 pane
 paned
-paneer
 panegyric
 panegyrics
 panegyrist
@@ -77943,7 +77281,6 @@ panicum
 panicums
 panier
 paniers
-panini
 panjandra
 panjandrum
 panmictic
@@ -78099,7 +77436,6 @@ papricas
 paprika
 paprikas
 paps
-papua
 papuan
 papuans
 papula
@@ -78197,7 +77533,6 @@ paralyzers
 paralyzes
 paralyzing
 paramagnet
-paramaribo
 paramecia
 paramecium
 paramedic
@@ -78217,7 +77552,6 @@ paramour
 paramours
 paramylum
 paramylums
-parana
 parang
 parangs
 paranoea
@@ -78413,7 +77747,6 @@ parkings
 parkland
 parklands
 parklike
-parkour
 parks
 parkway
 parkways
@@ -78778,7 +78111,6 @@ patacas
 patagia
 patagial
 patagium
-patagonia
 patamar
 patamars
 patch
@@ -78870,7 +78202,6 @@ patisserie
 patissier
 patissiers
 patly
-patna
 patness
 patnesses
 patois
@@ -78919,7 +78250,6 @@ patsies
 patsy
 pattamar
 pattamars
-pattaya
 patted
 pattee
 patten
@@ -79444,7 +78774,6 @@ peises
 peising
 pejorative
 pekan
-pekanbaru
 pekans
 peke
 pekes
@@ -80229,7 +79558,6 @@ pertaining
 pertains
 perter
 pertest
-perth
 pertinence
 pertinency
 pertinent
@@ -80282,7 +79610,6 @@ peseta
 pesetas
 pesewa
 pesewas
-peshawar
 peskier
 peskiest
 peskily
@@ -80345,7 +79672,6 @@ peter
 petered
 petering
 peters
-petersburg
 petiolar
 petiolate
 petiole
@@ -80801,7 +80127,6 @@ phthisic
 phthisical
 phthisics
 phthisis
-phuket
 phut
 phuts
 phycology
@@ -81634,7 +80959,6 @@ pirouetted
 pirouettes
 pirozhki
 pirozhok
-pisa
 piscaries
 piscary
 piscator
@@ -81765,7 +81089,6 @@ pittances
 pitted
 pitting
 pittings
-pittsburgh
 pituitary
 pity
 pitying
@@ -82403,7 +81726,6 @@ plougher
 ploughers
 ploughing
 ploughs
-plovdiv
 plover
 plovers
 plow
@@ -82641,7 +81963,6 @@ podestas
 podgier
 podgiest
 podgily
-podgorica
 podgy
 podia
 podiatric
@@ -82781,7 +82102,6 @@ pokeweed
 pokeweeds
 pokey
 pokeys
-pokhara
 pokier
 pokies
 pokiest
@@ -83031,7 +82351,6 @@ polymorph
 polymorphs
 polymyxin
 polymyxins
-polynesia
 polynomial
 polynya
 polynyas
@@ -83170,7 +82489,6 @@ pone
 ponent
 pones
 pong
-pongal
 ponged
 pongee
 pongees
@@ -83186,7 +82504,6 @@ ponied
 ponies
 pons
 pontes
-pontianak
 pontifex
 pontiff
 pontiffs
@@ -83429,13 +82746,11 @@ portion
 portioned
 portioning
 portions
-portland
 portless
 portlier
 portliest
 portliness
 portly
-porto
 portrait
 portraits
 portray
@@ -83848,7 +83163,6 @@ pouters
 poutful
 poutier
 poutiest
-poutine
 pouting
 pouts
 pouty
@@ -83887,7 +83201,6 @@ poxvirus
 poxviruses
 poyou
 poyous
-poznan
 pozzolan
 pozzolana
 pozzolanas
@@ -83932,10 +83245,8 @@ pragmatic
 pragmatics
 pragmatism
 pragmatist
-prague
 prahu
 prahus
-praia
 prairie
 prairies
 praise
@@ -84004,7 +83315,6 @@ praxes
 praxis
 praxises
 pray
-prayagraj
 prayed
 prayer
 prayerful
@@ -84798,7 +84108,6 @@ pretexting
 pretexts
 pretheater
 pretor
-pretoria
 pretorian
 pretorians
 pretors
@@ -85139,7 +84448,6 @@ prissing
 prissy
 pristane
 pristanes
-pristina
 pristine
 pristinely
 prithee
@@ -85701,7 +85009,6 @@ proscribed
 proscriber
 proscribes
 prose
-prosecco
 prosect
 prosected
 prosecting
@@ -85905,7 +85212,6 @@ prove
 proved
 proven
 provenance
-provence
 provender
 provenders
 provenly
@@ -86216,8 +85522,6 @@ pudgy
 pudibund
 pudic
 puds
-puducherry
-puebla
 pueblo
 pueblos
 puerile
@@ -86458,7 +85762,6 @@ punditic
 punditries
 punditry
 pundits
-pune
 pung
 pungencies
 pungency
@@ -86487,7 +85790,6 @@ punitions
 punitive
 punitively
 punitory
-punjab
 punjabi
 punk
 punka
@@ -86627,7 +85929,6 @@ purifiers
 purifies
 purify
 purifying
-purim
 purin
 purine
 purines
@@ -86898,7 +86199,6 @@ pyoderma
 pyodermas
 pyogenic
 pyoid
-pyongyang
 pyorrhea
 pyorrheas
 pyoses
@@ -86919,7 +86219,6 @@ pyranoside
 pyrans
 pyre
 pyrene
-pyrenees
 pyrenes
 pyrenoid
 pyrenoids
@@ -87031,11 +86330,8 @@ qats
 qindar
 qindarka
 qindars
-qingdao
-qingming
 qintar
 qintars
-qiqihar
 qiviut
 qiviuts
 qoph
@@ -87198,7 +86494,6 @@ quantong
 quantongs
 quants
 quantum
-quanzhou
 quarantine
 quare
 quark
@@ -87300,7 +86595,6 @@ queasy
 queazier
 queaziest
 queazy
-quebec
 quebracho
 quebrachos
 quechua
@@ -87317,7 +86611,6 @@ queenship
 queenships
 queenside
 queensides
-queensland
 queer
 queered
 queerer
@@ -87347,7 +86640,6 @@ quercetin
 quercetins
 quercine
 quercitron
-queretaro
 querida
 queridas
 queried
@@ -87374,7 +86666,6 @@ questions
 questor
 questors
 quests
-quetta
 quetzal
 quetzales
 quetzals
@@ -87585,7 +86876,6 @@ quitches
 quitclaim
 quitclaims
 quite
-quito
 quitrent
 quitrents
 quits
@@ -87659,7 +86949,6 @@ quotidians
 quotient
 quotients
 quoting
-quran
 qursh
 qurshes
 qurush
@@ -88042,7 +87331,6 @@ rainwater
 rainwaters
 rainwear
 rainy
-raipur
 raisable
 raise
 raised
@@ -88060,8 +87348,6 @@ rajah
 rajahs
 rajas
 rajes
-rajkot
-rajshahi
 rake
 raked
 rakee
@@ -88074,7 +87360,6 @@ rakeoffs
 raker
 rakers
 rakes
-rakhi
 raki
 raking
 rakis
@@ -88082,7 +87367,6 @@ rakish
 rakishly
 rakishness
 rale
-raleigh
 rales
 rallied
 rallier
@@ -88100,8 +87384,6 @@ ralph
 ralphed
 ralphing
 ralphs
-ramadan
-ramallah
 ramate
 ramble
 rambled
@@ -88116,7 +87398,6 @@ ramee
 ramees
 ramekin
 ramekins
-ramen
 ramenta
 ramentum
 ramequin
@@ -88199,7 +87480,6 @@ ranchero
 rancheros
 ranchers
 ranches
-ranchi
 ranching
 ranchman
 ranchmen
@@ -88406,7 +87686,6 @@ rashlike
 rashly
 rashness
 rashnesses
-rasht
 rasing
 rasorial
 rasp
@@ -88624,7 +87903,6 @@ ravishers
 ravishes
 ravishing
 ravishment
-rawalpindi
 rawboned
 rawer
 rawest
@@ -89254,7 +88532,6 @@ rechosen
 rechristen
 recidivism
 recidivist
-recife
 recipe
 recipes
 recipient
@@ -90392,7 +89669,6 @@ regents
 reges
 reggae
 reggaes
-reggaeton
 regicidal
 regicide
 regicides
@@ -91316,7 +90592,6 @@ renitent
 renminbi
 rennase
 rennases
-rennes
 rennet
 rennets
 rennin
@@ -93145,7 +92420,6 @@ rewritten
 rewrote
 rewrought
 rexes
-reykjavik
 reynard
 reynards
 rezone
@@ -93213,7 +92487,6 @@ rheumiest
 rheums
 rheumy
 rhinal
-rhine
 rhinestone
 rhinitides
 rhinitis
@@ -93269,7 +92542,6 @@ rhombuses
 rhonchal
 rhonchi
 rhonchus
-rhone
 rhos
 rhubarb
 rhubarbs
@@ -93520,7 +92792,6 @@ rifted
 rifting
 riftless
 rifts
-riga
 rigadoon
 rigadoons
 rigamarole
@@ -93762,7 +93033,6 @@ riser
 risers
 rises
 rishi
-rishikesh
 rishis
 risibility
 risible
@@ -93861,7 +93131,6 @@ riving
 rivulet
 rivulets
 rivulose
-riyadh
 riyal
 riyals
 roach
@@ -93999,7 +93268,6 @@ rockhopper
 rockhound
 rockhounds
 rockier
-rockies
 rockiest
 rockiness
 rocking
@@ -94133,7 +93401,6 @@ romantic
 romantics
 romaunt
 romaunts
-rome
 romeldale
 romeldales
 romeo
@@ -94286,7 +93553,6 @@ rosaria
 rosarian
 rosarians
 rosaries
-rosario
 rosarium
 rosariums
 rosary
@@ -94295,7 +93561,6 @@ roscoes
 rose
 roseate
 roseately
-roseau
 rosebay
 rosebays
 rosebud
@@ -94352,7 +93617,6 @@ rostellum
 rostellums
 roster
 rosters
-rostov
 rostra
 rostral
 rostrally
@@ -94417,7 +93681,6 @@ rottenest
 rottenly
 rottenness
 rotter
-rotterdam
 rotters
 rottes
 rotting
@@ -95191,7 +94454,6 @@ sacra
 sacral
 sacrals
 sacrament
-sacramento
 sacraments
 sacraria
 sacrarium
@@ -95339,8 +94601,6 @@ saguaro
 saguaros
 sagum
 sagy
-sahara
-sahel
 sahib
 sahibs
 sahiwal
@@ -95399,14 +94659,12 @@ saintly
 saints
 saintship
 saintships
-saitama
 saith
 saithe
 saiyid
 saiyids
 sajou
 sajous
-sakai
 sake
 saker
 sakers
@@ -95445,7 +94703,6 @@ salchows
 sale
 saleable
 saleably
-salem
 salep
 saleps
 saleratus
@@ -95578,7 +94835,6 @@ saltier
 saltiers
 salties
 saltiest
-saltillo
 saltily
 saltine
 saltines
@@ -95620,7 +94876,6 @@ salutes
 saluting
 salvable
 salvably
-salvador
 salvage
 salvaged
 salvagee
@@ -95650,15 +94905,12 @@ salvoing
 salvor
 salvors
 salvos
-salzburg
 samara
 samaras
-samarinda
 samaritan
 samaritans
 samarium
 samariums
-samarkand
 samarskite
 samba
 sambaed
@@ -95721,10 +94973,8 @@ samsara
 samsaras
 samshu
 samshus
-samsun
 samurai
 samurais
-sanaa
 sanative
 sanatoria
 sanatorium
@@ -95889,7 +95139,6 @@ sanity
 sanjak
 sanjaks
 sank
-sanliurfa
 sannop
 sannops
 sannup
@@ -95910,7 +95159,6 @@ santali
 santalic
 santalol
 santalols
-santiago
 santimi
 santims
 santir
@@ -95927,7 +95175,6 @@ santour
 santours
 santur
 santurs
-sanya
 sapajou
 sapajous
 saphead
@@ -95989,7 +95236,6 @@ sappiest
 sappily
 sappiness
 sapping
-sapporo
 sappy
 sapremia
 sapremias
@@ -96015,7 +95261,6 @@ saraband
 sarabande
 sarabandes
 sarabands
-sarajevo
 saran
 sarans
 sarape
@@ -96046,7 +95291,6 @@ sardar
 sardars
 sardine
 sardines
-sardinia
 sardius
 sardiuses
 sardonic
@@ -96061,7 +95305,6 @@ sargassum
 sargassums
 sarge
 sarges
-sargodha
 sari
 sarin
 sarins
@@ -97734,7 +96977,6 @@ seatmates
 seatrain
 seatrains
 seats
-seattle
 seatwork
 seatworks
 seawall
@@ -98182,7 +97424,6 @@ semantics
 semaphore
 semaphored
 semaphores
-semarang
 sematic
 semblable
 semblables
@@ -98321,7 +97562,6 @@ senatorian
 senators
 send
 sendable
-sendai
 sendal
 sendals
 sended
@@ -98454,8 +97694,6 @@ sentineled
 sentinels
 sentries
 sentry
-seongnam
-seoul
 sepal
 sepaled
 sepaline
@@ -98596,7 +97834,6 @@ sereneness
 serener
 serenes
 serenest
-serengeti
 serenities
 serenity
 serer
@@ -98846,7 +98083,6 @@ severity
 severs
 seviche
 seviches
-seville
 sevruga
 sevrugas
 sewability
@@ -98923,7 +98159,6 @@ sexualizes
 sexually
 sexy
 seychelles
-sfax
 sferics
 sforzandi
 sforzando
@@ -99149,14 +98384,12 @@ shanties
 shantih
 shantihs
 shantis
-shantou
 shantung
 shantungs
 shanty
 shantyman
 shantymen
 shantytown
-shaoxing
 shapable
 shape
 shapeable
@@ -99185,12 +98418,10 @@ sharers
 shares
 shareware
 sharewares
-sharia
 sharif
 sharifian
 sharifs
 sharing
-sharjah
 shark
 sharked
 sharker
@@ -99254,7 +98485,6 @@ shavies
 shaving
 shavings
 shaw
-shawarma
 shawed
 shawing
 shawl
@@ -99366,7 +98596,6 @@ sheetlike
 sheets
 sheeve
 sheeves
-sheffield
 shegetz
 sheik
 sheikdom
@@ -99438,8 +98667,6 @@ shend
 shending
 shends
 shent
-shenyang
-shenzhen
 sheol
 sheols
 shepherd
@@ -99486,7 +98713,6 @@ shewers
 shewing
 shewn
 shews
-shia
 shiatsu
 shiatsus
 shiatzu
@@ -99531,8 +98757,6 @@ shigellae
 shigellas
 shiitake
 shiitakes
-shiite
-shiites
 shikar
 shikaree
 shikarees
@@ -99561,7 +98785,6 @@ shills
 shilpit
 shily
 shim
-shimla
 shimmed
 shimmer
 shimmered
@@ -99659,7 +98882,6 @@ shipwrecks
 shipwright
 shipyard
 shipyards
-shiraz
 shire
 shires
 shirk
@@ -100226,7 +99448,6 @@ shylocked
 shylocking
 shylocks
 shyly
-shymkent
 shyness
 shynesses
 shyster
@@ -100238,7 +99459,6 @@ sialid
 sialidan
 sialidans
 sialids
-sialkot
 sialoid
 sials
 siamang
@@ -100247,7 +99467,6 @@ siamese
 siameses
 sibb
 sibbs
-siberia
 sibilance
 sibilances
 sibilant
@@ -100271,8 +99490,6 @@ sicced
 siccing
 sice
 sices
-sichuan
-sicily
 sick
 sickbay
 sickbays
@@ -100765,7 +99982,6 @@ simulator
 simulators
 simulcast
 simulcasts
-sinai
 sinapism
 sinapisms
 since
@@ -101312,7 +100528,6 @@ skoaled
 skoaling
 skoals
 skookum
-skopje
 skosh
 skoshes
 skreegh
@@ -102816,7 +102031,6 @@ soarings
 soars
 soave
 soaves
-soba
 sobbed
 sobber
 sobbers
@@ -102850,7 +102064,6 @@ soccage
 soccages
 soccer
 soccers
-sochi
 sociable
 sociables
 sociably
@@ -102947,7 +102160,6 @@ sofars
 sofas
 soffit
 soffits
-sofia
 soft
 softa
 softas
@@ -103018,7 +102230,6 @@ sokemen
 sokes
 sokol
 sokols
-sokoto
 sola
 solace
 solaced
@@ -103041,7 +102252,6 @@ solanos
 solans
 solanum
 solanums
-solapur
 solar
 solaria
 solarise
@@ -103313,7 +102523,6 @@ songfest
 songfests
 songful
 songfully
-songkran
 songless
 songlessly
 songlike
@@ -103352,7 +102561,6 @@ sonobuoys
 sonogram
 sonograms
 sonography
-sonoran
 sonorant
 sonorants
 sonorities
@@ -103725,7 +102933,6 @@ sowed
 sowens
 sower
 sowers
-soweto
 sowing
 sown
 sows
@@ -103935,7 +103142,6 @@ sparser
 sparsest
 sparsities
 sparsity
-sparta
 spartan
 sparteine
 sparteines
@@ -105264,7 +104470,6 @@ sraddha
 sraddhas
 sradha
 sradhas
-srinagar
 sris
 stab
 stabbed
@@ -106309,7 +105514,6 @@ stocked
 stocker
 stockers
 stockfish
-stockholm
 stockier
 stockiest
 stockily
@@ -106675,7 +105879,6 @@ strappers
 strapping
 strappings
 straps
-strasbourg
 strass
 strasses
 strata
@@ -107169,7 +106372,6 @@ stutterer
 stutterers
 stuttering
 stutters
-stuttgart
 stye
 styed
 styes
@@ -107940,7 +107142,6 @@ suddenly
 suddenness
 suddens
 sudds
-sudoku
 sudor
 sudoral
 sudorific
@@ -107967,7 +107168,6 @@ sues
 suet
 suets
 suety
-suez
 suffari
 suffaris
 suffer
@@ -108011,8 +107211,6 @@ suffusing
 suffusion
 suffusions
 suffusive
-sufi
-sufis
 sugar
 sugarberry
 sugarcane
@@ -108042,7 +107240,6 @@ sugh
 sughed
 sughing
 sughs
-suhoor
 suicidal
 suicidally
 suicide
@@ -108190,7 +107387,6 @@ sumac
 sumach
 sumachs
 sumacs
-sumatra
 sumless
 summa
 summable
@@ -108348,13 +107544,11 @@ sunnah
 sunnahs
 sunnas
 sunned
-sunni
 sunnier
 sunniest
 sunnily
 sunniness
 sunning
-sunnis
 sunns
 sunny
 sunporch
@@ -108671,13 +107865,10 @@ supremos
 sups
 suqs
 sura
-surabaya
 surah
 surahs
-surakarta
 sural
 suras
-surat
 surbase
 surbased
 surbases
@@ -108912,12 +108103,9 @@ suture
 sutured
 sutures
 suturing
-suva
-suwon
 suzerain
 suzerains
 suzerainty
-suzhou
 svaraj
 svarajes
 svedberg
@@ -109416,13 +108604,11 @@ sycophant
 sycophants
 sycoses
 sycosis
-sydney
 syenite
 syenites
 syenitic
 syke
 sykes
-sylhet
 syli
 sylis
 syllabary
@@ -109829,7 +109015,6 @@ tabouret
 tabourets
 tabouring
 tabours
-tabriz
 tabs
 tabu
 tabued
@@ -109931,7 +109116,6 @@ tactually
 tadpole
 tadpoles
 tads
-taekwondo
 tael
 taels
 taenia
@@ -109963,7 +109147,6 @@ tagged
 tagger
 taggers
 tagging
-tagine
 taglike
 tagmeme
 tagmemes
@@ -109971,15 +109154,12 @@ tagmemic
 tagrag
 tagrags
 tags
-tagus
 tahini
 tahinis
-tahiti
 tahr
 tahrs
 tahsil
 tahsils
-taichung
 taiga
 taigas
 taiglach
@@ -110044,7 +109224,6 @@ tailwaters
 tailwind
 tailwinds
 tain
-tainan
 tains
 taint
 tainted
@@ -110053,11 +109232,8 @@ taintless
 taints
 taipan
 taipans
-taipei
 taiwan
 taiwanese
-taiyuan
-taizhou
 tajes
 tajik
 tajikistan
@@ -110088,7 +109264,6 @@ taking
 takingly
 takings
 takins
-taklamakan
 tala
 talapoin
 talapoins
@@ -110162,7 +109337,6 @@ tallied
 tallier
 talliers
 tallies
-tallinn
 tallis
 tallish
 tallisim
@@ -110189,7 +109363,6 @@ tallyhos
 tallying
 tallyman
 tallymen
-talmud
 talmudic
 talmudism
 talmudisms
@@ -110273,7 +109446,6 @@ tammy
 tamoxifen
 tamoxifens
 tamp
-tampa
 tampala
 tampalas
 tampan
@@ -110313,7 +109485,6 @@ tangency
 tangent
 tangential
 tangents
-tangerang
 tangerine
 tangerines
 tangible
@@ -110339,7 +109510,6 @@ tangos
 tangram
 tangrams
 tangs
-tangshan
 tangy
 tanist
 tanistries
@@ -110384,7 +109554,6 @@ tanrecs
 tans
 tansies
 tansy
-tanta
 tantalate
 tantalates
 tantalic
@@ -110425,7 +109594,6 @@ taoism
 taoist
 taoists
 taos
-taoyuan
 tapa
 tapadera
 tapaderas
@@ -110494,7 +109662,6 @@ tarantisms
 tarantula
 tarantulae
 tarantulas
-tarawa
 tarboosh
 tarbooshes
 tarbush
@@ -110613,7 +109780,6 @@ tarweed
 tarweeds
 tarzan
 tarzans
-tashkent
 task
 tasked
 tasking
@@ -110621,7 +109787,6 @@ taskmaster
 tasks
 taskwork
 taskworks
-tasmania
 tass
 tasse
 tassel
@@ -110815,7 +109980,6 @@ taxying
 tazza
 tazzas
 tazze
-tbilisi
 tchotchke
 tchotchkes
 teaberries
@@ -111046,7 +110210,6 @@ tegumen
 tegument
 teguments
 tegumina
-tehran
 teiglach
 teiid
 teiids
@@ -111508,7 +110671,6 @@ teredines
 teredo
 teredos
 terefah
-teresina
 terete
 terga
 tergal
@@ -111804,7 +110966,6 @@ thacks
 thae
 thai
 thailand
-thaipusam
 thairm
 thairms
 thais
@@ -111822,7 +110983,6 @@ thalloid
 thallous
 thallus
 thalluses
-thames
 than
 thanage
 thanages
@@ -111841,7 +111001,6 @@ thankfully
 thanking
 thankless
 thanks
-thar
 tharm
 tharms
 that
@@ -112108,7 +111267,6 @@ thimbleful
 thimblerig
 thimbles
 thimerosal
-thimphu
 thin
 thinclad
 thinclads
@@ -112577,12 +111735,9 @@ thyrsoid
 thyrsus
 thysanuran
 thyself
-tianjin
 tiara
 tiaraed
 tiaras
-tiber
-tibet
 tibetan
 tibetans
 tibia
@@ -112726,14 +111881,11 @@ tigons
 tigress
 tigresses
 tigrinya
-tigris
 tigrish
-tijuana
 tike
 tikes
 tiki
 tikis
-tikka
 tilak
 tilaks
 tilapia
@@ -112805,7 +111957,6 @@ timbrel
 timbrelled
 timbrels
 timbres
-timbuktu
 time
 timecard
 timecards
@@ -112849,12 +112000,10 @@ timidly
 timidness
 timing
 timings
-timkat
 timocracy
 timocratic
 timolol
 timolols
-timor
 timorese
 timorous
 timorously
@@ -113031,7 +112180,6 @@ tirade
 tirades
 tiramisu
 tiramisus
-tirana
 tire
 tired
 tireder
@@ -113052,7 +112200,6 @@ tiro
 tiros
 tirrivee
 tirrivees
-tiruppur
 tisane
 tisanes
 tissual
@@ -113198,7 +112345,6 @@ toasty
 tobacco
 tobaccoes
 tobaccos
-tobago
 tobies
 toboggan
 tobogganed
@@ -113329,7 +112475,6 @@ tokomak
 tokomaks
 tokonoma
 tokonomas
-tokyo
 tola
 tolan
 tolane
@@ -113386,7 +112531,6 @@ tollways
 tolu
 toluate
 toluates
-toluca
 toluene
 toluenes
 toluic
@@ -113772,7 +112916,6 @@ toroid
 toroidal
 toroidally
 toroids
-toronto
 toros
 torose
 torosities
@@ -113934,7 +113077,6 @@ tottering
 totters
 tottery
 totting
-touba
 toucan
 toucans
 touch
@@ -113983,7 +113125,6 @@ toughly
 toughness
 toughs
 toughy
-toulouse
 toupee
 toupees
 tour
@@ -114155,7 +113296,6 @@ trabecula
 trabeculae
 trabecular
 trabeculas
-trabzon
 trace
 traceable
 traced
@@ -115052,7 +114192,6 @@ trindling
 trine
 trined
 trines
-trinidad
 trining
 trinities
 trinity
@@ -115509,7 +114648,6 @@ truing
 truism
 truisms
 truistic
-trujillo
 trull
 trulls
 truly
@@ -115728,8 +114866,6 @@ tucking
 tucks
 tuckshop
 tuckshops
-tucson
-tucuman
 tuesday
 tuesdays
 tufa
@@ -115784,7 +114920,6 @@ tulle
 tulles
 tullibee
 tullibees
-tulsa
 tumble
 tumblebug
 tumblebugs
@@ -115879,7 +115014,6 @@ tunicle
 tunicles
 tunics
 tuning
-tunis
 tunisia
 tunisian
 tunisians
@@ -115987,7 +115121,6 @@ turgite
 turgites
 turgor
 turgors
-turin
 turista
 turistas
 turk
@@ -116076,7 +115209,6 @@ turtles
 turtling
 turtlings
 turves
-tuscany
 tusche
 tusches
 tush
@@ -116498,7 +115630,6 @@ tyros
 tyrosinase
 tyrosine
 tyrosines
-tyrrhenian
 tythe
 tythed
 tythes
@@ -116536,14 +115667,12 @@ ubiquinone
 ubiquities
 ubiquitous
 ubiquity
-udaipur
 udder
 udders
 udometer
 udometers
 udometries
 udometry
-udon
 udos
 ufological
 ufologies
@@ -116613,7 +115742,6 @@ ulnar
 ulnas
 ulpan
 ulpanim
-ulsan
 ulster
 ulsters
 ulterior
@@ -116688,7 +115816,6 @@ ululates
 ululating
 ululation
 ululations
-uluru
 ulus
 ulva
 ulvas
@@ -116754,7 +115881,6 @@ umpiring
 umps
 umpteen
 umpteenth
-umrah
 umteenth
 unabashed
 unabated
@@ -119488,11 +118614,9 @@ uraemias
 uraemic
 uraeus
 uraeuses
-ural
 uralite
 uralites
 uralitic
-urals
 urania
 uranias
 uranic
@@ -119627,7 +118751,6 @@ urines
 urinometer
 urinose
 urinous
-urmia
 urnlike
 urns
 urochord
@@ -119676,7 +118799,6 @@ urtication
 uruguay
 uruguayan
 uruguayans
-urumqi
 urus
 uruses
 urushiol
@@ -119710,7 +118832,6 @@ usherette
 usherettes
 ushering
 ushers
-ushuaia
 using
 usnea
 usneas
@@ -119778,7 +118899,6 @@ utopisms
 utopist
 utopistic
 utopists
-utrecht
 utricle
 utricles
 utricular
@@ -119868,9 +118988,7 @@ vacuum
 vacuumed
 vacuuming
 vacuums
-vadodara
 vadose
-vaduz
 vagabond
 vagabonded
 vagabonds
@@ -119923,7 +119041,6 @@ vainness
 vainnesses
 vair
 vairs
-vaisakhi
 vakeel
 vakeels
 vakil
@@ -119982,7 +119099,6 @@ vallate
 vallecula
 valleculae
 vallecular
-valletta
 valley
 valleys
 valonia
@@ -120001,7 +119117,6 @@ valorously
 valors
 valour
 valours
-valparaiso
 valse
 valses
 valuable
@@ -120072,7 +119187,6 @@ vanadiums
 vanadous
 vanaspati
 vanaspatis
-vancouver
 vanda
 vandal
 vandalic
@@ -120177,7 +119291,6 @@ vaqueros
 vara
 varactor
 varactors
-varanasi
 varas
 varia
 variable
@@ -120363,7 +119476,6 @@ vectoring
 vectors
 vedalia
 vedalias
-vedas
 vedette
 vedettes
 veejay
@@ -120561,7 +119673,6 @@ venging
 venial
 venially
 venialness
-venice
 venin
 venine
 venines
@@ -120633,7 +119744,6 @@ vera
 veracious
 veracities
 veracity
-veracruz
 veranda
 verandaed
 verandah
@@ -120781,13 +119891,11 @@ verniers
 vernissage
 vernix
 vernixes
-verona
 veronica
 veronicas
 verruca
 verrucae
 verrucose
-versailles
 versal
 versant
 versants
@@ -120851,7 +119959,6 @@ verves
 vervet
 vervets
 very
-vesak
 vesica
 vesicae
 vesical
@@ -120920,7 +120027,6 @@ vestures
 vesturing
 vesuvian
 vesuvians
-vesuvius
 vetch
 vetches
 vetchling
@@ -121116,8 +120222,6 @@ vids
 viduities
 viduity
 vied
-vienna
-vientiane
 vier
 viers
 vies
@@ -121172,7 +120276,6 @@ vigors
 vigour
 vigours
 vigs
-vijayawada
 viking
 vikings
 vilayet
@@ -121223,7 +120326,6 @@ villosity
 villous
 vills
 villus
-vilnius
 vimen
 vimina
 viminal
@@ -121484,7 +120586,6 @@ visors
 vista
 vistaed
 vistas
-vistula
 visual
 visualise
 visualised
@@ -121733,8 +120834,6 @@ voled
 voleries
 volery
 voles
-volga
-volgograd
 voling
 volitant
 volition
@@ -121832,7 +120931,6 @@ voracities
 voracity
 vorlage
 vorlages
-voronezh
 vortex
 vortexes
 vortical
@@ -122372,7 +121470,6 @@ wapitis
 wapped
 wapping
 waps
-warangal
 warble
 warbled
 warbler
@@ -122501,7 +121598,6 @@ warren
 warrener
 warreners
 warrens
-warri
 warrigal
 warrigals
 warring
@@ -122569,7 +121665,6 @@ washier
 washiest
 washing
 washings
-washington
 washout
 washouts
 washrag
@@ -123078,7 +122173,6 @@ weewees
 weft
 wefts
 weftwise
-weifang
 weigela
 weigelas
 weigelia
@@ -123174,7 +122268,6 @@ wellholes
 wellie
 wellies
 welling
-wellington
 wellness
 wellnesses
 wells
@@ -123218,7 +122311,6 @@ wenny
 wens
 went
 wentletrap
-wenzhou
 wept
 were
 weregild
@@ -124084,7 +123176,6 @@ windflaws
 windflower
 windgall
 windgalls
-windhoek
 windhover
 windhovers
 windier
@@ -124213,7 +123304,6 @@ winners
 winning
 winningly
 winnings
-winnipeg
 winnock
 winnocks
 winnow
@@ -125102,7 +124192,6 @@ writing
 writings
 writs
 written
-wroclaw
 wrong
 wrongdoer
 wrongdoers
@@ -125130,8 +124219,6 @@ wryneck
 wrynecks
 wryness
 wrynesses
-wuhan
-wuhu
 wulfenite
 wulfenites
 wunderkind
@@ -125149,7 +124236,6 @@ wuther
 wuthered
 wuthering
 wuthers
-wuxi
 wyandotte
 wyandottes
 wych
@@ -125237,14 +124323,8 @@ xeroxing
 xerus
 xeruses
 xhosa
-xiamen
-xian
-xiangyang
-xining
 xiphoid
 xiphoids
-xmas
-xuzhou
 xylan
 xylans
 xylem
@@ -125338,24 +124418,17 @@ yams
 yamulka
 yamulkas
 yamun
-yamuna
 yamuns
-yancheng
 yang
-yangon
 yangs
-yangtze
-yangzhou
 yank
 yanked
 yanking
 yanks
 yanqui
 yanquis
-yantai
 yantra
 yantras
-yaounde
 yapock
 yapocks
 yapok
@@ -125390,7 +124463,6 @@ yardwork
 yardworks
 yare
 yarely
-yaren
 yarer
 yarest
 yarmelke
@@ -125456,7 +124528,6 @@ yawpings
 yawps
 yaws
 yays
-yazd
 ycleped
 yclept
 yeah
@@ -125543,7 +124614,6 @@ yelps
 yemen
 yemeni
 yemenis
-yenisei
 yenned
 yenning
 yens
@@ -125558,7 +124628,6 @@ yeomanry
 yeomen
 yerba
 yerbas
-yerevan
 yerk
 yerked
 yerking
@@ -125590,7 +124659,6 @@ yeuking
 yeuks
 yeuky
 yews
-yichang
 yiddish
 yids
 yield
@@ -125603,7 +124671,6 @@ yikes
 yill
 yills
 yince
-yinchuan
 yins
 yipe
 yipes
@@ -125621,7 +124688,6 @@ yirring
 yirrs
 yirth
 yirths
-yiwu
 ylem
 ylems
 yobbo
@@ -125670,7 +124736,6 @@ yogins
 yogis
 yogurt
 yogurts
-yogyakarta
 yohimbine
 yohimbines
 yoicks
@@ -125685,7 +124750,6 @@ yokemate
 yokemates
 yokes
 yoking
-yokohama
 yokozuna
 yokozunas
 yoks
@@ -125698,7 +124762,6 @@ yolky
 yomim
 yond
 yonder
-yongin
 yoni
 yonic
 yonis
@@ -125706,8 +124769,6 @@ yonker
 yonkers
 yore
 yores
-york
-yoruba
 young
 youngberry
 younger
@@ -125768,7 +124829,6 @@ yuan
 yuans
 yuca
 yucas
-yucatan
 yucca
 yuccas
 yucch
@@ -125784,7 +124844,6 @@ yuga
 yugas
 yukked
 yukking
-yukon
 yuks
 yulan
 yulans
@@ -125826,9 +124885,7 @@ zaffres
 zaftig
 zagged
 zagging
-zagreb
 zags
-zahedan
 zaibatsu
 zaikai
 zaikais
@@ -125838,11 +124895,9 @@ zamarra
 zamarras
 zamarro
 zamarros
-zambezi
 zambia
 zambian
 zambians
-zamboanga
 zamia
 zamias
 zamindar
@@ -125863,7 +124918,6 @@ zany
 zanyish
 zanza
 zanzas
-zanzibar
 zapateado
 zapateados
 zapateo
@@ -125880,7 +124934,6 @@ zaptiah
 zaptiahs
 zaptieh
 zaptiehs
-zaragoza
 zaratite
 zaratites
 zareba
@@ -125889,7 +124942,6 @@ zareeba
 zareebas
 zarf
 zarfs
-zaria
 zariba
 zaribas
 zarzuela
@@ -125990,13 +125042,6 @@ zeta
 zetas
 zeugma
 zeugmas
-zhangzhou
-zhanjiang
-zhengzhou
-zhenjiang
-zhongshan
-zhuhai
-zhuzhou
 zibeline
 zibelines
 zibelline
@@ -126005,7 +125050,6 @@ zibet
 zibeth
 zibeths
 zibets
-zibo
 zidovudine
 zigged
 zigging
@@ -126262,8 +125306,6 @@ zucchettos
 zucchini
 zucchinis
 zulu
-zunyi
-zurich
 zwieback
 zwiebacks
 zwitterion

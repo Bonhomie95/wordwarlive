@@ -27,16 +27,16 @@ describe('guess dictionary', () => {
         expect(extra.filter((w) => containsProfanity(w))).toEqual([]);
     });
 
-    it('accepts days, months, places and modern words', () => {
-        for (const w of ['saturday', 'january', 'london', 'nigeria', 'selfie']) {
+    it('accepts days, months, countries and modern words', () => {
+        for (const w of ['saturday', 'january', 'germany', 'australia', 'canada', 'selfie']) {
             expect(dictionary.has(w)).toBe(true);
         }
     });
 
-    it('uses current English names: no former names, nicknames or foreign forms', () => {
-        const gone = ['bombay', 'kiev', 'peking', 'vegas', 'philly', 'sevilla', 'burma', 'kiswahili', 'shabbat'];
+    it('keeps out cities, other places, loanwords, second spellings and Nigerian words', () => {
+        const gone = ['london', 'lagos', 'mumbai', 'europe', 'thames', 'hawaii', 'ramen', 'diwali', 'quran', 'cringy', 'yoruba', 'naira', 'kiev', 'vegas'];
         expect(gone.filter((w) => dictionary.has(w))).toEqual([]);
-        const current = ['mumbai', 'kyiv', 'beijing', 'seville', 'myanmar', 'swahili', 'sabbath', 'mangaluru'];
-        expect(current.filter((w) => !dictionary.has(w))).toEqual([]);
+        const answers = Object.values(JSON.parse(read('words.json')) as Record<string, string[]>).flat();
+        expect(answers.filter((w) => ['RAMEN', 'MANGA'].includes(w))).toEqual([]);
     });
 });
