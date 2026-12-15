@@ -169,12 +169,14 @@ Identifiers:
     solve time (4a1f051); 1,906 more accepted guesses: days, months,
     countries, capitals, major cities, nationalities, languages, holidays
     and modern words (f077747, listed in `server/src/data/dictionary-extra.txt`).
-    On 2026-12-15 the owner asked for current English names only: 73 were
-    dropped (former city and country names such as Bombay, Kiev, Peking,
-    Burma; ancient sites; nicknames such as Vegas, Philly, Joburg, Aussie;
-    foreign forms such as Sevilla, Hannover, Ganga, Kiswahili, Farsi,
-    Shabbat) and Mangaluru, Hubballi and Ogbomoso added, leaving 1,836.
-    Loanwords stay only when English has no other word (ramen, hijab, iftar).
+    On 2026-12-15 the owner cut it to plain English with countries as the
+    only place names, leaving 880: no cities, capitals, continents, seas,
+    rivers, mountains, deserts or regions; no loanwords (food, dress,
+    festivals, religious terms, manga, sudoku, emoji…); no second spellings
+    or nicknames; nothing Nigerian except the country and its people (also
+    out: ENABLE's naira and kobo, and RAMEN and MANGA from the answers).
+    Ordinary words that are also city names (paris, berlin, boston, nice,
+    cologne) stay. The 1.0.12 What's New still says "countries, cities".
     The first production payout with claimable prizes ran clean at
     2026-12-15 00:07Z.
   - Tested on the WordWar_Test emulator (dev build against a local server):
