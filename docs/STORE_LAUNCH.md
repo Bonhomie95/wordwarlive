@@ -146,8 +146,60 @@ Identifiers:
   - ✅ **iOS 1.0.7 build 33 live** (32 + iOS keyboard fix for the
     Mystery word fields; released automatically on approval). What's New
     covers 1.0.6 + 1.0.7 in all 78 listings.
-- ⏳ 2026-12-14 **1.0.11 submitted to both stores (iOS 39, Android 33), plus
-  the Holiday Double Prizes event.**
+- ⏳ 2026-12-15 **1.0.12 submitted to both stores (iOS 41, Android 36).**
+  - App: Daily Challenge prizes are claimed on the Daily screen the day
+    after, by rank, before the new puzzle starts (claiming never costs solve
+    time); solving pays nothing on the spot. Leaderboards say they rank by
+    wins minus losses. In a match, a yellow notice shows when the opponent's
+    connection is weak, with a countdown to the win; the result line says
+    "X left or lost connection" on a forfeit. Hints and Reveal send the row
+    being typed, so they skip letters already typed in the right place. The
+    out-of-guesses line waits for the last flip and never shows after a
+    solve. The Daily solved panel and share text show the real time (were
+    0s until a reload). Email sign-in and sign-up keep fields and buttons
+    above the keyboard (Android).
+  - Server (live for every version): ranking by wins minus losses, then
+    fewer losses (4348e18); hints skip typed letters (475edf1); connection
+    watch (c0cb3c4): pings every 5 s, the rival is told at 8 s of silence,
+    15 s of silence loses to a connected player, a bot match pauses its
+    clock and bot until the player is back (up to 10 minutes); match_over
+    says 'forfeit' for quits and drops (24f4d85); Daily Challenge prizes are
+    stored at close and claimed with POST /api/daily/claim, while apps up to
+    1.0.11 get theirs paid on open (db0f800); the Daily guess returns the
+    solve time (4a1f051); 1,906 more accepted guesses: days, months,
+    countries, capitals, major cities, nationalities, languages, holidays
+    and modern words (f077747, listed in `server/src/data/dictionary-extra.txt`).
+    The first production payout with claimable prizes ran clean at
+    2026-12-15 00:07Z.
+  - Tested on the WordWar_Test emulator (dev build against a local server):
+    claim popup and count-up, a real midnight payout (1st place, 75 coins,
+    claimed), the hint skipping six typed letters, the weak-connection
+    notice (shown at 9 s, gone when the rival came back, win at 15 s for a
+    frozen and for a killed rival), the forfeit line, and a bot match that
+    waited through 42 s in airplane mode with its clock paused. Release 36
+    (universal APK) starts on the V1.0.12 welcome screen.
+  - Built 2026-12-15 from 8fefee4 (CI green). Files are outside the repo in
+    `/Users/bonhomie/Documents/DEV/mobile/wordwar-builds/1.0.12/`: iOS build
+    41 `wordwar-1.0.12-41.ipa` (sha256 f6dff0f8…d17a) and Android
+    versionCode 36 `wordwar-1.0.12-36.aab` (sha256 7f66cad1…2f35). The
+    keyboard-only builds (iOS 40, Android 35) are in
+    `superseded-do-not-upload/`.
+  - iOS: build 41 uploaded with `eas submit` (EAS submission e5b63fc9),
+    VALID at 00:59Z. Version 1.0.12 (7affb76e-755d-44da-9950-a36ece7ec132)
+    created through the iris API; What's New in all 50 languages from
+    8fefee4. Review submission fd204bbc-1b88-45e1-8ec3-3115f093a840 →
+    Waiting for Review at about 01:00Z; releases automatically on approval.
+  - Android: 36 committed to the production track with `release-play.cjs`
+    (full rollout, notes in 80 languages; read back: completed ["36"]).
+    Managed publishing: press Publish after Google approves. The browser
+    pane's Play Console sign-in has expired, so the owner signs in again
+    (or presses Publish themselves).
+  - What's New: English in 4 listings (5dbaeef), 74 machine translations
+    (8fefee4); least certain: am, zu, sw, eu, hy, ky, kk, mn, lo, km, my,
+    si, or.
+- ✅ 2026-12-14 **1.0.11 live on both stores (iOS 39, Android 33), plus
+  the Holiday Double Prizes event (published).** Android 33 went live when
+  it was published from Play Console at about 21:40Z on 2026-12-14.
   - App: invite codes. Every player has a permanent 8-character code on the
     Friends screen (INVITE FRIENDS card, SHARE INVITE) and in every result
     they share. A player in their first 7 days enters a friend's code in the
