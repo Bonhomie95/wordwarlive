@@ -146,9 +146,21 @@ Identifiers:
   - ✅ **iOS 1.0.7 build 33 live** (32 + iOS keyboard fix for the
     Mystery word fields; released automatically on approval). What's New
     covers 1.0.6 + 1.0.7 in all 78 listings.
-- ⏳ 2026-12-15 **1.0.12: Android 36 live, iOS 41 waiting for review.** Play
-  submission 25 approved 01:24Z and published 01:42Z on 2026-12-15 (full
-  rollout). iOS releases automatically when Apple approves.
+- ✅ 2026-12-15 **1.0.12 live on both stores.** Play submission 25 approved
+  01:24Z and published 01:42Z on 2026-12-15 (full rollout); iOS 41 was
+  READY_FOR_SALE by 2026-12-16 09:58Z (released automatically on approval).
+- ✅ 2026-12-16 **Purchases open on both stores; no app update needed.** The
+  owner reports the Paid Apps agreement Active. Android already worked: the
+  owner's license-tester orders on 2026-12-14 (7,500 Coins 21:35Z, Starter
+  Bundle 22:02Z, both Processed, none voided) were verified by the server and
+  granted (`POST /coins/packs/mega/purchase` and
+  `/coins/bundles/starter/purchase` answered 200). All 17 Play products are
+  ACTIVE in 174 regions; all 17 App Store purchases are APPROVED. Still
+  unproven: one real iPhone purchase through the server's Apple check (the
+  pinned root and the G6 intermediate pass it with Apple's real
+  certificates). An owned Starter Bundle, Remove Ads or cosmetic is re-sent
+  at every Android launch by `reconcilePurchases` and answered 200 without a
+  second grant; that is expected.
   - App: Daily Challenge prizes are claimed on the Daily screen the day
     after, by rank, before the new puzzle starts (claiming never costs solve
     time); solving pays nothing on the spot. Leaderboards say they rank by
@@ -498,7 +510,7 @@ upgrade the web service to Starter (~$7/mo), move Redis off the shared
 (10.x), so all players shared the per-IP rate limits; measured with a
 temporary echo endpoint (client, edge, internal LB), spoof-proof at 3.
 
-#### 3. ⬜ Tax form → Paid Apps agreement (still open 2026-12-07)
+#### 3. ✅ Tax form → Paid Apps agreement (Active, owner, 2026-12-16)
 App Store Connect → Business shows **U.S. Form W-9: Missing Tax Info** (the
 account's address is Dallas, TX, so Apple asks for a W-9), the bank account
 "Processing", and the Paid Apps Agreement "Pending User Info". Until it is
