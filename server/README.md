@@ -135,6 +135,6 @@ Server → client:
 
 **Leaderboards** — pre-aggregated per period (daily / weekly ISO / monthly / all-time) and bucketed by ISO date so top-N reads are index-only. Updated on every match completion (bots filtered). Top 3 get gold/silver/bronze medal display. Each entry stores a snapshot of the player's rank_points so two players tied on wins are ordered by skill.
 
-**Daily play streak** — advanced server-side when a match COMPLETES (not when the app opens). UTC-day boundaries. Milestones at 5/10/15/20/25/30/50/75/100 days each grant 10 coins and 1/5 hint credit per streak day (never drop or lower one: 1.0.12 and older apps promise 5/10/25/50/100). `/api/me` sends the table, the next milestone and the Daily Bonus streak extra, so the app holds no copy. `play_streak_best` tracked alongside the active streak.
+**Daily play streak** — advanced server-side when a match COMPLETES (not when the app opens). UTC-day boundaries. Milestones at 5/10/15/20/25/30/50/75/100 days each grant 10 coins and 1/5 hint credit per streak day (never drop or lower one: 1.0.12 and older apps promise 5/10/25/50/100). `/api/me` sends the table, the next milestone and the Daily Bonus streak extra, so from 1.0.13 the app holds no copy of the table. 1.0.13's streak sheet and What's New do state the video rate (+2 coins a day, up to +60), so don't lower that either. `play_streak_best` tracked alongside the active streak.
 
 Every coin grant and spend is logged to the `coin_grants` table for audit; every hint redemption to `hint_uses`.

@@ -1361,6 +1361,17 @@ export class MatchRegistry {
             if (p2CoinsTotalRes != null) p2CoinsTotal = p2CoinsTotalRes;
             else p2CoinsAwarded = 0;
         }
+        // Streak coins land alongside the match coins above, so that balance
+        // can miss them: re-read it when the streak paid out today.
+        const balance = (id: string, fallback: number): Promise<number> =>
+            col<{ coins: number }>('users')
+                .findOne({ id }, { projection: { coins: 1 } })
+                .then((u) => u?.coins ?? fallback)
+                .catch(() => fallback);
+        [p1CoinsTotal, p2CoinsTotal] = await Promise.all([
+            p1Streak?.advanced ? balance(p1.id, p1CoinsTotal) : p1CoinsTotal,
+            p2Streak?.advanced ? balance(p2.id, p2CoinsTotal) : p2CoinsTotal,
+        ]);
 
         // Leaderboards and season peaks commit alongside the match rewards.
         await safe(
