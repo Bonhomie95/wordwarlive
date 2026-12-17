@@ -146,6 +146,32 @@ Identifiers:
   - ✅ **iOS 1.0.7 build 33 live** (32 + iOS keyboard fix for the
     Mystery word fields; released automatically on approval). What's New
     covers 1.0.6 + 1.0.7 in all 78 listings.
+- ⏳ 2026-12-17 **1.0.13 (streak rewards) submitted to both stores.** Built
+  from 66612e5 + 589f2ab (CI green) into
+  `/Users/bonhomie/Documents/DEV/mobile/wordwar-builds/1.0.13/`: iOS build 42
+  `wordwar-1.0.13-42.ipa` (sha256 57de28de…e116, EAS submission 5e071d49)
+  and Android versionCode 37 `wordwar-1.0.13-37.aab` (sha256 3e5c0a38…7db8).
+  iOS version 1.0.13 (ba3fccf4-f047-43fd-acfb-e3e4372dcddd) is in review
+  (reviewSubmission e5fa3cfb-2e29-490c-97b7-90172bf04c2b, 21:01Z) and
+  releases automatically on approval. Android 37 is on the production track
+  with 80 release notes (release-play.cjs); managed publishing is on, so
+  someone presses Publish after Google approves. What's New in all 78
+  listings (7d7c097).
+  - Server (589f2ab, live for every version): reward days 5, 10, 15, 20, 25,
+    30, 50, 75 and 100, each paying 10 coins and 1/5 of a hint per streak
+    day (30 days earn 1,350 coins and 21 hints with the daily +10s); the
+    Daily Bonus video pays +2 coins per live streak day (up to +60) on top
+    of its 30. `/api/me` sends the table, the next reward and the video
+    extra. Apps up to 1.0.12 list only 5/10/25/50/100 in the streak sheet
+    but get every reward.
+  - App 1.0.13 (66612e5): a streak card on Home right above PLAY (days,
+    "Play today to keep it" / "Done for today", the next reward and
+    progress); the streak sheet lists every reward day; match results show
+    the next reward; the Daily Bonus card shows the streak extra; the streak
+    reminder names the reward when the next match lands on one.
+  - AdMob IDFA explainer ("About ads in WordWar", shown before Apple's
+    tracking prompt): "WordWar is free thanks to ads." removed at the
+    owner's request, published 2026-12-17.
 - ✅ 2026-12-15 **1.0.12 live on both stores.** Play submission 25 approved
   01:24Z and published 01:42Z on 2026-12-15 (full rollout); iOS 41 was
   READY_FOR_SALE by 2026-12-16 09:58Z (released automatically on approval).
