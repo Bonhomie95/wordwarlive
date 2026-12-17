@@ -163,7 +163,14 @@ Identifiers:
     Daily Bonus video pays +2 coins per live streak day (up to +60) on top
     of its 30. `/api/me` sends the table, the next reward and the video
     extra. Apps up to 1.0.12 list only 5/10/25/50/100 in the streak sheet
-    but get every reward.
+    but get every reward. 1.0.13's streak sheet and What's New state the
+    video rate, so don't lower +2/+60 either. Same day (7f160bf): the
+    results screen's "Coin balance" now includes the streak's coins (it
+    showed the balance before them, e.g. 54 instead of 114 on a day-5 win).
+  - Checked in the simulator against a local server: Home at 0 days, at 7
+    days ("Play today to keep it") and after playing ("Done for today");
+    the streak sheet; the Daily Bonus extra (+14 at 7 days, paid); real
+    day-5 and day-10 matches (reward card, next-reward line, balance).
   - App 1.0.13 (66612e5): a streak card on Home right above PLAY (days,
     "Play today to keep it" / "Done for today", the next reward and
     progress); the streak sheet lists every reward day; match results show
