@@ -429,6 +429,12 @@ function RewardsCard({ matchOver }: { matchOver: MatchOver }) {
                 </PopIn>
             ) : null}
 
+            {streak?.next ? (
+                <Text style={styles.nextReward} allowFontScaling={false}>
+                    {`🔥 ${streak.next.day - streak.playStreak} more ${streak.next.day - streak.playStreak === 1 ? 'day' : 'days'} to day ${streak.next.day}: +${streak.next.coins} coins & ${streak.next.hintCredits} free ${streak.next.hintCredits === 1 ? 'hint' : 'hints'}`}
+                </Text>
+            ) : null}
+
             {matchOver.coinsTotal !== undefined ? (
                 <Text style={styles.balanceLine} allowFontScaling={false}>
                     Coin balance: {matchOver.coinsTotal.toLocaleString()}
@@ -529,7 +535,12 @@ function demoMatchOver(kind: string): MatchOver {
     if (kind === 'milestone') {
         base.previousRankPoints = 1040; base.previousRankTier = 'stone';
         base.newRankPoints = 1067; base.newRankTier = 'stone';
-        base.streakUpdate = { playStreak: 7, dailyCoins: 10, milestone: { day: 7, coins: 75, hintCredits: 1 } };
+        base.streakUpdate = {
+            playStreak: 10,
+            dailyCoins: 10,
+            milestone: { day: 10, coins: 100, hintCredits: 2 },
+            next: { day: 15, coins: 150, hintCredits: 3 },
+        };
     }
     return base;
 }
@@ -699,6 +710,12 @@ const styles = makeThemedStyles(() => StyleSheet.create({
     milestoneDesc: {
         color: colors.text,
         fontSize: typography.sizes.sm,
+    },
+    nextReward: {
+        color: colors.warning,
+        fontSize: typography.sizes.xs,
+        fontFamily: typography.familyMono,
+        marginTop: spacing.xs,
     },
     balanceLine: {
         color: colors.textMuted,

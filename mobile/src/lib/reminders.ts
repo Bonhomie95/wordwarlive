@@ -55,6 +55,7 @@ export async function rescheduleReminders(me: MeResponse): Promise<void> {
             playStreak: me.streak.playStreak,
             lastPlayDate: me.streak.lastPlayDate,
             lastDailyAdAt: me.ads.lastDailyAdAt,
+            next: me.streak.nextMilestone,
         });
         if (__DEV__) console.log('[reminders]', plan.map((r) => `${r.id}@${new Date(r.at).toString().slice(0, 21)}`).join(' | '));
         for (const r of plan) {

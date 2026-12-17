@@ -107,7 +107,19 @@ export interface MeResponse {
         playStreakBest: number;
         /** YYYY-MM-DD UTC, or null if no completed match yet. */
         lastPlayDate: string | null;
+        /** Every streak reward day (the server's table). */
+        milestones?: StreakMilestone[];
+        /** The next reward day, null past the last one. */
+        nextMilestone?: StreakMilestone | null;
+        /** Extra coins the Daily Bonus video pays for this streak right now. */
+        videoBonus?: number;
     };
+}
+
+export interface StreakMilestone {
+    day: number;
+    coins: number;
+    hintCredits: number;
 }
 
 export interface CoinPack {
@@ -431,11 +443,9 @@ export interface MatchOver {
     streakUpdate?: {
         playStreak: number;
         dailyCoins: number;
-        milestone?: {
-            day: number;
-            coins: number;
-            hintCredits: number;
-        };
+        milestone?: StreakMilestone;
+        /** The next reward day (absent past the last one). */
+        next?: StreakMilestone;
     };
     /** Actual time spent in the match, seconds. */
     matchDurationSec?: number;

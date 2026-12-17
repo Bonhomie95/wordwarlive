@@ -140,10 +140,13 @@ export default function Home() {
     // Rewarded ads are opt-in, so the daily bonus stays after Remove Ads.
     void adsRemoved;
     const showDailyBonus = adsAvailable() && !dailyAlreadyClaimed && !dailyLocallyClaimed;
+    const streak = 'streak' in user ? (user as MeResponse).streak : null;
+    const streakBonus = streak?.videoBonus ?? 0;
 
     async function onDailyBonus() {
         if (!user) return;
         const beforeClaim = 'ads' in user ? user.ads.lastDailyAdAt : null;
+        const coins = 30 + streakBonus;
         setDailyLocallyClaimed(true);
         setAdBusy(true);
         try {
@@ -161,7 +164,7 @@ export default function Home() {
                 }
                 // Credited by AdMob's server callback: wait for it, then celebrate.
                 void waitForCredit((me) => me.ads.lastDailyAdAt !== beforeClaim).then((ok) => {
-                    if (ok) rewardToast({ title: 'Daily Bonus', coins: 30, xp: 75, note: '+1 power-up for your next match' });
+                    if (ok) rewardToast({ title: 'Daily Bonus', coins, xp: 75, note: '+1 power-up for your next match' });
                     else appAlert('Still on its way', 'The ad network hasn’t confirmed your Daily Bonus yet. It usually arrives within a minute.');
                 });
             } else if (r.error) {
@@ -221,26 +224,8 @@ export default function Home() {
                 </Card>
                 </MotionPressable>
 
-                {/* Stat tiles: tap for the full stats */}
-                <MotionPressable onPress={() => setStatsFocus('record')} accessibilityRole="button" accessibilityLabel="Open your stats">
-                <View style={styles.statsRow}>
-                    <StatTile
-                        value={wlRatio}
-                        label="W/L Ratio"
-                        icon={<Ionicons name="trending-up" size={18} color={colors.primary} />}
-                    />
-                    <StatTile
-                        value={String(winStreak)}
-                        label="Win Streak"
-                        icon={<Ionicons name="trophy" size={18} color={colors.warning} />}
-                    />
-                    <StatTile
-                        value={`${winRate}%`}
-                        label="Win Rate"
-                        icon={<Ionicons name="ribbon" size={18} color={colors.info} />}
-                    />
-                </View>
-                </MotionPressable>
+                {/* Daily streak, right above PLAY: what keeping it pays next; tap for every reward */}
+                {streak ? <StreakCard streak={streak} onPress={() => setStatsFocus('streak')} /> : null}
 
                 {/* Primary action */}
                 {hasActiveMatch ? (
@@ -290,6 +275,27 @@ export default function Home() {
                     <ModeCard icon="film-outline" label="Replays" onPress={() => router.push('/(app)/replays')} />
                 </View>
 
+                {/* Stat tiles: tap for the full stats */}
+                <MotionPressable onPress={() => setStatsFocus('record')} accessibilityRole="button" accessibilityLabel="Open your stats">
+                <View style={styles.statsRow}>
+                    <StatTile
+                        value={wlRatio}
+                        label="W/L Ratio"
+                        icon={<Ionicons name="trending-up" size={18} color={colors.primary} />}
+                    />
+                    <StatTile
+                        value={String(winStreak)}
+                        label="Win Streak"
+                        icon={<Ionicons name="trophy" size={18} color={colors.warning} />}
+                    />
+                    <StatTile
+                        value={`${winRate}%`}
+                        label="Win Rate"
+                        icon={<Ionicons name="ribbon" size={18} color={colors.info} />}
+                    />
+                </View>
+                </MotionPressable>
+
                 {/* Daily bonus */}
                 {'streak' in user ? <NotifyCard me={user as MeResponse} /> : null}
 
@@ -304,6 +310,11 @@ export default function Home() {
                                 <Text style={styles.dailyDesc} allowFontScaling={false}>
                                     Watch an ad → coins, XP & a power-up
                                 </Text>
+                                {streakBonus > 0 ? (
+                                    <Text style={[styles.dailyDesc, { color: colors.warning }]} allowFontScaling={false}>
+                                        {`+${streakBonus} extra coins for your ${streak?.playStreak}-day streak`}
+                                    </Text>
+                                ) : null}
                             </View>
                         </View>
                         <MotionPressable
@@ -324,6 +335,40 @@ export default function Home() {
                 ) : null}
             </ScrollView>
         </Screen>
+    );
+}
+
+/** The daily play streak and the next reward day, with progress toward it. */
+function StreakCard({ streak, onPress }: { streak: MeResponse['streak']; onPress: () => void }) {
+    const next = streak.nextMilestone;
+    const days = streak.playStreak;
+    const playedToday = !!streak.lastPlayDate && String(streak.lastPlayDate).slice(0, 10) === new Date().toISOString().slice(0, 10);
+    const left = next ? next.day - days : 0;
+    const status = days === 0 ? 'Play a match today to start one' : playedToday ? 'Done for today' : 'Play today to keep it';
+    return (
+        <MotionPressable onPress={onPress} accessibilityRole="button" accessibilityLabel="Open your streak rewards">
+            <Card accent={colors.warning} style={styles.streakCard}>
+                <View style={styles.dailyLeft}>
+                    <Ionicons name="flame" size={22} color={colors.warning} />
+                    <View style={{ flex: 1 }}>
+                        <Text style={styles.dailyTitle} allowFontScaling={false}>
+                            {days > 0 ? `${days}-day streak` : 'Start a streak'}
+                        </Text>
+                        <Text style={styles.dailyDesc} allowFontScaling={false}>
+                            {next && days > 0 ? `${status} · ${left} ${left === 1 ? 'day' : 'days'} to go` : status}
+                        </Text>
+                    </View>
+                    {next ? (
+                        <View style={styles.streakNext}>
+                            <MonoLabel size={10}>{`DAY ${next.day}`}</MonoLabel>
+                            <Text style={styles.streakCoins} allowFontScaling={false}>{`+${next.coins}`}</Text>
+                        </View>
+                    ) : null}
+                    <Ionicons name="chevron-forward" size={16} color={colors.textMuted} />
+                </View>
+                {next ? <ProgressBar progress={days / next.day} label={`Streak progress to day ${next.day}`} /> : null}
+            </Card>
+        </MotionPressable>
     );
 }
 
@@ -440,6 +485,14 @@ const styles = makeThemedStyles(() =>
             fontSize: 10,
             letterSpacing: 1,
             textTransform: 'uppercase',
+        },
+        streakCard: { gap: spacing.sm, paddingVertical: spacing.md },
+        streakNext: { alignItems: 'flex-end' },
+        streakCoins: {
+            color: colors.warning,
+            fontFamily: typography.familyDisplay,
+            fontSize: typography.sizes.md,
+            fontWeight: typography.weights.bold,
         },
         dailyCard: {
             flexDirection: 'row',

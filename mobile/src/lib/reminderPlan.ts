@@ -17,6 +17,8 @@ export interface ReminderState {
     lastPlayDate: string | null;
     /** ISO time of the last Daily Bonus claim, or null. */
     lastDailyAdAt: string | null;
+    /** The next streak reward day, if any. */
+    next?: { day: number; coins: number } | null;
 }
 
 const utcDay = (t: number) => new Date(t).toISOString().slice(0, 10);
@@ -57,7 +59,10 @@ export function planReminders(now: number, s: ReminderState): Reminder[] {
             id: 'streak',
             at: beforeQuiet(deadline - 3 * HOUR),
             title: `🔥 Your ${s.playStreak}-day streak is on the line`,
-            body: 'One match before midnight UTC keeps it going (and pays your daily streak coins).',
+            body:
+                s.next?.day === s.playStreak + 1
+                    ? `One match before midnight UTC makes it day ${s.next.day}: +${s.next.coins} streak coins.`
+                    : 'One match before midnight UTC keeps it going (and pays your daily streak coins).',
         });
     }
     // 2. Weekly leaderboard closes Monday 00:00 UTC (only for recent players).
@@ -79,7 +84,7 @@ export function planReminders(now: number, s: ReminderState): Reminder[] {
             id: 'bonus',
             at: localAt(now, 1, 10),
             title: '🎁 Your Daily Bonus is ready',
-            body: 'Watch a short ad for +30 coins, Pass XP and a power-up.',
+            body: 'Watch a short ad for +30 coins (more with a streak), Pass XP and a power-up.',
         });
     }
     // 4. Come back after three days away (moved forward each time they open).
