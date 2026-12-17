@@ -15,7 +15,7 @@ import { COIN_AD_DAILY_LIMIT } from '../services/adsService.js';
 import { STREAK_SHIELD_MAX } from '../services/boostsService.js';
 import { getCosmetic } from '../services/cosmeticsService.js';
 import { applyResetIfNeeded } from '../services/rankSeasonService.js';
-import { effectiveStreak } from '../services/streakService.js';
+import { effectiveStreak, MILESTONES, nextMilestone, streakVideoBonus } from '../services/streakService.js';
 
 export const usersRouter = Router();
 
@@ -34,6 +34,7 @@ async function shapeMe(u: NonNullable<Awaited<ReturnType<typeof findUserById>>>)
     const renderDataById: Record<string, Record<string, unknown>> = {};
     const found = await Promise.all(equippedIds.map((id) => getCosmetic(id)));
     for (const cos of found) if (cos) renderDataById[cos.id] = cos.render_data;
+    const streak = effectiveStreak(u.play_streak, u.last_play_date, u.streak_shields);
 
     return {
         id: u.id,
@@ -90,9 +91,14 @@ async function shapeMe(u: NonNullable<Awaited<ReturnType<typeof findUserById>>>)
         hintCredits: u.hint_credits,
         lifetimeHintsUsed: u.lifetime_hints_used,
         streak: {
-            playStreak: effectiveStreak(u.play_streak, u.last_play_date, u.streak_shields),
+            playStreak: streak,
             playStreakBest: u.play_streak_best,
             lastPlayDate: u.last_play_date,
+            /** Every reward day, so the app shows the ladder without a copy of it. */
+            milestones: MILESTONES,
+            nextMilestone: nextMilestone(streak),
+            /** Extra coins the Daily Bonus video pays for this streak right now. */
+            videoBonus: streakVideoBonus(streak),
         },
     };
 }

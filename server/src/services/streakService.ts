@@ -19,14 +19,19 @@ export interface Milestone {
     hintCredits: number;
 }
 
-/** Reward thresholds. Hit when play_streak BECOMES this number. */
-export const MILESTONES: readonly Milestone[] = [
-    { day: 5, coins: 50, hintCredits: 1 },
-    { day: 10, coins: 100, hintCredits: 2 },
-    { day: 25, coins: 250, hintCredits: 5 },
-    { day: 50, coins: 500, hintCredits: 10 },
-    { day: 100, coins: 1000, hintCredits: 20 },
-] as const;
+/** Reward days, hit when play_streak BECOMES the day: 10 coins and 1/5 of a
+ *  hint per streak day. Live apps (1.0.12 and older) promise 5, 10, 25, 50
+ *  and 100 at these amounts, so never drop or lower one. */
+export const MILESTONES: readonly Milestone[] = [5, 10, 15, 20, 25, 30, 50, 75, 100].map((day) => ({
+    day,
+    coins: day * 10,
+    hintCredits: day / 5,
+}));
+
+/** Extra Daily Bonus coins for a live play streak: +2 per day, up to +60. */
+export function streakVideoBonus(streak: number): number {
+    return Math.min(Math.max(streak, 0), 30) * 2;
+}
 
 export interface StreakUpdate {
     /** New play_streak value (after the update). */
@@ -39,6 +44,8 @@ export interface StreakUpdate {
     milestone: Milestone | null;
     /** Streak Shields consumed to bridge missed days (0 when none). */
     shieldsUsed: number;
+    /** The next reward day after this one, or null past the last. */
+    nextMilestone: Milestone | null;
 }
 
 /** Whole days between two YYYY-MM-DD strings (b - a). */
@@ -96,7 +103,7 @@ export async function advanceStreakOnMatchComplete(
         { projection: { _id: 0, play_streak: 1, play_streak_best: 1, last_play_date: 1, streak_shields: 1 } }
     );
     if (!u) {
-        return { playStreak: 0, advanced: false, dailyCoins: 0, milestone: null, shieldsUsed: 0 };
+        return { playStreak: 0, advanced: false, dailyCoins: 0, milestone: null, shieldsUsed: 0, nextMilestone: null };
     }
     const lastPlayDate = u.last_play_date instanceof Date
         ? u.last_play_date.toISOString().slice(0, 10)
@@ -110,6 +117,7 @@ export async function advanceStreakOnMatchComplete(
             dailyCoins: 0,
             milestone: null,
             shieldsUsed: 0,
+            nextMilestone: nextMilestone(u.play_streak),
         };
     }
 
@@ -131,7 +139,7 @@ export async function advanceStreakOnMatchComplete(
         }
     );
     if (!written.matchedCount) {
-        return { playStreak: newStreak, advanced: false, dailyCoins: 0, milestone: null, shieldsUsed: 0 };
+        return { playStreak: newStreak, advanced: false, dailyCoins: 0, milestone: null, shieldsUsed: 0, nextMilestone: nextMilestone(newStreak) };
     }
     await grantCoins({
         userId,
@@ -159,6 +167,7 @@ export async function advanceStreakOnMatchComplete(
         dailyCoins: DAILY_COIN_REWARD,
         milestone,
         shieldsUsed,
+        nextMilestone: nextMilestone(newStreak),
     };
 }
 

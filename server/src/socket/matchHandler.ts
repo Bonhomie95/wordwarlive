@@ -1421,6 +1421,7 @@ export class MatchRegistry {
                     ? {
                           playStreak: p1Streak.playStreak,
                           dailyCoins: p1Streak.dailyCoins,
+                          next: p1Streak.nextMilestone ?? undefined,
                           milestone: p1Streak.milestone
                               ? {
                                     day: p1Streak.milestone.day,
@@ -1452,6 +1453,7 @@ export class MatchRegistry {
                     ? {
                           playStreak: p2Streak.playStreak,
                           dailyCoins: p2Streak.dailyCoins,
+                          next: p2Streak.nextMilestone ?? undefined,
                           milestone: p2Streak.milestone
                               ? {
                                     day: p2Streak.milestone.day,

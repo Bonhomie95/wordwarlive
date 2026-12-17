@@ -321,6 +321,12 @@ export interface MatchOver {
             coins: number;
             hintCredits: number;
         };
+        /** The next reward day (absent past the last one). */
+        next?: {
+            day: number;
+            coins: number;
+            hintCredits: number;
+        };
     };
     /** Actual time spent in the match, seconds. Used by the client for
      *  ad-cadence decisions (long matches → safe to interrupt with an

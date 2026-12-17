@@ -129,12 +129,12 @@ Server → client:
 
 ## Currency, hints, and streaks
 
-**Coins** — earned currency. Sources: match wins (+5), daily play streak (+10/day), milestone bonuses (50–1000 at days 5/10/25/50/100), rewarded ad daily bonus, and IAP packs ($0.99–$49.99). Spent on hints (50/each) at the moment.
+**Coins** — earned currency. Sources: match wins (+5), daily play streak (+10/day), milestone bonuses (10 coins per streak day, 50–1000, at days 5/10/15/20/25/30/50/75/100), rewarded ad daily bonus (+30, plus 2 per streak day up to +60), and IAP packs ($0.99–$49.99). Spent on hints (50/each) at the moment.
 
 **Hints** — reveal one correct letter in its correct position. **Hard cap of 1 hint per short match, or 2 for words of 8+ letters**, regardless of payment kind — players can't spam coins for unlimited hints. The first hint a user EVER takes (across all matches) is FREE; every subsequent hint costs 50 coins, or 1 hint_credit if they have any (granted at streak milestones). The picker only suggests positions the player hasn't already greened.
 
 **Leaderboards** — pre-aggregated per period (daily / weekly ISO / monthly / all-time) and bucketed by ISO date so top-N reads are index-only. Updated on every match completion (bots filtered). Top 3 get gold/silver/bronze medal display. Each entry stores a snapshot of the player's rank_points so two players tied on wins are ordered by skill.
 
-**Daily play streak** — advanced server-side when a match COMPLETES (not when the app opens). UTC-day boundaries. Milestones at 5/10/25/50/100 days each grant coins + hint credits. `play_streak_best` tracked alongside the active streak.
+**Daily play streak** — advanced server-side when a match COMPLETES (not when the app opens). UTC-day boundaries. Milestones at 5/10/15/20/25/30/50/75/100 days each grant 10 coins and 1/5 hint credit per streak day (never drop or lower one: 1.0.12 and older apps promise 5/10/25/50/100). `/api/me` sends the table, the next milestone and the Daily Bonus streak extra, so the app holds no copy. `play_streak_best` tracked alongside the active streak.
 
 Every coin grant and spend is logged to the `coin_grants` table for audit; every hint redemption to `hint_uses`.

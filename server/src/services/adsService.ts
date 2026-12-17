@@ -16,13 +16,15 @@ import crypto from 'node:crypto';
 import { col, newId, registerIndexes, todayStr } from '../db/mongo.js';
 import { logger } from '../utils/logger.js';
 import { awardMatchXp } from './battlePassService.js';
+import { effectiveStreak, streakVideoBonus } from './streakService.js';
 
 // ─── Reward kinds ───────────────────────────────────────────────────────────
 //
 // Each kind corresponds to a UI slot. Daily limits / amounts live here so
 // the client and server stay aligned via the /me payload.
 //
-//   daily_bonus   — once per local day, +30 coins + 75 BP XP + 1 power-up
+//   daily_bonus   — once per local day, +30 coins (+2 per play-streak day, up
+//                   to +60) + 75 BP XP + 1 power-up
 //   bp_xp_boost   — up to 5 per UTC day, +50 BP XP each
 //   coin_boost    — up to 3 per UTC day, +25 coins each
 
@@ -194,9 +196,9 @@ export async function processSsvReward(p: SsvParams): Promise<GrantResult> {
         { transaction_id: p.transaction_id },
         { $set: { granted: true, granted_at: new Date() } }
     );
-    const logCoins = (amount: number, kind: RewardKind) =>
+    const logCoins = (amount: number, kind: RewardKind, extra: Record<string, unknown> = {}) =>
         col('coin_grants').insertOne({
-            id: newId(), user_id: userId, amount, source: 'ad_reward', metadata: { kind }, created_at: new Date(),
+            id: newId(), user_id: userId, amount, source: 'ad_reward', metadata: { kind, ...extra }, created_at: new Date(),
         });
 
     try {
@@ -211,12 +213,18 @@ export async function processSsvReward(p: SsvParams): Promise<GrantResult> {
             const pick = powerups[Math.floor(Math.random() * powerups.length)]!;
 
             const seasonNo = (await currentSeason())?.season_number ?? null;
+            const s = await col<{ play_streak?: number; last_play_date?: string | Date | null; streak_shields?: number }>('users').findOne(
+                { id: userId },
+                { projection: { _id: 0, play_streak: 1, last_play_date: 1, streak_shields: 1 } }
+            );
+            const streakBonus = s ? streakVideoBonus(effectiveStreak(s.play_streak ?? 0, s.last_play_date ?? null, s.streak_shields ?? 0)) : 0;
+            const coins = DAILY_BONUS_COINS + streakBonus;
             const r = await users.updateOne(
                 { id: userId, $or: [{ last_daily_ad_at: null }, { last_daily_ad_at: { $lt: dayStart } }] },
                 [{ $set: {
                     last_daily_ad_at: '$$NOW',
                     [`powerup_${pick}`]: { $add: [{ $ifNull: [`$powerup_${pick}`, 0] }, 1] },
-                    coins: { $add: ['$coins', DAILY_BONUS_COINS] },
+                    coins: { $add: ['$coins', coins] },
                     ...bpXpSet(seasonNo, DAILY_BONUS_XP),
                     updated_at: '$$NOW',
                 } }]
@@ -225,7 +233,7 @@ export async function processSsvReward(p: SsvParams): Promise<GrantResult> {
                 await discard();
                 return { granted: false, error: 'Daily bonus already claimed today' };
             }
-            await logCoins(DAILY_BONUS_COINS, 'daily_bonus');
+            await logCoins(coins, 'daily_bonus', { streakBonus });
             await markGranted();
             return { granted: true, rewardKind };
         }
