@@ -146,7 +146,11 @@ Identifiers:
   - ✅ **iOS 1.0.7 build 33 live** (32 + iOS keyboard fix for the
     Mystery word fields; released automatically on approval). What's New
     covers 1.0.6 + 1.0.7 in all 78 listings.
-- ⏳ 2026-12-17 **1.0.13 (streak rewards) submitted to both stores.** Built
+- ✅ 2026-12-18 **1.0.13 (streak rewards) live on both stores.** iOS 42
+  released automatically on approval at 06:06Z (App Store lookup shows
+  1.0.13); Google approved Android 37 on 2026-12-17 and I pressed Publish at
+  ~08:30Z on 2026-12-18 (full rollout).
+- 2026-12-17 **1.0.13 (streak rewards) submitted to both stores.** Built
   from 66612e5 + 589f2ab (CI green) into
   `/Users/bonhomie/Documents/DEV/mobile/wordwar-builds/1.0.13/`: iOS build 42
   `wordwar-1.0.13-42.ipa` (sha256 57de28de…e116, EAS submission 5e071d49)
