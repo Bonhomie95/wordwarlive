@@ -1,18 +1,19 @@
 // Ranked seasons.
 //
-// A season is a window of competitive play. When a new season begins,
-// each player's rank_points get soft-reset (capped drop, so high-ranked
-// players don't completely lose ladder position). End-of-season rewards
-// are claimable based on the player's peak rank achieved that season.
+// A season is a window of competitive play (90 days, opened by
+// ensureActiveRankSeason). When a new season begins, each player's
+// rank_points get soft-reset (capped drop, so high-ranked players don't
+// completely lose ladder position). Peak rank is recorded per season for
+// end-of-season rewards, which aren't built yet.
 //
 // Mechanics:
-//   - Soft reset: rank_points -= soft_reset_delta (default 200), floored
-//     at 1000; players already below the floor keep their points.
+//   - Soft reset: rank_points -= soft_reset_delta (200; 0 for Season 2, the
+//     first one players saw), floored at 1000; players below it keep theirs.
 //   - Peak rank: tracked in rank_season_results so end-of-season rewards
 //     reflect the highest rank achieved, not the final rank.
 //   - Reset is idempotent: gated by users.last_rank_season_reset_id.
 
-import { tierFromPoints, softResetPoints } from '../game/ranks.js';
+import { tierFromPoints, softResetPoints, seasonResetDelta } from '../game/ranks.js';
 import { col, registerIndexes } from '../db/mongo.js';
 import { logger } from '../utils/logger.js';
 
@@ -47,9 +48,35 @@ interface SeasonResultDoc {
     rewarded: boolean;
 }
 
+const SEASON_DAYS = 90;
+
+/** Keep a ranked season running, like the Season Pass's ensureActiveSeason:
+ *  when the current one has ended, open the next for SEASON_DAYS.
+ *  Idempotent (upsert on the unique id); index.ts runs it hourly. */
+export async function ensureActiveRankSeason(now = new Date()): Promise<number | null> {
+    if (await getCurrentSeason(now)) return null;
+    const seasons = col<SeasonDoc & { created_at: Date }>('rank_seasons');
+    const last = await seasons.findOne({}, { sort: { id: -1 }, projection: { _id: 0, id: 1 } });
+    const id = (last?.id ?? 0) + 1;
+    await seasons.updateOne(
+        { id },
+        {
+            $setOnInsert: {
+                id,
+                name: `Season ${id}`,
+                starts_at: now,
+                ends_at: new Date(now.getTime() + SEASON_DAYS * 86_400_000),
+                soft_reset_delta: seasonResetDelta(id),
+                created_at: now,
+            },
+        },
+        { upsert: true }
+    );
+    return id;
+}
+
 /** Get the currently-active season (the one we're inside). */
-export async function getCurrentSeason(): Promise<RankSeason | null> {
-    const now = new Date();
+export async function getCurrentSeason(now = new Date()): Promise<RankSeason | null> {
     const r = await col<SeasonDoc>('rank_seasons').findOne(
         { starts_at: { $lte: now }, ends_at: { $gte: now } },
         { sort: { id: -1 }, projection: { _id: 0 } }

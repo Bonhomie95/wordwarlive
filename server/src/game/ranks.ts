@@ -129,3 +129,9 @@ export function applyDelta(currentPoints: number, delta: number): number {
 export function softResetPoints(points: number, delta: number): number {
     return Math.min(points, Math.max(1000, points - Math.max(0, delta)));
 }
+
+/** Season 1 ended before launch, so no player was ever in a ranked season:
+ *  Season 2 opens without a drop, and every later season soft-resets. */
+export function seasonResetDelta(seasonId: number): number {
+    return seasonId <= 2 ? 0 : 200;
+}

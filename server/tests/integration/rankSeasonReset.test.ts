@@ -62,4 +62,17 @@ describe.skipIf(!hasDb)('rank reset with isolated season fixtures', () => {
         expect((await applyReset(id)).resetApplied).toBe(true);
         expect((await col('users').findOne({ id }))!.rank_points).toBe(850);
     });
+
+    it('opens the next 90-day season once the last has ended, and only once', async () => {
+        const { ensureActiveRankSeason } = await import('../../src/services/rankSeasonService.js');
+        await col('rank_seasons').deleteMany({ id: { $in: [PREV, CUR] } });
+        // Far from today, so neither a real nor a fixture season is running then.
+        const at = new Date('2100-01-01T00:00:00Z');
+        const D = 86_400_000;
+        await col('rank_seasons').insertOne({ id: PREV, name: 'Previous', starts_at: new Date(at.getTime() - 90 * D), ends_at: new Date(at.getTime() - D), soft_reset_delta: 200, created_at: at });
+        expect(await ensureActiveRankSeason(at)).toBe(CUR);
+        expect(await ensureActiveRankSeason(at)).toBeNull();
+        expect(await col('rank_seasons').findOne({ id: CUR }, { projection: { _id: 0, name: 1, starts_at: 1, ends_at: 1, soft_reset_delta: 1 } }))
+            .toEqual({ name: `Season ${CUR}`, starts_at: at, ends_at: new Date(at.getTime() + 90 * D), soft_reset_delta: 200 });
+    });
 });

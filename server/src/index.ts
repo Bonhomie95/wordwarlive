@@ -33,6 +33,7 @@ import { coinsRouter } from './routes/coins.js';
 import { leaderboardRouter } from './routes/leaderboard.js';
 import { startLeaderboardPayouts } from './services/leaderboardRewardsService.js';
 import { ensureActiveSeason } from './services/battlePassService.js';
+import { ensureActiveRankSeason } from './services/rankSeasonService.js';
 import { dailyRouter } from './routes/daily.js';
 import { settingsRouter } from './routes/settings.js';
 import { seasonsRouter } from './routes/seasons.js';
@@ -212,8 +213,13 @@ async function main() {
     );
     await matchRegistry.recover(io);
     startLeaderboardPayouts();
-    // Roll the battle pass to a new season when one ends (checked hourly).
-    const rollSeason = () => ensureActiveSeason().then((n) => { if (n) logger.info({ season: n }, 'Battle pass season opened'); }).catch((err) => logger.warn({ err }, 'Season rollover failed'));
+    // Roll the battle pass and the ranked ladder to new seasons when theirs end (checked hourly).
+    const rollSeason = () => Promise.all([ensureActiveSeason(), ensureActiveRankSeason()])
+        .then(([pass, ranked]) => {
+            if (pass) logger.info({ season: pass }, 'Battle pass season opened');
+            if (ranked) logger.info({ season: ranked }, 'Ranked season opened');
+        })
+        .catch((err) => logger.warn({ err }, 'Season rollover failed'));
     void rollSeason();
     setInterval(rollSeason, 3_600_000).unref();
 

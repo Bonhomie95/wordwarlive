@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import {
     tierFromPoints,
     softResetPoints,
+    seasonResetDelta,
     nextTierThreshold,
     computeRankDelta,
     applyDelta,
@@ -147,5 +148,10 @@ describe('season soft reset', () => {
         expect(softResetPoints(1100, 200)).toBe(1000);
         expect(softResetPoints(850, 200)).toBe(850);
         expect(softResetPoints(1500, -200)).toBe(1500);
+    });
+
+    it('opens Season 2 without a drop; later seasons reset by 200', () => {
+        expect(softResetPoints(1500, seasonResetDelta(2))).toBe(1500);
+        expect(softResetPoints(1500, seasonResetDelta(3))).toBe(1300);
     });
 });
