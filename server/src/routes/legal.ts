@@ -171,11 +171,14 @@ const PLAY_URL = 'https://play.google.com/store/apps/details?id=dev.bonhomieinc.
 const GET_HTML = page(
     'Get WordWar',
     `<h1>WordWar: 1v1 Word Game</h1>
-<p>Race a live opponent to the hidden word. Free on iPhone and Android.</p>
+<p>Race a live opponent to the hidden word. On iPhone and Android.</p>
 <div class="box"><p><a href="${APP_STORE_URL}">Download on the App Store</a></p><p><a href="${PLAY_URL}">Get it on Google Play</a></p></div>`
 );
 
 legalRouter.get('/get', (req, res) => {
+    // The answer depends on the phone: only the phone's own browser may cache it.
+    res.setHeader('Cache-Control', 'private, max-age=3600');
+    res.setHeader('Vary', 'User-Agent');
     const ua = String(req.headers['user-agent'] ?? '');
     if (/iPhone|iPad|iPod/i.test(ua)) return res.redirect(302, APP_STORE_URL);
     if (/Android/i.test(ua)) return res.redirect(302, PLAY_URL);
