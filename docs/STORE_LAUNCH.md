@@ -146,6 +146,34 @@ Identifiers:
   - ✅ **iOS 1.0.7 build 33 live** (32 + iOS keyboard fix for the
     Mystery word fields; released automatically on approval). What's New
     covers 1.0.6 + 1.0.7 in all 78 listings.
+- ⏳ 2026-12-22 **1.0.14 (ranked seasons) submitted to both stores.** Built
+  from 2f195a7 (CI green) into
+  `/Users/bonhomie/Documents/DEV/mobile/wordwar-builds/1.0.14/`: iOS build 43
+  `wordwar-1.0.14-43.ipa` (sha256 a190ef13…85a7, EAS submission 301aae99)
+  and Android versionCode 38 `wordwar-1.0.14-38.aab` (sha256 470f54db…58e5).
+  iOS version 1.0.14 (35012f14-405a-4ef2-b98d-7a0e71d50b38) is in review
+  (reviewSubmission 60603d96-9b1d-4d8d-8a57-7802037e05c1, ~01:05Z) and
+  releases automatically on approval. Android 38 is on the production track
+  with 80 release notes (release-play.cjs); managed publishing is on, so
+  someone presses Publish after Google approves. What's New in all 78
+  listings (English 2f195a7, the other 74 7007dad). Review notes: the
+  computer opponent now joins "within about 10 seconds" (said 20).
+  - Server (2fa04af, 6e9d740; live for every version): ranked seasons roll
+    over every 90 days again. Season 2 opened 2026-12-22T00:00:02Z with no
+    drop (Season 1 ended before launch); from Season 3 (~2027-03-22) ranks
+    above 1,000 RP drop by up to 200 at the season start. `/api/me` sends
+    `season` {id, name, startsAt, endsAt, announce, drop, nextDrop}; the
+    reset is stored on the user as `rank_season_reset` {season_id, from, to}.
+  - App 1.0.14 (fb956f6): a one-time "New ranked season" sheet on Home for
+    players who joined before the season started, showing their drop when
+    there was one (e.g. 1,450 → 1,250 RP, Silver → Bronze); it waits for the
+    leaderboard-prize pop-up. The rank card says "Season N ends in X days";
+    the rank ladder states the next season's drop.
+  - Checked in the simulator against a local server: the Season 2 notice
+    (no drop) after the prize pop-up, still dismissed after a restart, the
+    drop version (a local Season 3) and the ladder note.
+  - Still to do before Season 3: reset the computer players' rank points
+    the same way (they never drop today).
 - ✅ 2026-12-18 **1.0.13 (streak rewards) live on both stores.** iOS 42
   released automatically on approval at 06:06Z (App Store lookup shows
   1.0.13); Google approved Android 37 on 2026-12-17 and I pressed Publish at
