@@ -34,6 +34,7 @@ import { waitForCredit } from '../../src/lib/rewardCredit';
 import { NotifyCard } from '../../src/components/ui/NotifyCard';
 import { rescheduleReminders } from '../../src/lib/reminders';
 import { RewardCelebration } from '../../src/components/ui/RewardCelebration';
+import { SeasonNotice, seasonDaysLeft } from '../../src/components/ui/SeasonNotice';
 import { launchFinished } from '../../src/components/ui/LaunchScreen';
 import type { LeaderboardReward, MeResponse } from '../../src/types/index';
 
@@ -98,22 +99,58 @@ export default function Home() {
     const [ladderOpen, setLadderOpen] = useState(false);
     const [statsFocus, setStatsFocus] = useState<StatsFocus | null>(null);
     const resultsShowing = useRef(false);
+    // Set once a prize check finds nothing to celebrate: the season notice
+    // waits for it, so it never opens over (or while closing) the prizes.
+    const [noPrizes, setNoPrizes] = useState(false);
     useFocusEffect(
         useCallback(() => {
             if (!token || resultsShowing.current) return;
             launchFinished
                 .then(() => rewardsApi.pending())
                 .then(({ rewards }) => {
-                    if (!rewards.length || resultsShowing.current) return;
+                    if (!rewards.length) return setNoPrizes(true);
+                    if (resultsShowing.current) return;
                     resultsShowing.current = true;
                     setResults(rewards);
                 })
-                .catch(() => {});
+                .catch(() => setNoPrizes(true));
         }, [token])
     );
+
+    // A new ranked season: tell players who were here before it started, once.
+    const season = user && 'streak' in user ? ((user as MeResponse).season ?? null) : null;
+    const seasonKey = `wordwar.season.seen.${userId}`;
+    const [seasonUnseen, setSeasonUnseen] = useState(false);
+    useEffect(() => {
+        if (!userId || !season?.announce) return;
+        let live = true;
+        AsyncStorage.getItem(seasonKey)
+            .then((seen) => {
+                if (live && Number(seen ?? 0) < season.id) setSeasonUnseen(true);
+            })
+            .catch(() => {});
+        return () => {
+            live = false;
+        };
+    }, [userId, season?.id, season?.announce, seasonKey]);
+    const seasonReady = seasonUnseen && noPrizes && !showOnboarding && !results;
+    const [seasonOpen, setSeasonOpen] = useState(false);
+    useEffect(() => {
+        if (!seasonReady) return;
+        // A beat after any other modal: iOS drops one presented while another closes.
+        const t = setTimeout(() => setSeasonOpen(true), 600);
+        return () => clearTimeout(t);
+    }, [seasonReady]);
+    function dismissSeason() {
+        setSeasonOpen(false);
+        setSeasonUnseen(false);
+        if (season) AsyncStorage.setItem(seasonKey, String(season.id)).catch(() => {});
+    }
+
     function onResultsSeen() {
         if (results) rewardsApi.markSeen(results.map((r) => r.id)).catch(() => {});
         setResults(null);
+        setNoPrizes(true);
         resultsShowing.current = false;
         refreshMe().catch(() => {});
     }
@@ -189,7 +226,10 @@ export default function Home() {
         <Screen edges={['top']}>
             <OnboardingModal visible={showOnboarding} onDone={dismissOnboarding} />
             {results ? <RewardCelebration rewards={results} onDone={onResultsSeen} /> : null}
-            <RankLadderSheet visible={ladderOpen} onClose={() => setLadderOpen(false)} points={points} tier={tier} />
+            {season ? (
+                <SeasonNotice visible={seasonOpen} season={season} onClose={dismissSeason} />
+            ) : null}
+            <RankLadderSheet visible={ladderOpen} onClose={() => setLadderOpen(false)} points={points} tier={tier} season={season} />
             {'streak' in user ? (
                 <StatsSheet visible={statsFocus !== null} focus={statsFocus ?? 'record'} onClose={() => setStatsFocus(null)} me={user as MeResponse} />
             ) : null}
@@ -220,7 +260,11 @@ export default function Home() {
                                 : 'TOP TIER'}
                         </MonoLabel>
                     </View>
-                    <MonoLabel size={10}>Tap to see every rank</MonoLabel>
+                    <MonoLabel size={10}>
+                        {season
+                            ? `${season.name} ends in ${seasonDaysLeft(season)} ${seasonDaysLeft(season) === 1 ? 'day' : 'days'} · tap for every rank`
+                            : 'Tap to see every rank'}
+                    </MonoLabel>
                 </Card>
                 </MotionPressable>
 

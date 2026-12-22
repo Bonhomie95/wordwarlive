@@ -114,6 +114,22 @@ export interface MeResponse {
         /** Extra coins the Daily Bonus video pays for this streak right now. */
         videoBonus?: number;
     };
+    /** The ranked season, null between seasons (absent before 2026-12-22 servers). */
+    season?: RankSeasonInfo | null;
+}
+
+export interface RankSeasonInfo {
+    id: number;
+    /** "Season 2". */
+    name: string;
+    startsAt: string;
+    endsAt: string;
+    /** Show the one-time notice: the season started after the player joined. */
+    announce: boolean;
+    /** What this season's start took off the player, null when nothing. */
+    drop: { from: number; to: number } | null;
+    /** The next season's start: ranks above `floor` RP lose up to `points` RP. */
+    nextDrop: { points: number; floor: number };
 }
 
 export interface StreakMilestone {

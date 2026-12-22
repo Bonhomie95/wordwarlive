@@ -8,17 +8,20 @@ import { Sheet } from './Sheet';
 import { ProgressBar } from './ProgressBar';
 import { TIER_BANDS, nextThreshold, tierIndex, winsFor, RP_PER_EVEN_WIN } from '../../lib/ranks';
 import { track } from '../../observability';
+import { nextDropText, seasonEndDate } from './SeasonNotice';
+import type { RankSeasonInfo } from '../../types/index';
 import { makeThemedStyles, colors, rankColors, type RankTier } from '../../theme/colors';
 import { typography, spacing, radius } from '../../theme/typography';
 
 const label = (t: RankTier) => t.toUpperCase();
 
-export const RankLadderSheet: React.FC<{ visible: boolean; onClose: () => void; points: number; tier: RankTier }> = ({
-    visible,
-    onClose,
-    points,
-    tier,
-}) => {
+export const RankLadderSheet: React.FC<{
+    visible: boolean;
+    onClose: () => void;
+    points: number;
+    tier: RankTier;
+    season?: RankSeasonInfo | null;
+}> = ({ visible, onClose, points, tier, season }) => {
     useEffect(() => {
         if (visible) track('rank_ladder_view');
     }, [visible]);
@@ -88,6 +91,11 @@ export const RankLadderSheet: React.FC<{ visible: boolean; onClose: () => void; 
                 player, half against a bot). A loss costs about the same. Climb a tier and you meet tougher
                 opponents.
             </Text>
+            {season ? (
+                <Text style={styles.note} allowFontScaling={false}>
+                    {`${season.name} ends ${seasonEndDate(season)}. ${nextDropText(season)}`}
+                </Text>
+            ) : null}
         </Sheet>
     );
 };
