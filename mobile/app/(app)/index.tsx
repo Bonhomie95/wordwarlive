@@ -105,6 +105,7 @@ export default function Home() {
     useFocusEffect(
         useCallback(() => {
             if (!token || resultsShowing.current) return;
+            setNoPrizes(false); // a new check: the season notice waits for it again
             launchFinished
                 .then(() => rewardsApi.pending())
                 .then(({ rewards }) => {
