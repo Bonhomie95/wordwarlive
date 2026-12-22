@@ -14,7 +14,7 @@ import { containsProfanity } from '../moderation/blocklist.js';
 import { COIN_AD_DAILY_LIMIT } from '../services/adsService.js';
 import { STREAK_SHIELD_MAX } from '../services/boostsService.js';
 import { getCosmetic } from '../services/cosmeticsService.js';
-import { applyResetIfNeeded } from '../services/rankSeasonService.js';
+import { applyResetIfNeeded, getCurrentSeason, seasonView } from '../services/rankSeasonService.js';
 import { effectiveStreak, MILESTONES, nextMilestone, streakVideoBonus } from '../services/streakService.js';
 
 export const usersRouter = Router();
@@ -100,6 +100,8 @@ async function shapeMe(u: NonNullable<Awaited<ReturnType<typeof findUserById>>>)
             /** Extra coins the Daily Bonus video pays for this streak right now. */
             videoBonus: streakVideoBonus(streak),
         },
+        /** The ranked season: its name and end, plus the one-time notice. */
+        season: seasonView(await getCurrentSeason(), u),
     };
 }
 

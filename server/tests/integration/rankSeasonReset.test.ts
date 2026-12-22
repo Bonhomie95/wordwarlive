@@ -51,8 +51,8 @@ describe.skipIf(!hasDb)('rank reset with isolated season fixtures', () => {
         await col('rank_season_results').insertOne({ season_id: PREV, user_id: id, peak_points: 1700, final_points: 1500, final_tier: 'silver', rewarded: false });
         const results = await Promise.all(Array.from({ length: 6 }, () => applyReset(id)));
         expect(results.filter((r) => r.resetApplied)).toHaveLength(1);
-        expect(await col('users').findOne({ id }, { projection: { _id: 0, rank_points: 1, rank_tier: 1, last_rank_season_reset_id: 1 } }))
-            .toEqual({ rank_points: 1300, rank_tier: 'bronze', last_rank_season_reset_id: CUR });
+        expect(await col('users').findOne({ id }, { projection: { _id: 0, rank_points: 1, rank_tier: 1, last_rank_season_reset_id: 1, rank_season_reset: 1 } }))
+            .toEqual({ rank_points: 1300, rank_tier: 'bronze', last_rank_season_reset_id: CUR, rank_season_reset: { season_id: CUR, from: 1500, to: 1300 } });
         expect(await col('rank_season_results').findOne({ user_id: id }, { projection: { _id: 0, peak_points: 1, final_points: 1 } }))
             .toEqual({ peak_points: 1700, final_points: 1500 });
     });

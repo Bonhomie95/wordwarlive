@@ -13,7 +13,7 @@
 //     reflect the highest rank achieved, not the final rank.
 //   - Reset is idempotent: gated by users.last_rank_season_reset_id.
 
-import { tierFromPoints, softResetPoints, seasonResetDelta } from '../game/ranks.js';
+import { tierFromPoints, softResetPoints, seasonResetDelta, RESET_FLOOR } from '../game/ranks.js';
 import { col, registerIndexes } from '../db/mongo.js';
 import { logger } from '../utils/logger.js';
 
@@ -73,6 +73,27 @@ export async function ensureActiveRankSeason(now = new Date()): Promise<number |
         { upsert: true }
     );
     return id;
+}
+
+/** The season block of /me: what the app shows on the rank card, and the
+ *  one-time notice (announce: the season started after the player joined;
+ *  drop: what its start took off them, null when nothing). */
+export function seasonView(
+    season: RankSeason | null,
+    u: { created_at: Date; rank_season_reset?: { season_id: number; from: number; to: number } }
+) {
+    if (!season) return null;
+    const r = u.rank_season_reset;
+    return {
+        id: season.id,
+        name: season.name,
+        startsAt: season.startsAt,
+        endsAt: season.endsAt,
+        announce: new Date(u.created_at) < new Date(season.startsAt),
+        drop: r && r.season_id === season.id && r.to < r.from ? { from: r.from, to: r.to } : null,
+        /** What the next season's start does: ranks above `floor` lose up to `points`. */
+        nextDrop: { points: seasonResetDelta(season.id + 1), floor: RESET_FLOOR },
+    };
 }
 
 /** Get the currently-active season (the one we're inside). */
@@ -166,6 +187,7 @@ export async function applyResetIfNeeded(userId: string): Promise<{
                 rank_points: newPoints,
                 rank_tier: tierFromPoints(newPoints),
                 last_rank_season_reset_id: season.id,
+                rank_season_reset: { season_id: season.id, from: u.rank_points, to: newPoints },
                 updated_at: new Date(),
             },
         }

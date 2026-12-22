@@ -45,6 +45,9 @@ export interface UserRow {
     coin_ads_today: number;
     coin_ads_day: string | null;
     username_changed_at: Date | null;
+    created_at: Date;
+    /** The last season-start drop, so the app can show it. Absent until a reset. */
+    rank_season_reset?: { season_id: number; from: number; to: number };
 }
 
 /** Full `users` document: UserRow plus the columns we never hand to callers. */
@@ -52,7 +55,6 @@ export interface UserDoc extends UserRow {
     password_hash: string | null;
     apple_refresh_token: string | null;
     settings: Record<string, unknown>;
-    created_at: Date;
     updated_at: Date;
     last_rank_season_reset_id: number | null;
     is_admin: boolean;
@@ -91,6 +93,7 @@ const SAFE_USER_FIELDS: (keyof UserRow)[] = [
     'lifetime_hints_used', 'token_version',
     'streak_shields', 'xp_boost_until', 'starter_bundle_at',
     'coin_ads_today', 'coin_ads_day', 'username_changed_at',
+    'created_at', 'rank_season_reset',
 ];
 
 /** Projection equivalent of the old `SELECT <safe fields>`; shared by other services. */

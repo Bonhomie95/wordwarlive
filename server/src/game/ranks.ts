@@ -125,9 +125,12 @@ export function applyDelta(currentPoints: number, delta: number): number {
     return Math.max(RANK_FLOOR, currentPoints + delta);
 }
 
+/** A season-start drop never takes a player below this. */
+export const RESET_FLOOR = 1000;
+
 /** Seasonal drop never increases points for players already below the floor. */
 export function softResetPoints(points: number, delta: number): number {
-    return Math.min(points, Math.max(1000, points - Math.max(0, delta)));
+    return Math.min(points, Math.max(RESET_FLOOR, points - Math.max(0, delta)));
 }
 
 /** Season 1 ended before launch, so no player was ever in a ranked season:
