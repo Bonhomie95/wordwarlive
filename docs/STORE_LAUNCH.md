@@ -146,6 +146,25 @@ Identifiers:
   - ✅ **iOS 1.0.7 build 33 live** (32 + iOS keyboard fix for the
     Mystery word fields; released automatically on approval). What's New
     covers 1.0.6 + 1.0.7 in all 78 listings.
+- ⏳ 2026-12-24 **iOS 1.0.14 resubmitted with build 44.** Apple rejected
+  build 43 on 2026-12-23 (guideline 5.1.1(iv), reviewed on an iPad Air):
+  Apple's tracking prompt appeared after "Do not consent" on Google's GDPR
+  form. Fixed in eda5ab3: the app asks for tracking only where GDPR doesn't
+  apply, or when the player agreed to personalized ads, and a change under
+  Settings > Legal > Privacy options applies at once. Build 44 also carries
+  cab89d7 (season notice timing). Built from eda5ab3 (CI green) into
+  `wordwar-builds/1.0.14/wordwar-1.0.14-44.ipa` (sha256 79c176dc…dcaa0, EAS
+  submission 634634d0). Same version 35012f14 and reviewSubmission 60603d96,
+  waiting for review since 09:54Z; releases automatically on approval. iOS
+  1.0.13 stays live until then. Android 1.0.14 (38) went live on 2026-12-23
+  and never shows this prompt, so it needed no new build.
+  - Review notes, section 5, now say which prompt shows in which region and
+    how to see both answers. Keep that true when the consent flow changes.
+  - Checked in the simulator with the live AdMob messages, forcing the
+    region: Europe "Do not consent" (build 43's code showed the prompt, the
+    fix doesn't, also after a relaunch), Europe "Consent" (one prompt), both
+    changes of mind in the privacy options form, a US state and elsewhere
+    ("About ads in WordWar", then the prompt).
 - ⏳ 2026-12-22 **1.0.14 (ranked seasons) submitted to both stores.** Built
   from 2f195a7 (CI green) into
   `/Users/bonhomie/Documents/DEV/mobile/wordwar-builds/1.0.14/`: iOS build 43
