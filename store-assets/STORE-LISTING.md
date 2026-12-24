@@ -126,6 +126,10 @@ Jump in and race your first opponent!
 > `~/Movies/wordwar-promo/video` (REVIEW.md there has the recipe). Captions follow
 > Google Play's rules: no "Top", "Best", "#1", "New", "Free", prices or calls to action.
 
+> `video/wordwar-reel-ad-1080x1920.mp4` is the Instagram Reels ad for the USA (13 s, made
+> 2026-12-24), not a store video: it ends on "Play now". Its project is
+> `~/Movies/wordwar-promo/ad-usa` (`sh render.sh` rebuilds it).
+
 ---
 
 ## 7. Privacy & compliance (both stores)
