@@ -14,6 +14,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { env } from '../config/env.js';
+import { logger } from '../utils/logger.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const LEGAL_DIR = join(__dirname, '../../legal');
@@ -180,7 +181,11 @@ legalRouter.get('/get', (req, res) => {
     res.setHeader('Cache-Control', 'private, max-age=3600');
     res.setHeader('Vary', 'User-Agent');
     const ua = String(req.headers['user-agent'] ?? '');
-    if (/iPhone|iPad|iPod/i.test(ua)) return res.redirect(302, APP_STORE_URL);
-    if (/Android/i.test(ua)) return res.redirect(302, PLAY_URL);
+    const store = /iPhone|iPad|iPod/i.test(ua) ? 'ios' : /Android/i.test(ua) ? 'android' : 'none';
+    // Compare with each store's own visit count to see where an ad's taps get
+    // lost. Instagram's version only: its iPhone app has broken App Store links.
+    logger.info({ store, instagram: /Instagram (\d+)/.exec(ua)?.[1] }, 'get link');
+    if (store === 'ios') return res.redirect(302, APP_STORE_URL);
+    if (store === 'android') return res.redirect(302, PLAY_URL);
     res.type('html').send(GET_HTML);
 });
