@@ -16,6 +16,7 @@ import { useSyncExternalStore } from 'react';
 import { Platform } from 'react-native';
 import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
 import Constants from 'expo-constants';
+import { agreedToPersonalizedAds } from './gdpr';
 
 export type RewardedSlot = 'daily_bonus' | 'bp_xp_boost' | 'coin_boost';
 
@@ -60,6 +61,8 @@ interface AdsModule {
         gatherConsent: (opts?: unknown) => Promise<ConsentInfo>;
         getConsentInfo: () => Promise<ConsentInfo>;
         showPrivacyOptionsForm: () => Promise<ConsentInfo>;
+        getGdprApplies: () => Promise<boolean>;
+        getPurposeConsents: () => Promise<string | null>;
     };
 }
 
@@ -124,12 +127,18 @@ let privacyOptionsRequired = false;
 
 /**
  * Ask for App Tracking Transparency (iOS only), once, before ads initialize.
- * Safe in Expo Go / when the module is absent — it just leaves us in the
- * non-personalized state. Never throws.
+ * A "no" on the GDPR form already is a "no" to tracking, so Apple's prompt must
+ * not follow it (App Review 5.1.1(iv)). Safe in Expo Go / when the module is
+ * absent — it just leaves us in the non-personalized state. Never throws.
  */
-async function requestTrackingIfNeeded(): Promise<void> {
+async function requestTrackingIfNeeded(m: AdsModule): Promise<void> {
     if (Platform.OS !== 'ios') return;
+    nonPersonalizedOnly = true;
     try {
+        if ((await m.AdsConsent.getGdprApplies()) && !agreedToPersonalizedAds(await m.AdsConsent.getPurposeConsents())) {
+            log('ATT skipped: the GDPR form said no');
+            return;
+        }
         // eslint-disable-next-line @typescript-eslint/no-require-imports
         const att = require('expo-tracking-transparency') as {
             requestTrackingPermissionsAsync: () => Promise<{ granted: boolean }>;
@@ -138,7 +147,7 @@ async function requestTrackingIfNeeded(): Promise<void> {
         nonPersonalizedOnly = !granted;
         log(`ATT granted=${granted}`);
     } catch {
-        nonPersonalizedOnly = true;
+        // no answer: stay non-personalized
     }
 }
 
@@ -176,6 +185,7 @@ export async function showAdPrivacyOptions(): Promise<void> {
     try {
         const info = await m.AdsConsent.showPrivacyOptionsForm();
         applyConsent(info);
+        await requestTrackingIfNeeded(m);
         // Drop prefetched creatives that were loaded under the previous choice.
         for (const slot of slots.values()) {
             slot.waiters.splice(0).forEach((resolve) => resolve({ earned: false, unavailable: true }));
@@ -229,9 +239,10 @@ export async function initAds(): Promise<void> {
             // it shows the EEA/UK and US-state messages and, on iOS, AdMob's
             // ATT explainer followed by Apple's prompt. Our ATT call then only
             // reads the result (or prompts itself if no explainer is live).
+            // No consent answer yet (offline) means no ads and no ATT either.
             await gatherConsentIfNeeded(m);
-            await requestTrackingIfNeeded();
             if (!consentAllowsAds) return;
+            await requestTrackingIfNeeded(m);
             // The app is rated 12+/Teen (user-generated names + words); never
             // pull mature ad creatives regardless of the AdMob account setting.
             await m
