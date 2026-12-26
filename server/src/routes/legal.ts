@@ -81,7 +81,7 @@ export function markdownToHtml(md: string): string {
     return out.join('\n');
 }
 
-function page(title: string, body: string): string {
+function page(title: string, body: string, head = ''): string {
     return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -93,7 +93,7 @@ h1,h2,h3{line-height:1.25}h1{font-size:28px}h2{font-size:20px;margin-top:32px}
 a{color:#3DDC97}code{background:#1F232B;padding:1px 5px;border-radius:4px}
 nav{font-size:14px;color:#9AA1AC;margin-bottom:24px}nav a{margin-right:14px}
 .box{background:#16191F;border:1px solid #2A2E37;border-radius:12px;padding:16px 20px;margin:16px 0}
-</style></head><body><main>
+</style>${head}</head><body><main>
 <nav><a href="/legal/privacy">Privacy Policy</a><a href="/legal/terms">Terms of Service</a><a href="/legal/delete-account">Delete account</a><a href="/legal/support">Support</a></nav>
 ${body}
 </main></body></html>`;
@@ -176,16 +176,43 @@ const GET_HTML = page(
 <div class="box"><p><a href="${APP_STORE_URL}">Download on the App Store</a></p><p><a href="${PLAY_URL}">Get it on Google Play</a></p></div>`
 );
 
+// Apple answers an iPhone with a jump into the App Store app (itms-appss://),
+// not a page. Almost no iPhone taps inside Instagram reach the App Store
+// (Dec 2026), and an in-app browser that refuses that jump leaves the screen
+// blank. So: the same jump, with a button under it.
+const GET_INSTAGRAM_IOS_HTML = page(
+    'Get WordWar',
+    `<h1>WordWar: 1v1 Word Game</h1>
+<p>Race a live opponent to the hidden word.</p>
+<p><a class="btn" href="${APP_STORE_URL}">Open in the App Store</a></p>`,
+    `<meta http-equiv="refresh" content="0;url=${APP_STORE_URL}">
+<style>nav{display:none}.btn{display:block;margin-top:28px;padding:18px;border-radius:14px;background:#3DDC97;color:#0F1115;font-size:19px;font-weight:700;text-align:center;text-decoration:none}</style>`
+);
+
+/** What `/get` answers for a browser: a store to jump to, or a page. */
+export function getLinkReply(ua: string): {
+    store: 'ios' | 'android' | 'none';
+    instagram?: string;
+    redirect?: string;
+    html?: string;
+} {
+    const instagram = /Instagram (\d+)/.exec(ua)?.[1];
+    if (/iPhone|iPad|iPod/i.test(ua)) {
+        return instagram
+            ? { store: 'ios', instagram, html: GET_INSTAGRAM_IOS_HTML }
+            : { store: 'ios', redirect: APP_STORE_URL };
+    }
+    if (/Android/i.test(ua)) return { store: 'android', instagram, redirect: PLAY_URL };
+    return { store: 'none', instagram, html: GET_HTML };
+}
+
 legalRouter.get('/get', (req, res) => {
     // The answer depends on the phone: only the phone's own browser may cache it.
     res.setHeader('Cache-Control', 'private, max-age=3600');
     res.setHeader('Vary', 'User-Agent');
-    const ua = String(req.headers['user-agent'] ?? '');
-    const store = /iPhone|iPad|iPod/i.test(ua) ? 'ios' : /Android/i.test(ua) ? 'android' : 'none';
-    // Compare with each store's own visit count to see where an ad's taps get
-    // lost. Instagram's version only: its iPhone app has broken App Store links.
-    logger.info({ store, instagram: /Instagram (\d+)/.exec(ua)?.[1] }, 'get link');
-    if (store === 'ios') return res.redirect(302, APP_STORE_URL);
-    if (store === 'android') return res.redirect(302, PLAY_URL);
-    res.type('html').send(GET_HTML);
+    const { store, instagram, redirect, html } = getLinkReply(String(req.headers['user-agent'] ?? ''));
+    // Compare with each store's own visit count to see where taps get lost.
+    logger.info({ store, instagram }, 'get link');
+    if (redirect) return res.redirect(302, redirect);
+    res.type('html').send(html);
 });
