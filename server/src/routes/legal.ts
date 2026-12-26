@@ -176,21 +176,26 @@ const GET_HTML = page(
 <div class="box"><p><a href="${APP_STORE_URL}">Download on the App Store</a></p><p><a href="${PLAY_URL}">Get it on Google Play</a></p></div>`
 );
 
-// Apple answers an iPhone with a jump into the App Store app (itms-appss://),
-// not a page. Almost no iPhone taps inside Instagram reach the App Store
-// (Dec 2026), and an in-app browser that refuses that jump leaves the screen
-// blank. So: the same jump, with a button under it.
-const GET_INSTAGRAM_IOS_HTML = page(
+// Developers report that since July 2026 Instagram ignores App Store links on
+// many iPhones, tapped or not: https://developer.apple.com/forums/thread/840249
+// Its own undocumented hand-off still opens a page in the phone's browser,
+// after asking the person, but only from a meta refresh or a tap, never from a
+// script. `out=1` marks that second visit in the log, so we can count who gets
+// through.
+const LEAVE_INSTAGRAM_URL = `instagram://extbrowser/?url=${encodeURIComponent(
+    `${process.env.RENDER_EXTERNAL_URL ?? 'http://localhost:4000'}/get?out=1`
+)}`;
+const instagramIosHtml = (jump: boolean) => page(
     'Get WordWar',
     `<h1>WordWar: 1v1 Word Game</h1>
 <p>Race a live opponent to the hidden word.</p>
-<p><a class="btn" href="${APP_STORE_URL}">Open in the App Store</a></p>`,
-    `<meta http-equiv="refresh" content="0;url=${APP_STORE_URL}">
-<style>nav{display:none}.btn{display:block;margin-top:28px;padding:18px;border-radius:14px;background:#3DDC97;color:#0F1115;font-size:19px;font-weight:700;text-align:center;text-decoration:none}</style>`
+<p><a class="btn" href="${LEAVE_INSTAGRAM_URL}">Open in the App Store</a></p>
+<p>Nothing happens? Tap ••• at the top, then “Open in external browser”, or try the <a href="${APP_STORE_URL}">direct link</a>.</p>`,
+    `${jump ? `<meta http-equiv="refresh" content="0;url=${LEAVE_INSTAGRAM_URL}">\n` : ''}<style>nav{display:none}.btn{display:block;margin:28px 0;padding:18px;border-radius:14px;background:#3DDC97;color:#0F1115;font-size:19px;font-weight:700;text-align:center;text-decoration:none}</style>`
 );
 
-/** What `/get` answers for a browser: a store to jump to, or a page. */
-export function getLinkReply(ua: string): {
+/** What `/get` answers for a browser: a store to jump to, or a page. `out` = it already left Instagram once. */
+export function getLinkReply(ua: string, out = false): {
     store: 'ios' | 'android' | 'none';
     instagram?: string;
     redirect?: string;
@@ -199,7 +204,8 @@ export function getLinkReply(ua: string): {
     const instagram = /Instagram (\d+)/.exec(ua)?.[1];
     if (/iPhone|iPad|iPod/i.test(ua)) {
         return instagram
-            ? { store: 'ios', instagram, html: GET_INSTAGRAM_IOS_HTML }
+            // Marked but still in Instagram: jumping again would loop.
+            ? { store: 'ios', instagram, html: instagramIosHtml(!out) }
             : { store: 'ios', redirect: APP_STORE_URL };
     }
     if (/Android/i.test(ua)) return { store: 'android', instagram, redirect: PLAY_URL };
@@ -207,12 +213,12 @@ export function getLinkReply(ua: string): {
 }
 
 legalRouter.get('/get', (req, res) => {
-    // The answer depends on the phone: only the phone's own browser may cache it.
-    res.setHeader('Cache-Control', 'private, max-age=3600');
-    res.setHeader('Vary', 'User-Agent');
-    const { store, instagram, redirect, html } = getLinkReply(String(req.headers['user-agent'] ?? ''));
+    // The answer depends on the phone, and a saved copy would hide repeat taps and fixes.
+    res.setHeader('Cache-Control', 'no-store');
+    const out = req.query.out === '1';
+    const { store, instagram, redirect, html } = getLinkReply(String(req.headers['user-agent'] ?? ''), out);
     // Compare with each store's own visit count to see where taps get lost.
-    logger.info({ store, instagram }, 'get link');
+    logger.info({ store, instagram, out }, 'get link');
     if (redirect) return res.redirect(302, redirect);
     res.type('html').send(html);
 });
