@@ -15,7 +15,7 @@ export function useDb(): void {
         // seed() runs ensureIndexes(); the suites import services lazily.
         await Promise.all(Object.values(import.meta.glob([
             '../../src/services/*.ts', '../../src/iap/verify.ts', '../../src/routes/productEvents.ts',
-            '../../src/ai/dailyWord.ts', '../../src/game/words.ts',
+            '../../src/ai/dailyWord.ts', '../../src/game/words.ts', '../../src/socket/matchHandler.ts',
         ])).map((load) => load()));
         await (await import('../../src/db/seed.js')).seed();
     });
