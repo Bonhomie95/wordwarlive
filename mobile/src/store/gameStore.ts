@@ -206,6 +206,24 @@ let wiredSocket: AppSocket | null = null;
 /** Ends the current Scramble (a new one restarts it). */
 let scrambleTimer: ReturnType<typeof setTimeout> | null = null;
 
+/** What the player is searching for while the phase is 'queueing'. */
+let searchMode: 'classic' | 'mystery' = 'classic';
+
+/** Ask the server for an opponent. Also after every reconnect: the search may
+ *  not have survived the lost connection. If it did, it keeps its place. */
+function askForOpponent(sock: AppSocket, set: SetFn, get: GetFn): void {
+    if (get().phase !== 'queueing') return;
+    if (searchMode === 'classic') {
+        sock.emit('queue_join');
+        return;
+    }
+    sock.emit('mystery_queue', {}, (resp) => {
+        if (!resp.ok && get().phase === 'queueing') {
+            set({ lastError: resp.error ?? 'Could not queue', phase: 'idle' });
+        }
+    });
+}
+
 /** Attach every server -> store listener. Idempotent per socket. */
 function wireSocket(sock: AppSocket, set: SetFn, get: GetFn): void {
     if (wiredSocket === sock) return;
@@ -312,7 +330,10 @@ function wireSocket(sock: AppSocket, set: SetFn, get: GetFn): void {
             if (!ack.ok && wasActive) set({phase:'idle',lastError:'Match ended while you were away. Check match history for your result.'});
         });
     };
-    sock.on('connect', () => resume());
+    sock.on('connect', () => {
+        resume();
+        askForOpponent(sock, set, get);
+    });
     if (sock.connected) resume();
 
     sock.on('opponent_scramble', (payload) => {
@@ -468,29 +489,9 @@ export const useGameStore = create<GameState>((set, get) => ({
         const sock = ensureSocket(token);
         wireSocket(sock, set, get);
 
-        const fireQueue = () => {
-            // The socket may connect AFTER the user already backed out
-            // (cancelled the queue). Only actually queue if we're still in
-            // the queueing phase.
-            if (get().phase !== 'queueing') return;
-            if (mode === 'mystery') {
-                sock.emit('mystery_queue', {}, (resp) => {
-                    if (!resp.ok) {
-                        set({
-                            lastError: resp.error ?? 'Could not queue',
-                            phase: 'idle',
-                        });
-                    }
-                });
-            } else {
-                sock.emit('queue_join');
-            }
-        };
-
-        // Queue once the socket is actually connected. `.once` auto-removes
-        // so repeated connectAndQueue calls can't stack queue handlers.
-        if (sock.connected) fireQueue();
-        else sock.once('connect', fireQueue);
+        // Not connected yet: the connect listener asks.
+        searchMode = mode;
+        if (sock.connected) askForOpponent(sock, set, get);
     },
 
     leaveQueue: () => {
