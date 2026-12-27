@@ -24,7 +24,6 @@ import { isBlockedEither } from '../services/blocksService.js';
 import { sendPushToUser } from '../services/pushService.js';
 import { mysteryWordError } from '../services/mysteryService.js';
 import { population } from '../services/syntheticPlayers.js';
-import { pickRankAwareWord } from '../game/words.js';
 import type { AppIOServer, AppSocket } from './server.js';
 
 /** Long enough to open the app from the notification. */
@@ -227,8 +226,7 @@ class FriendChallengeHub {
             // Each races the other's word: the challenger guesses the reply.
             await matchRegistry.startMatch(io, { ...players, p1Word: replyWord!, p2Word: challenge.word!, mode: 'mystery' });
         } else {
-            const shared = pickRankAwareWord(Math.max(host.rank_points, joiner.rank_points));
-            await matchRegistry.startMatch(io, { ...players, explicitWord: shared, mode: 'classic' });
+            await matchRegistry.startMatch(io, { ...players, mode: 'classic' });
         }
         logger.info({ from: host.id, to: joiner.id, id: challengeId, mode: challenge.mode }, 'challenge accepted -> match started');
         return { ok: true };

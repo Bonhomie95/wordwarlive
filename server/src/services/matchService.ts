@@ -3,6 +3,7 @@
 
 import { col, newId, registerIndexes } from '../db/mongo.js';
 import type { GuessResult, MatchOutcome } from '../game/engine.js';
+import { logger } from '../utils/logger.js';
 
 registerIndexes('matches', [
     { key: { id: 1 }, unique: true },
@@ -105,6 +106,27 @@ function recentMatchDocs(userId: string, limit: number): Promise<MatchDoc[]> {
         .sort({ ended_at: -1 })
         .limit(limit)
         .toArray();
+}
+
+/** A word can come back to a player after this long. */
+const WORD_REST_MS = 15 * 86_400_000;
+
+/** The answers of these players' matches lately, for a new match to avoid.
+ *  Empty when they can't be read: that must not stop a match from starting. */
+export async function recentWords(userIds: string[]): Promise<Set<string>> {
+    const ended_at = { $gte: new Date(Date.now() - WORD_REST_MS) };
+    try {
+        const rows = await col<MatchDoc>('matches')
+            .find(
+                { $or: [{ player1_id: { $in: userIds }, ended_at }, { player2_id: { $in: userIds }, ended_at }] },
+                { projection: { _id: 0, word: 1, p2_word: 1 } }
+            )
+            .toArray();
+        return new Set(rows.flatMap((m) => (m.p2_word ? [m.word, m.p2_word] : [m.word])));
+    } catch (err) {
+        logger.warn({ err }, 'Recent words not read; a word may repeat');
+        return new Set();
+    }
 }
 
 export async function listRecentMatches(

@@ -16,13 +16,13 @@ import {
     outOfGuesses,
     hintCap,
 } from '../game/engine.js';
-import { isValidWord, pickRankAwareWord, wordsOfLength } from '../game/words.js';
+import { isValidWord, pickRandomWord, rankAwareLength, wordsOfLength } from '../game/words.js';
 import {
     findUserById,
     applyMatchResult,
 } from '../services/userService.js';
 import { computeRankDelta } from '../game/ranks.js';
-import { persistMatch } from '../services/matchService.js';
+import { persistMatch, recentWords } from '../services/matchService.js';
 import { awardMatchXp } from '../services/battlePassService.js';
 import { grantCoins, matchCoins } from '../services/coinsService.js';
 import { advanceStreakOnMatchComplete } from '../services/streakService.js';
@@ -123,11 +123,14 @@ interface StartArgs {
     p2IsBot: boolean;
     botDifficulty?: BotDifficulty;
     /** Optional. If provided, this exact word is used for BOTH players
-     *  instead of the rank-aware pick (private matches, mystery-vs-bot). */
+     *  instead of a picked one. */
     explicitWord?: string;
+    /** Optional length for the picked word (private codes); else it follows
+     *  the higher rank of the two. */
+    wordLength?: number | null;
     /** Optional per-player words (mystery human-vs-human: each player gets
-     *  the opponent's submission). Takes precedence over explicitWord.
-     *  Both must be the same length. */
+     *  the opponent's submission; mystery-vs-bot). Takes precedence over
+     *  explicitWord. Both must be the same length. */
     p1Word?: string;
     p2Word?: string;
     mode?: 'classic' | 'mystery';
@@ -358,11 +361,15 @@ export class MatchRegistry {
         ]);
         if (!p1 || !p2) throw new Error('Player(s) not found for match');
 
-        const sharedWord =
-            args.explicitWord ??
-            pickRankAwareWord(Math.max(p1.rank_points, p2.rank_points));
-        const p1Word = args.p1Word ?? sharedWord;
-        const p2Word = args.p2Word ?? sharedWord;
+        let { p1Word, p2Word } = args;
+        if (!p1Word || !p2Word) {
+            p1Word = p2Word =
+                args.explicitWord ??
+                pickRandomWord(
+                    args.wordLength ?? rankAwareLength(Math.max(p1.rank_points, p2.rank_points)),
+                    await recentWords([p1.id, p2.id])
+                );
+        }
         if (p1Word.length !== p2Word.length) {
             throw new Error('Per-player words must be the same length');
         }

@@ -68,6 +68,8 @@ Two integrations, both via `llama-3.3-70b-versatile`:
 ## Game modes
 
 - **Classic** — ranked 1v1, both players race the same rank-aware word.
+  One game in four has a 4- or 5-letter word at any rank, and a word a player
+  had stays out of their matches for 15 days.
 - **Mystery Duel** — each player submits a word; you race to crack your opponent's word while they crack yours (nobody ever plays a word they submitted — that would be an instant win).
 - **Daily Challenge** — one shared word per UTC day, unlimited guesses, leaderboard by guess count then time.
 - **Friend challenges / private codes** — live 1v1 with a friend.

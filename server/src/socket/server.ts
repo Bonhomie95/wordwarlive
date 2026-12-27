@@ -24,7 +24,6 @@ import {
     consumePrivateMatchCode,
     resolvePrivateMatchCode,
 } from '../services/friendsService.js';
-import { pickRankAwareWord, pickRandomWord } from '../game/words.js';
 import { findUserById, getSessionState } from '../services/userService.js';
 import { isBlockedEither } from '../services/blocksService.js';
 import {
@@ -386,14 +385,6 @@ export function createSocketServer(http: HttpServer): AppIOServer {
                     return ack({ ok: false, error: 'User not found.' });
                 }
 
-                // Word: explicit length if specified, else rank-aware.
-                const word =
-                    resolved.wordLength != null
-                        ? pickRandomWord(resolved.wordLength)
-                        : pickRankAwareWord(
-                              Math.max(host.rank_points, joiner.rank_points)
-                          );
-
                 await consumePrivateMatchCode(code);
                 await matchRegistry.startMatch(io, {
                     p1SocketId: hostSocketId,
@@ -402,7 +393,7 @@ export function createSocketServer(http: HttpServer): AppIOServer {
                     p2UserId: joiner.id,
                     p1IsBot: false,
                     p2IsBot: false,
-                    explicitWord: word,
+                    wordLength: resolved.wordLength,
                     unranked: true,
                     mode: 'classic',
                 });

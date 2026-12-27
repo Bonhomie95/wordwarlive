@@ -112,46 +112,39 @@ export function wordsOfLength(length: number): readonly string[] {
     return byLength.get(length) ?? [];
 }
 
-/** Random word of a given length. Throws if no words of that length exist. */
-export function pickRandomWord(length: number): string {
+/** Random word of a given length, outside `exclude` as long as any is left.
+ *  Throws if no words of that length exist. */
+export function pickRandomWord(length: number, exclude?: ReadonlySet<string>): string {
     ensureLoaded();
-    const arr = byLength.get(length);
-    if (!arr || arr.length === 0) {
+    const all = byLength.get(length);
+    if (!all || all.length === 0) {
         throw new Error(`No words available of length ${length}`);
     }
+    const fresh = exclude?.size ? all.filter((w) => !exclude.has(w)) : all;
+    const arr = fresh.length > 0 ? fresh : all;
     return arr[Math.floor(Math.random() * arr.length)]!;
 }
 
+/** One game in four has a short word at any rank, so 4- and 5-letter words
+ *  keep coming up for players who have climbed past them. */
+const SHORT_WORD_SHARE = 0.25;
+
 /**
- * Random word with rank-aware length selection. Higher ranks get longer
- * words. The 4-10 letter range gives us a wider strategic spread:
+ * Word length for a match. Higher ranks get longer words. The 4-10 letter
+ * range gives us a wider strategic spread:
  *   - 4-letter words are quick to type but harder to triangulate (less
  *     letter information per guess);
  *   - 9-10 letter words give more letter info per guess but are slower
  *     to type and require more strategic thinking.
  */
-export function pickRankAwareWord(rankPoints: number): string {
-    ensureLoaded();
-    let candidates: number[];
-    if (rankPoints < 1100) candidates = [4, 5];
-    else if (rankPoints < 1300) candidates = [5, 6];
-    else if (rankPoints < 1500) candidates = [5, 6, 7];
-    else if (rankPoints < 1700) candidates = [6, 7, 8];
-    else if (rankPoints < 1900) candidates = [7, 8, 9];
-    else if (rankPoints < 2100) candidates = [8, 9, 10];
-    else candidates = [9, 10];
-
-    // Filter to lengths that actually have any words loaded.
-    candidates = candidates.filter((len) => (byLength.get(len)?.length ?? 0) > 0);
-    if (candidates.length === 0) {
-        // Fallback to whatever's loaded — should never happen in practice.
-        const fallback = [...byLength.keys()].filter(
-            (k) => (byLength.get(k)?.length ?? 0) > 0
-        );
-        if (fallback.length === 0) throw new Error('Word bank is empty');
-        return pickRandomWord(fallback[0]!);
-    }
-
-    const length = candidates[Math.floor(Math.random() * candidates.length)]!;
-    return pickRandomWord(length);
+export function rankAwareLength(rankPoints: number, random: () => number = Math.random): number {
+    let lengths: number[];
+    if (random() < SHORT_WORD_SHARE || rankPoints < 1100) lengths = [4, 5];
+    else if (rankPoints < 1300) lengths = [5, 6];
+    else if (rankPoints < 1500) lengths = [5, 6, 7];
+    else if (rankPoints < 1700) lengths = [6, 7, 8];
+    else if (rankPoints < 1900) lengths = [7, 8, 9];
+    else if (rankPoints < 2100) lengths = [8, 9, 10];
+    else lengths = [9, 10];
+    return lengths[Math.floor(random() * lengths.length)]!;
 }
