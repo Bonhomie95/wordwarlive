@@ -108,7 +108,7 @@ interface ActiveMatch {
  *  their connection is weak. Against a person, QUIET_FORFEIT_MS without a word
  *  while the opponent is fine loses the match. A bot waits instead, clock and
  *  guesses paused, for up to BOT_WAIT_MS. */
-const QUIET_MS = 8_000;
+export const QUIET_MS = 8_000;
 const QUIET_FORFEIT_MS = 15_000;
 const BOT_WAIT_MS = 10 * 60_000;
 /** How long a Scramble jumbles the rival's board (or holds a bot back). */
@@ -576,6 +576,12 @@ export class MatchRegistry {
         if (!matchId) return false;
         const match = this.byMatchId.get(matchId);
         return !!match && !match.ended;
+    }
+
+    /** Their match, if any, sends to this connection. */
+    isAttached(socket: AppSocket): boolean {
+        const match = this.byMatchId.get(this.byUserId.get(socket.data.session.userId) ?? '');
+        return match?.p1SocketId === socket.id || match?.p2SocketId === socket.id;
     }
 
     async handleGuess(

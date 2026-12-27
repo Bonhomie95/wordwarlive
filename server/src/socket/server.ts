@@ -16,6 +16,7 @@ import type {
 import { matchmakingHub } from './matchmaking.js';
 import { matchRegistry } from './matchHandler.js';
 import { mysteryHub } from './mysteryMatchmaking.js';
+import { sendHome } from './searchQueue.js';
 import { friendChallengeHub } from './friendChallenge.js';
 import { getMyPendingSubmission } from '../services/mysteryService.js';
 import { markOffline, markOnline, socketIdFor } from './presence.js';
@@ -44,6 +45,8 @@ interface SocketData {
     /** Last packet from this client (a pong every 5 s at least): the match
      *  connection watch reads it. */
     heardAt?: number;
+    /** The app sent a command on this connection (see `settle`). */
+    spoke?: boolean;
 }
 
 export type AppIOServer = IOServer<
@@ -135,7 +138,8 @@ export function createSocketServer(http: HttpServer): AppIOServer {
     });
 
     io.on('connection', (socket) => {
-        logger.info({ userId: socket.data.session.userId }, 'Socket connected');
+        const { userId } = socket.data.session;
+        logger.info({ userId }, 'Socket connected');
         socket.data.heardAt = Date.now();
         socket.conn.on('packet', () => { socket.data.heardAt = Date.now(); });
         markOnline(socket.data.session.userId, socket.id).catch(() => {});
@@ -145,21 +149,62 @@ export function createSocketServer(http: HttpServer): AppIOServer {
             if (socket.connected) friendChallengeHub.deliverPending(io, socket);
         }, 1500);
 
+        /** Their search can't go on: end it and take the app off that screen. */
+        const giveUp = () => {
+            matchmakingHub.queue.leave(userId);
+            mysteryHub.queue.leave(userId);
+            sendHome(io, socket.id);
+        };
+
+        // A connecting app speaks first (match_resume, or a search), except when
+        // it reconnects on its search screen: versions up to 1.0.14 just go on
+        // waiting there. So give a silent app its search back or send it home,
+        // and any app the match that started for it on an older connection;
+        // never leave it searching forever. (On the results screen it's silent
+        // too, and ignores being sent home.)
+        const settle = async (): Promise<void> => {
+            if (!socket.connected) return;
+            try {
+                if (matchRegistry.isBusy(userId)) {
+                    if (matchRegistry.isAttached(socket)) return;
+                    if ((await matchRegistry.handleResume(io, socket)).ok) logger.info({ userId }, 'Match moved to a new connection');
+                    else setTimeout(settle, 1_000); // just starting or just ending: look again
+                } else if (!socket.data.spoke && !matchmakingHub.queue.adopt(io, socket) && !mysteryHub.queue.adopt(io, socket)) {
+                    logger.info({ userId }, 'Silent app has no search; sent home');
+                    giveUp();
+                }
+            } catch (err) {
+                logger.error({ err, userId }, 'Silent reconnect not settled');
+                giveUp();
+            }
+        };
+        setTimeout(settle, 4_000); // a first command can take a while on a bad network
+
         // Fail closed per incoming command, including when Redis revocation
         // delivery was unavailable. A connected socket is not permanent auth.
-        socket.use(async (packet, next) => {
+        // One check at a time, so commands sent together (a Cancel and a new
+        // Play flushed after a reconnect) are handled in the order they came.
+        let checked = Promise.resolve();
+        socket.use((packet, next) => {
             // The connection ping carries nothing and changes nothing: answer it
             // without the DB read, so it times only the player's network.
             if (packet[0] === 'net_ping') return next();
-            try {
-                const state = await getSessionState(socket.data.session.userId);
-                if (!state || state.banned || state.tokenVersion !== socket.data.session.tokenVersion) {
-                    socket.emit('session_revoked', { suspended: state?.banned ?? false });
-                    socket.disconnect(true);
-                    return next(new Error('Session revoked'));
+            socket.data.spoke = true;
+            checked = checked.then(async () => {
+                try {
+                    const state = await getSessionState(userId);
+                    if (!state || state.banned || state.tokenVersion !== socket.data.session.tokenVersion) {
+                        socket.emit('session_revoked', { suspended: state?.banned ?? false });
+                        socket.disconnect(true);
+                        return next(new Error('Session revoked'));
+                    }
+                    next();
+                } catch {
+                    // The app doesn't hear about this error; it would search on for nothing.
+                    if (packet[0] === 'queue_join' || packet[0] === 'mystery_queue') giveUp();
+                    next(new Error('Auth temporarily unavailable'));
                 }
-                next();
-            } catch { next(new Error('Auth temporarily unavailable')); }
+            });
         });
         socket.on('error', (err) => logger.warn({ err }, 'Socket command rejected'));
 
@@ -167,15 +212,18 @@ export function createSocketServer(http: HttpServer): AppIOServer {
             if (typeof ack === 'function') ack();
         });
 
+        // One search at a time: the other queue may still hold one whose Cancel
+        // was lost with an old connection.
         socket.on('queue_join', () => {
+            mysteryHub.queue.leave(userId);
             matchmakingHub.enqueue(io, socket).catch((err) => {
                 logger.error({ err }, 'queue_join failed');
-                socket.emit('error', { message: 'Could not join queue' });
+                giveUp();
             });
         });
 
         socket.on('queue_leave', () => {
-            matchmakingHub.leave(socket.data.session.userId);
+            matchmakingHub.queue.leave(userId);
         });
 
         socket.on('guess_submit', (payload, ack) => {
@@ -227,7 +275,12 @@ export function createSocketServer(http: HttpServer): AppIOServer {
         socket.on('match_resume', (_payload, ack) => {
             matchRegistry
                 .handleResume(io, socket)
-                .then(async (result) => { await matchRegistry.checkpointUser(socket.data.session.userId); ack(result); })
+                .then(async (result) => {
+                    // An app that asks this isn't on its search screen.
+                    if (!result.ok) for (const hub of [matchmakingHub, mysteryHub]) hub.queue.forgetAbandoned(io, userId);
+                    await matchRegistry.checkpointUser(userId);
+                    ack(result);
+                })
                 .catch((err) => {
                     logger.error({ err }, 'match_resume failed');
                     ack({ ok: false, reason: 'Internal error' });
@@ -259,8 +312,12 @@ export function createSocketServer(http: HttpServer): AppIOServer {
                     ack({ ok: false, error: 'Server is restarting — try again in a moment.' });
                     return;
                 }
+                // Still in a live match: show it (as in matchmakingHub.enqueue).
+                if (matchRegistry.isInMatch(userId) && (await matchRegistry.handleResume(io, socket)).ok) {
+                    ack({ ok: true });
+                    return;
+                }
                 // Require a pending submission first.
-                const userId = socket.data.session.userId;
                 const sub = await getMyPendingSubmission(userId);
                 if (!sub) {
                     ack({
@@ -269,12 +326,9 @@ export function createSocketServer(http: HttpServer): AppIOServer {
                     });
                     return;
                 }
-                mysteryHub.setIo(io);
-                mysteryHub.enqueue(socket);
+                matchmakingHub.queue.leave(userId);
+                mysteryHub.enqueue(io, socket);
                 ack({ ok: true });
-                // Run an immediate tick so a same-length opponent waiting
-                // gets matched without a 3s delay.
-                mysteryHub.tick(io).catch(() => {});
             } catch (err) {
                 logger.error({ err }, 'mystery_queue failed');
                 ack({ ok: false, error: 'Internal error' });
@@ -282,7 +336,7 @@ export function createSocketServer(http: HttpServer): AppIOServer {
         });
 
         socket.on('mystery_leave', () => {
-            mysteryHub.leave(socket.data.session.userId);
+            mysteryHub.queue.leave(userId);
         });
 
         // ─── Friend challenges (live "play with friends") ────────────────
@@ -410,12 +464,11 @@ export function createSocketServer(http: HttpServer): AppIOServer {
         });
 
         socket.on('disconnect', (reason) => {
-            logger.info({ userId: socket.data.session.userId, reason }, 'Socket disconnected');
+            // Doesn't end their search: see searchQueue.
+            logger.info({ userId, reason }, 'Socket disconnected');
             markOffline(socket.id).catch(() => {});
-            matchmakingHub.leave(socket.data.session.userId);
-            mysteryHub.leave(socket.data.session.userId);
             friendChallengeHub
-                .handleDisconnect(io, socket.data.session.userId)
+                .handleDisconnect(io, socket)
                 .catch((err) => logger.error({ err }, 'friend challenge disconnect cleanup failed'));
             matchRegistry.handleDisconnect(io, socket).catch((err) => {
                 logger.error({ err }, 'disconnect cleanup failed');

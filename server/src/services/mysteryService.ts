@@ -123,6 +123,11 @@ export async function withdrawSubmission(userId: string): Promise<void> {
     );
 }
 
+/** Put claimed words back in the pool: their match didn't start. */
+export async function releaseSubmissions(ids: string[]): Promise<void> {
+    await submissions().updateMany({ id: { $in: ids } }, { $set: { available: true, consumed_at: null } });
+}
+
 /**
  * Find an opponent for the given user: another player with a pending
  * submission of the same length, not the same user. Marks both as
@@ -152,6 +157,8 @@ export async function tryMatch(
     /** The opponent's target = the requesting user's submission. */
     opponentWord: string;
     wordLength: number;
+    /** For releaseSubmissions, if the match can't start. */
+    submissionIds: string[];
 } | { matched: false }> {
     const mine = await submissions().findOne(
         { user_id: userId, available: true },
@@ -179,7 +186,7 @@ export async function tryMatch(
     // concurrent matcher), hand the opponent back to the pool.
     const claimedMine = await submissions().updateOne({ id: mine.id, available: true }, consumed);
     if (claimedMine.modifiedCount === 0) {
-        await submissions().updateOne({ id: opponent.id }, { $set: { available: true, consumed_at: null } });
+        await releaseSubmissions([opponent.id]);
         return { matched: false };
     }
 
@@ -194,5 +201,6 @@ export async function tryMatch(
         myWord: opponent.word,
         opponentWord: mine.word,
         wordLength: mine.word_length,
+        submissionIds: [opponent.id, mine.id],
     };
 }

@@ -30,12 +30,11 @@ const schema = z.object({
     // edge, internal LB; with 1 every player shared the LB's 10.x address).
     TRUST_PROXY: z.coerce.number().int().nonnegative().default(0),
 
-    // Stable identity for THIS server instance. Used to namespace the
-    // per-node matchmaking queue (so a node only ever pairs players whose
-    // sockets it actually holds — see socket/matchmaking.ts) and to label
+    // Stable identity for THIS server instance. Used to own its live matches
+    // (the lease and checkpoints in socket/matchHandler.ts) and to label
     // logs/metrics in a multi-node deployment. Defaults to the hostname, or
     // a random id if unset — but set it explicitly (e.g. the pod/task name)
-    // in production so a restarted instance reuses its queue namespace.
+    // in production so a restarted instance recovers its matches.
     NODE_ID: z.string().optional().default(''),
 
     MONGODB_URL: z.string().min(1, 'MONGODB_URL is required'),

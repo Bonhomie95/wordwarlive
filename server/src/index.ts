@@ -51,7 +51,7 @@ import { wordsRouter } from './routes/words.js';
 import { updateRequired } from './utils/appVersion.js';
 import { createSocketServer } from './socket/server.js';
 import { matchRegistry } from './socket/matchHandler.js';
-import { resetMatchmakingQueue } from './socket/matchmaking.js';
+import { matchmakingHub } from './socket/matchmaking.js';
 import { setShuttingDown } from './socket/drain.js';
 
 async function main() {
@@ -85,10 +85,6 @@ async function main() {
     // Indexes + word bank + shop/pass seed content; idempotent on every boot.
     await seed();
     await loadWordBank();
-
-    // Clear any stale matchmaking queue left behind by a previous run of this
-    // node id (e.g. a crash without a clean shutdown).
-    await resetMatchmakingQueue();
 
     const app = express();
     // Behind a proxy/LB, trust exactly TRUST_PROXY hops so rate limiting keys
@@ -181,11 +177,8 @@ async function main() {
                 return res.status(401).json({ error: 'unauthorized' });
             }
         }
-        let queueDepth = 0;
         let onlineCount = 0;
         try {
-            // This node's own matchmaking queue (queues are per-node).
-            queueDepth = await redis.zcard(`mm:queue:${env.nodeId}`);
             onlineCount = await redis.hlen('presence:u2s');
         } catch {
             // metrics are best-effort
@@ -194,7 +187,8 @@ async function main() {
             nodeId: env.nodeId,
             uptimeSeconds: Math.round(process.uptime()),
             activeMatches: matchRegistry.activeMatchCount(),
-            queueDepth,
+            // This node's own ranked queue (queues are per-node).
+            queueDepth: matchmakingHub.queue.size,
             onlineUsers: onlineCount,
             memory: process.memoryUsage(),
         });

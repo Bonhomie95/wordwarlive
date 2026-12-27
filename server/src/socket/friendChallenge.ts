@@ -250,7 +250,11 @@ class FriendChallengeHub {
 
     /** A socket dropped. Their own invite is withdrawn (they can't play it);
      *  invites aimed at them stay open until they expire. */
-    async handleDisconnect(io: AppIOServer, userId: string): Promise<void> {
+    async handleDisconnect(io: AppIOServer, socket: AppSocket): Promise<void> {
+        const { userId } = socket.data.session;
+        // Only an old connection timing out: they are here on a newer one.
+        const current = await socketIdFor(userId);
+        if (current && current !== socket.id) return;
         await this.clearOutgoing(io, userId, 'offline');
     }
 

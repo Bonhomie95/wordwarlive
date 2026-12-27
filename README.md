@@ -102,7 +102,7 @@ balancer. Two independent reasons:
 2. **Match co-location.** A live match's clock and state live in one node's
    memory, so both players must be on the same node. This is guaranteed by
    design:
-   - **Ranked matchmaking** uses a **per-node queue** (`mm:queue:{NODE_ID}`), so
+   - **Ranked matchmaking** uses a **per-node queue** (in memory), so
      a node only ever pairs players whose sockets it already holds. Sticky
      sessions keep each user pinned there for the whole session.
    - **Presence** (online status, friend/private lookups) is in **Redis**, so it
