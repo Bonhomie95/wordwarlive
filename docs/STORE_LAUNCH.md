@@ -573,8 +573,17 @@ Identifiers:
 Done 2026-11-10: the `joe` password was rotated and the new connection
 string is on Render (server reconnected, readiness green).
 
-#### 2. ⚠️ Hosting: free plan kept awake — ran out of hours
-2026-11-29 05:17Z → 2026-12-01 01:24Z Render suspended the whole workspace
+#### 2. ✅ Hosting: paid plan since 2026-12-22, no Redis since 2026-12-28
+- ✅ 2026-12-22: `wordwar-server` is on Starter, out of the free pool.
+- ✅ 2026-12-28: the server needs only MongoDB (`2b14426`). Until then it
+  borrowed the free Redis of another project (`fault`). That was suspended at
+  13:17 UTC; at 16:17 someone pressed Play, the server crashed and could not
+  restart until the Redis was resumed (back at 16:25). `fault` no longer
+  matters to WordWar, and `REDIS_URL` on Render is unused.
+- Can go now: both keep-awake pings (`server/src/index.ts` and
+  `.github/workflows/keep-awake.yml`). They do no harm.
+
+Before that: 2026-11-29 05:17Z → 2026-12-01 01:24Z Render suspended the whole workspace
 ("Free Tier Usage Exceeded", ~44 h; AdMob shows the gap). The 750 free hours
 a month are shared by every free web service in the workspace; WordWar alone
 uses ~24 h a day, and since Dec 1 ambodo-api (~9 h/day) and manendi-api
@@ -587,9 +596,7 @@ Earlier notes:
 You kept Render's free plan. The server pings its own public URL every 10
 minutes (`server/src/index.ts`, only when `RENDER_EXTERNAL_URL` is set) so App
 Review never hits a 50 s cold start; `.github/workflows/keep-awake.yml` is a
-backup (GitHub had not run its schedule yet). Before real users arrive,
-upgrade the web service to Starter (~$7/mo), move Redis off the shared
-`fault` instance and delete both pings. ✅ 2026-11-20: `TRUST_PROXY` is now
+backup (GitHub had not run its schedule yet). ✅ 2026-11-20: `TRUST_PROXY` is now
 3. With 1, every player was keyed on Render's internal load-balancer address
 (10.x), so all players shared the per-IP rate limits; measured with a
 temporary echo endpoint (client, edge, internal LB), spoof-proof at 3.
