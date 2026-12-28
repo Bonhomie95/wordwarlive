@@ -14,7 +14,7 @@ for (const path of ['/readyz', '/legal/privacy', '/legal/terms', '/legal/delete-
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         if (path === '/readyz') {
             const data = await response.json();
-            if (!data.ok || !data.checks?.db || !data.checks?.redis) throw new Error('API, database, or Redis is not ready');
+            if (!data.ok || !data.checks?.db) throw new Error('API or database is not ready');
         } else {
             const text = await response.text();
             if (!response.headers.get('content-type')?.includes('text/html') || !text.includes('WordWar')) throw new Error('Expected a WordWar legal page');

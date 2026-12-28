@@ -1,16 +1,20 @@
 # Deploy: sticky routing for multi-node
 
-WordWar's realtime layer needs **sticky sessions** (a.k.a. session affinity)
-the moment you run more than one server instance. This folder has a ready
-nginx config; below are the equivalents for the common managed platforms.
+WordWar runs on **one** server instance, and then needs none of this. Before
+adding a second, do steps 1 and 2 of "Scaling" in the [README](../README.md):
+who is online, rate limits and sign-outs live in one process's memory today.
+
+After that, the realtime layer also needs **sticky sessions** (a.k.a. session
+affinity). This folder has a ready nginx config; below are the equivalents for
+the common managed platforms.
 
 ## Why it's required
 
 1. **Socket.io transport.** A connection begins as HTTP long-polling and
    upgrades to WebSocket. Every request in that handshake must hit the same
    backend or the client gets `Session ID unknown` / HTTP 400. Sticky sessions
-   fix this. The Redis adapter (already wired) only handles cross-node
-   *broadcast* — it does not remove the stickiness requirement.
+   fix this. A socket.io adapter only handles cross-node *broadcast* — it does
+   not remove the stickiness requirement.
 
 2. **Match co-location.** A live match's timers and state live in one node's
    memory. Ranked matchmaking uses a **per-node queue** (`mm:queue:{NODE_ID}`)
@@ -25,8 +29,7 @@ nginx config; below are the equivalents for the common managed platforms.
   the client IP, not the LB.
 - `NODE_ID=<stable per-instance id>` — e.g. the pod/task name. Keeps a
   restarted instance on the same queue namespace.
-- Same `REDIS_URL` and `DATABASE_URL` across all instances (shared adapter,
-  presence, queues, and data).
+- Same `MONGODB_URL` and shared store across all instances.
 
 ## Platform recipes
 
@@ -75,14 +78,3 @@ Prefer a single region for the match tier early on. Set `NODE_ID` from
 ### Render
 Enable **Session Affinity** on the Web Service (Settings → Session Affinity).
 Render injects `RENDER_INSTANCE_ID` — map it to `NODE_ID`.
-
-## When you outgrow this
-
-Per-node matchmaking + sticky sessions scale ranked play across nodes and keep
-social/presence correct everywhere. The remaining limitation is **live friend
-challenges / private matches across nodes** — if two friends happen to be on
-different instances, the challenge is refused with a clear message. Removing
-that limit (and distributing a single match's runtime across nodes) needs
-either cross-node match-action forwarding over Redis, or moving match state
-into Redis. That's deliberately deferred until a single match node's
-CPU/DB is the real bottleneck — see README "Scaling & sticky routing".

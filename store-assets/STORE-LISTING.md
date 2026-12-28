@@ -285,7 +285,7 @@ the Kids category (ads + UGC).
 - [ ] `NODE_ENV=production`, real `JWT_SECRET`, locked `CORS_ORIGINS`, `TRUST_PROXY`, `METRICS_TOKEN`.
 - [ ] `IAP_ENFORCE=true` (default in production), `APPLE_BUNDLE_ID`, `GOOGLE_PLAY_PACKAGE_NAME`, `GOOGLE_PLAY_SERVICE_ACCOUNT_JSON`, Apple sign-in key vars, `SUPPORT_EMAIL`.
 - [ ] AdMob rewarded **SSV callback URL** = `https://<api-host>/api/ads/ssv` on both rewarded units.
-- [ ] Managed Postgres + Redis with backups; sticky sessions if >1 node (see `deploy/`).
+- [ ] Managed MongoDB with backups; one server instance (see "Scaling" in the README).
 
 ---
 

@@ -6,7 +6,7 @@ Real-time 1v1 word game. Two players, same hidden word, one shared clock — fir
 
 ```
 wordwar/
-├── server/    Node + Express + TypeScript + Socket.io + Postgres + Redis
+├── server/    Node + Express + TypeScript + Socket.io + MongoDB
 ├── mobile/    Expo SDK 57 + React Native + TypeScript
 └── admin/     Vite + React + TypeScript operations dashboard
 ```
@@ -19,10 +19,9 @@ The three folders are independent projects. Shared protocol types are mirrored i
 # 1. Server
 cd server
 cp .env.example .env       # fill in GROQ_API_KEY, OAuth client IDs
-docker compose up -d       # spins up Postgres (host port 5434) + Redis
+docker compose up -d       # starts MongoDB
 npm install
-npm run migrate            # runs migrations/*.sql + seeds the word bank
-npm run dev                # starts on :4000
+npm run dev                # creates indexes and seed content, then listens on :4000
 
 # 2. Mobile (in a second terminal)
 cd mobile
@@ -85,47 +84,28 @@ Two integrations, both via `llama-3.3-70b-versatile`:
 - JWTs carry a `token_version`; bumping it (`POST /api/auth/logout-all`, or
   "Log out of all devices" in the app) revokes every existing session.
 
-## Scaling & sticky routing
+## Scaling
 
-**Early scale (recommended): run a single match-serving instance.** One node
-comfortably handles ~1,000–2,000 concurrent players. Everything works with zero
-routing concerns because all sockets are on that node.
+**Run one server instance.** It comfortably handles ~1,000–2,000 concurrent
+players, and needs nothing but MongoDB: live matches, the matchmaking queue, who
+is online, rate limits and the leaderboard cache all live in its memory. They are
+all short-lived; a live match is also checkpointed to MongoDB, so it survives a
+restart.
 
-**When you add a second node, you MUST enable sticky sessions** at the load
-balancer. Two independent reasons:
+`GET /metrics` reports active matches, queue depth, online users and memory. When
+one instance is really full, a second one needs all of this first:
 
-1. **Transport.** Socket.io begins each connection with an HTTP long-polling
-   handshake before upgrading to WebSocket; all of those requests must reach the
-   same backend or the client gets `Session ID unknown` errors. The Redis
-   adapter (wired up) handles cross-node *broadcast* but does **not** remove the
-   stickiness requirement.
-2. **Match co-location.** A live match's clock and state live in one node's
-   memory, so both players must be on the same node. This is guaranteed by
-   design:
-   - **Ranked matchmaking** uses a **per-node queue** (in memory), so
-     a node only ever pairs players whose sockets it already holds. Sticky
-     sessions keep each user pinned there for the whole session.
-   - **Presence** (online status, friend/private lookups) is in **Redis**, so it
-     is correct across nodes.
-   - `startMatch` has a **co-location guard**: it refuses to start a match whose
-     players aren't both on the node, so a misroute fails cleanly instead of
-     producing a half-broken match.
+1. **A store both can see** (Redis, say) for `server/src/socket/presence.ts` and
+   `server/src/utils/hits.ts`.
+2. **A socket.io adapter** on that store, and a way to pass on `sessions`'
+   "revoked" event (`server/src/services/userService.ts`), so that signing
+   someone out reaches the other instance.
+3. **Sticky sessions**: see [`deploy/`](deploy/README.md).
 
-What this **doesn't** cover yet: a *live friend challenge or private match*
-between two friends who happen to be on **different** nodes is refused with a
-clear in-app message ("you're on different game servers — try a private code").
-Ranked play, dailies, and same-node friend matches are unaffected. Removing that
-last limitation (or spreading one match across nodes) needs cross-node
-match-action forwarding over Redis, or Redis-backed match state — deferred until
-a single match node is actually the bottleneck.
-
-Config: set `NODE_ID` (stable per instance), `TRUST_PROXY` (proxy hop count),
-and share `REDIS_URL` + `DATABASE_URL` across instances. Ready-made
-load-balancer configs (nginx, ALB, k8s, Fly, Render) are in
-[`deploy/`](deploy/README.md). Batched match-end writes, a single global match
-tick scheduler, a pooled/cached leaderboard, and graceful drain on deploy are
-already in place; `GET /metrics` reports `nodeId`, active matches, queue depth,
-online users, and pool stats.
+Commit `9a21f0e` is the last version that had 1 and 2 (on Redis). They were
+removed because a server that needs Redis goes down with it. What it never had:
+a challenge or private match between two friends on different instances (it was
+refused with a clear message).
 
 ## License
 
