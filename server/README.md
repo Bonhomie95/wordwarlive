@@ -1,6 +1,6 @@
 # WordWar Server
 
-Real-time game server for WordWar. Node + Express + Socket.io, MongoDB for persistent state, Redis for matchmaking and rate limiting, Groq for AI bots and word curation.
+Real-time game server for WordWar. Node + Express + Socket.io, MongoDB for persistent state, Groq for AI bots and word curation.
 
 ## Run it
 
@@ -12,7 +12,7 @@ echo "JWT_SECRET=$(openssl rand -hex 64)" >> .env
 # fallback and the daily-word picker falls back to random:
 # echo "GROQ_API_KEY=gsk_..." >> .env
 
-docker compose up -d        # postgres + redis
+docker compose up -d        # MongoDB
 npm install
 npm run dev                 # http://localhost:4000
 ```
@@ -29,7 +29,7 @@ accounts. Type-check with `npm run lint`.
 src/
 ├── index.ts           # entry — wires HTTP + Socket.io + DB + word bank
 ├── config/env.ts      # zod-validated env loader
-├── db/                # postgres pool, redis client, migration runner
+├── db/                # MongoDB client, indexes and seed content
 ├── game/              # ★ pure logic: engine, ranks, words, power-ups
 ├── auth/              # jwt, bcrypt, google, apple, express middleware
 ├── services/          # user, cosmetics, match, battle pass — DB calls
@@ -45,9 +45,9 @@ src/
 
 **Auth.** Anonymous (device-id), email + bcrypt, Google, Apple — all return the same JWT shape. Apple's audience is your `APPLE_BUNDLE_ID`; Google accepts any of the IDs in `GOOGLE_CLIENT_IDS` (web, iOS, Android).
 
-**Matchmaking.** Redis sorted-set keyed by rank points. Range starts at `±MATCHMAKING_RANGE_START` (200), expands at 10 s, falls back to a Groq bot at 20 s.
+**Matchmaking.** An in-memory queue ordered by rank points. Range starts at `±MATCHMAKING_RANGE_START` (200), expands at 10 s, falls back to a Groq bot at 20 s.
 
-**Match handler.** Server is the source of truth. The target word is never sent until `match_over`. Guesses are rate-limited to one per 2 s via Redis `SET NX EX`. The clock is server-driven.
+**Match handler.** Server is the source of truth. The target word is never sent until `match_over`. Guesses are rate-limited to one per 2 s (`utils/hits.ts`). The clock is server-driven.
 
 **Bots.** Guesses are selected from candidates consistent with previous feedback,
 with a heuristic fallback if Groq is unavailable. Identity/disclosure behavior
@@ -65,15 +65,15 @@ is documented in the root README.
   short match or two for words of eight or more letters.
 - Reveal avoids already green/revealed positions. Scramble and Lock have real
   server effects and inventory deductions. Reconnect restores match state.
-- Redis session revocation disconnects banned/deleted/stale sessions, including
+- Session revocation disconnects banned/deleted/stale sessions, including
   idle sockets. Incoming socket actions also re-check account validity.
 - Admin has protected super-admin roles, support adjustments, reports, audit
   logs, and verified-purchase/rewarded-ad metrics. See [admin README](../admin/README.md).
 - Super-admin access and purchase provenance are stored on the `users` and `iap_transactions` collections (indexes created at boot).
 
 See [LAUNCH-NEXT-STEPS.md](../LAUNCH-NEXT-STEPS.md) and [docs/STORE_LAUNCH.md](../docs/STORE_LAUNCH.md) for the release checklist.
-The Redis adapter and per-node matchmaking are implemented; consult the root
-README before adding match-serving nodes.
+The server is built to run as one instance; read "Scaling" in the root README
+before adding another.
 
 ## API reference (cheat sheet)
 

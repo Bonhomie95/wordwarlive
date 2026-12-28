@@ -4,8 +4,6 @@
 
 import type { Server as HttpServer } from 'node:http';
 import { Server as IOServer, type Socket } from 'socket.io';
-import { createAdapter } from '@socket.io/redis-adapter';
-import { redis } from '../db/redis.js';
 import { env } from '../config/env.js';
 import { verifySession, type SessionToken } from '../auth/jwt.js';
 import { logger } from '../utils/logger.js';
@@ -25,7 +23,7 @@ import {
     consumePrivateMatchCode,
     resolvePrivateMatchCode,
 } from '../services/friendsService.js';
-import { findUserById, getSessionState } from '../services/userService.js';
+import { findUserById, getSessionState, sessions } from '../services/userService.js';
 import { isBlockedEither } from '../services/blocksService.js';
 import {
     parse,
@@ -85,23 +83,9 @@ export function createSocketServer(http: HttpServer): AppIOServer {
         allowUpgrades: true,
     });
 
-    // Redis adapter — lets `io.to(socketId).emit(...)` reach a socket that is
-    // connected to a DIFFERENT server instance. This makes presence-driven
-    // features (friend challenges, private-match invites) correct across a
-    // multi-node deployment. NOTE: the live match RUNTIME (timers, guess
-    // handling, in-memory match state) is still node-local, so the load
-    // balancer must route a given user consistently to one node (sticky
-    // sessions) and matchmaking co-locates a pair on the enqueuing node.
-    // See DEPLOYMENT.md "Scaling".
-    const pubClient = redis;
-    const subClient = redis.duplicate();
-    io.adapter(createAdapter(pubClient, subClient));
-
-    // Revocation reaches every node. Validate the current DB version rather than
-    // blindly disconnecting newly rotated sessions when delivery is delayed.
-    subClient.subscribe('wordwar:session-revoked').catch((err) => logger.error({ err }, 'Revocation subscription failed'));
-    subClient.on('message', (channel, userId) => {
-        if (channel !== 'wordwar:session-revoked') return;
+    // Validate the current DB version rather than blindly disconnecting: the
+    // player may already be back with a new session.
+    sessions.on('revoked', (userId) => {
         void getSessionState(userId).then((state) => {
             for (const socket of io.sockets.sockets.values()) {
                 if (socket.data.session.userId !== userId) continue;
@@ -112,7 +96,6 @@ export function createSocketServer(http: HttpServer): AppIOServer {
             }
         }).catch((err) => logger.error({ err }, 'Revocation check failed'));
     });
-    io.on('close', () => subClient.disconnect());
 
     io.use(async (socket, next) => {
         const tok = (socket.handshake.auth as { token?: string } | undefined)
@@ -142,7 +125,7 @@ export function createSocketServer(http: HttpServer): AppIOServer {
         logger.info({ userId }, 'Socket connected');
         socket.data.heardAt = Date.now();
         socket.conn.on('packet', () => { socket.data.heardAt = Date.now(); });
-        markOnline(socket.data.session.userId, socket.id).catch(() => {});
+        markOnline(userId, socket.id);
         // Invites still waiting for this player (e.g. they opened the app
         // from the challenge notification). A beat later so the app is ready.
         setTimeout(() => {
@@ -180,8 +163,8 @@ export function createSocketServer(http: HttpServer): AppIOServer {
         };
         setTimeout(settle, 4_000); // a first command can take a while on a bad network
 
-        // Fail closed per incoming command, including when Redis revocation
-        // delivery was unavailable. A connected socket is not permanent auth.
+        // Fail closed per incoming command: a connected socket is not
+        // permanent auth.
         // One check at a time, so commands sent together (a Cancel and a new
         // Play flushed after a reconnect) are handled in the order they came.
         let checked = Promise.resolve();
@@ -416,7 +399,7 @@ export function createSocketServer(http: HttpServer): AppIOServer {
                     return ack({ ok: false, error: 'You cannot join this match.' });
                 }
 
-                const hostSocketId = await socketIdFor(resolved.hostId);
+                const hostSocketId = socketIdFor(resolved.hostId);
                 if (!hostSocketId) {
                     return ack({
                         ok: false,
@@ -466,7 +449,7 @@ export function createSocketServer(http: HttpServer): AppIOServer {
         socket.on('disconnect', (reason) => {
             // Doesn't end their search: see searchQueue.
             logger.info({ userId, reason }, 'Socket disconnected');
-            markOffline(socket.id).catch(() => {});
+            markOffline(userId, socket.id);
             friendChallengeHub
                 .handleDisconnect(io, socket)
                 .catch((err) => logger.error({ err }, 'friend challenge disconnect cleanup failed'));

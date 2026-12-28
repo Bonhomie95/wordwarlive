@@ -20,7 +20,6 @@ export function useDb(): void {
         await (await import('../../src/db/seed.js')).seed();
     });
     afterAll(async () => {
-        (await import('../../src/db/redis.js')).redis.disconnect();
         await (await mongo()).closeMongo();
     });
 }

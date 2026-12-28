@@ -4,10 +4,8 @@ import { randomUUID } from 'node:crypto';
 import { io } from '../../mobile/node_modules/socket.io-client/build/esm/index.js';
 import { env } from '../src/config/env.ts';
 import { col, connectMongo, closeMongo } from '../src/db/mongo.ts';
-import { redis } from '../src/db/redis.ts';
 import { createUser, deleteAccount } from '../src/services/userService.ts';
 import { signSession } from '../src/auth/jwt.ts';
-import { banPlayer } from '../src/services/adminService.ts';
 assert.notEqual(env.NODE_ENV, 'production', 'Smoke test is local-development only');
 const base = `http://localhost:${env.PORT}`;
 const players = [];
@@ -122,13 +120,13 @@ try {
     await mysteryB;
     const overA = event(a, 'match_over');
     const overB = event(b, 'match_over');
-    await sleep(2100); // guess limiter from the previous match
     assert.equal((await ack(a, 'guess_submit', { guess: 'GRAPE' })).ok, true);
     await Promise.all([overA, overB]);
     console.log('PASS mystery duel uses the opponent submission');
 
     const disconnected = event(b, 'disconnect');
-    await banPlayer(players[1].id, players[0].id, 'QA live ban');
+    await col('users').updateOne({ id: players[0].id }, { $set: { is_admin: true } });
+    await api(0, `/admin/players/${players[1].id}/ban`, { reason: 'QA live ban' });
     await disconnected;
     b.connect();
     const rejection = await event(b, 'connect_error');
@@ -142,5 +140,4 @@ try {
     await sleep(250);
     for (const player of players) await deleteAccount(player.id);
     await closeMongo();
-    redis.disconnect();
 }

@@ -92,7 +92,6 @@ describe.skipIf(!hasDb)('invite reward', () => {
             await matchRegistry.startMatch(io, { p1SocketId: `s-${invitee.id}`, p2SocketId: `s-${inviter.id}`, p1UserId: invitee.id, p2UserId: inviter.id, p1IsBot: false, p2IsBot: false, unranked: true, explicitWord: 'CRANE' });
             const match = reg.byMatchId.get(reg.byUserId.get(invitee.id));
             if (guess) {
-                await (await import('../../src/db/redis.js')).redis.del(`rl:guess:${invitee.id}`); // one guess per match, matches back to back
                 const ack = await matchRegistry.handleGuess(io, { id: `s-${invitee.id}`, data: { session: { userId: invitee.id } }, emit: () => {} } as any, 'SLATE');
                 expect(ack).toMatchObject({ ok: true });
             }

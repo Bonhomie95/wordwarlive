@@ -38,7 +38,6 @@ const schema = z.object({
     NODE_ID: z.string().optional().default(''),
 
     MONGODB_URL: z.string().min(1, 'MONGODB_URL is required'),
-    REDIS_URL: z.string().min(1, 'REDIS_URL is required'),
     // MongoDB connection pool size.
     DB_POOL_MAX: z.coerce.number().int().min(2).default(50),
 

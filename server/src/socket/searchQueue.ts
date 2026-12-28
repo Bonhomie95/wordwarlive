@@ -9,7 +9,7 @@
 // out deleted the new search, and the app searched forever.
 //
 // Kept in this process: both players of a match must be on the same node anyway
-// (README "Scaling & sticky routing").
+// (README "Scaling").
 
 import { logger } from '../utils/logger.js';
 import { isShuttingDown } from './drain.js';

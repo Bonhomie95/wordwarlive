@@ -12,8 +12,6 @@ import type { Document } from 'mongodb';
 import { compareStandings } from './syntheticPlayers.js';
 import { persistedSyntheticLeaderboard } from './syntheticHistory.js';
 import { col, registerIndexes } from '../db/mongo.js';
-import { redis } from '../db/redis.js';
-import { logger } from '../utils/logger.js';
 
 registerIndexes('leaderboard_entries', [
     { key: { period: 1, bucket: 1, mode: 1, user_id: 1 }, unique: true },
@@ -24,10 +22,11 @@ registerIndexes('users', [{ key: { id: 1 }, unique: true }]);
 
 export type LeaderboardPeriod = 'all_time' | 'monthly' | 'weekly' | 'daily';
 
-/** Top-N leaderboard rows are identical for every viewer, so we cache them in
- *  Redis for a short window. The per-viewer "you" row is always computed live
- *  and never cached. */
-const LEADERBOARD_CACHE_TTL_S = 15;
+/** Top-N leaderboard rows are identical for every viewer, so we keep them for
+ *  a short window. The per-viewer "you" row is always computed live and never
+ *  cached. */
+const LEADERBOARD_CACHE_MS = 15_000;
+const topRowsCache = new Map<string, { entries: LeaderboardEntry[]; until: number }>();
 
 /**
  * Compute the bucket label for a given period at the given timestamp.
@@ -258,14 +257,9 @@ export async function getLeaderboard(args: {
     const entriesCol = col('leaderboard_entries');
 
     // Short-lived cache of the shared top-N rows.
-    const cacheKey = `lb:${args.period}:${bucket}:${mode}:${limit}`;
-    let entries: LeaderboardEntry[] | null = null;
-    try {
-        const cached = await redis.get(cacheKey);
-        if (cached) entries = JSON.parse(cached) as LeaderboardEntry[];
-    } catch (err) {
-        logger.warn({ err }, 'leaderboard cache read failed');
-    }
+    const cacheKey = `${args.period}:${bucket}:${mode}:${limit}`;
+    const cached = topRowsCache.get(cacheKey);
+    let entries = cached && cached.until > Date.now() ? cached.entries : null;
 
     const hidden = !entries || args.requesterId ? await hiddenUserIds() : [];
     if (!entries) {
@@ -281,9 +275,9 @@ export async function getLeaderboard(args: {
 
         entries = topRows.map((r, i) => toEntry(r, i + 1));
 
-        redis
-            .set(cacheKey, JSON.stringify(entries), 'EX', LEADERBOARD_CACHE_TTL_S)
-            .catch((err) => logger.warn({ err }, 'leaderboard cache write failed'));
+        const now = Date.now();
+        for (const [key, { until }] of topRowsCache) if (until <= now) topRowsCache.delete(key);
+        topRowsCache.set(cacheKey, { entries, until: now + LEADERBOARD_CACHE_MS });
     }
 
     let you: LeaderboardEntry | null = null;

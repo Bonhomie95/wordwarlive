@@ -16,7 +16,7 @@
 
 import { randomUUID } from 'node:crypto';
 import { logger } from '../utils/logger.js';
-import { redis } from '../db/redis.js';
+import { hit } from '../utils/hits.js';
 import { matchRegistry } from './matchHandler.js';
 import { socketIdFor } from './presence.js';
 import { findUserById } from '../services/userService.js';
@@ -52,13 +52,6 @@ interface PendingChallenge {
 export type ChallengeResult =
     | { ok: true; challengeId: string; online: boolean; notified: boolean; expiresAt: number; expiresInMs: number }
     | { ok: false; error: string };
-
-/** True while `key` has been hit at most `max` times this hour. */
-async function underHourlyLimit(key: string, max: number): Promise<boolean> {
-    const n = await redis.incr(key);
-    if (n === 1) await redis.expire(key, 3600);
-    return n <= max;
-}
 
 class FriendChallengeHub {
     private byId = new Map<string, PendingChallenge>();
@@ -99,14 +92,14 @@ class FriendChallengeHub {
         if (!me || (filler ? !fillerName : !target)) {
             return { ok: false, error: 'Player not found.' };
         }
-        if (!(await underHourlyLimit(`rl:chal:from:${fromId}`, SENT_PER_HOUR))) {
+        if (hit(`challenges from:${fromId}`, 3_600_000) > SENT_PER_HOUR) {
             return { ok: false, error: "You've sent a lot of challenges. Try again later." };
         }
-        if (!filler && !(await underHourlyLimit(`rl:chal:to:${targetId}`, RECEIVED_PER_HOUR))) {
+        if (!filler && hit(`challenges to:${targetId}`, 3_600_000) > RECEIVED_PER_HOUR) {
             return { ok: false, error: 'They have a lot of challenges right now. Try again later.' };
         }
 
-        const targetSocketId = filler ? null : await socketIdFor(targetId);
+        const targetSocketId = filler ? null : socketIdFor(targetId);
         // The match runtime is node-local: both players must be on this node.
         if (targetSocketId && !io.sockets.sockets.has(targetSocketId)) {
             return {
@@ -168,7 +161,7 @@ class FriendChallengeHub {
 
         if (!accept) {
             this.dispose(challenge);
-            const fromSocketId = await socketIdFor(challenge.fromUserId);
+            const fromSocketId = socketIdFor(challenge.fromUserId);
             if (fromSocketId) {
                 io.to(fromSocketId).emit('friend_challenge_declined', { byUserId: challenge.toUserId });
             }
@@ -188,7 +181,7 @@ class FriendChallengeHub {
         }
         this.dispose(challenge);
 
-        const fromSocketId = await socketIdFor(challenge.fromUserId);
+        const fromSocketId = socketIdFor(challenge.fromUserId);
         if (!fromSocketId) {
             return { ok: false, error: 'The challenger went offline.' };
         }
@@ -253,7 +246,7 @@ class FriendChallengeHub {
     async handleDisconnect(io: AppIOServer, socket: AppSocket): Promise<void> {
         const { userId } = socket.data.session;
         // Only an old connection timing out: they are here on a newer one.
-        const current = await socketIdFor(userId);
+        const current = socketIdFor(userId);
         if (current && current !== socket.id) return;
         await this.clearOutgoing(io, userId, 'offline');
     }
@@ -291,7 +284,7 @@ class FriendChallengeHub {
         this.dispose(challenge);
         for (const userId of [challenge.fromUserId, challenge.toUserId]) {
             if (FILLER_ID.test(userId)) continue;
-            const sid = await socketIdFor(userId);
+            const sid = socketIdFor(userId);
             if (sid) io.to(sid).emit('friend_challenge_cancelled', { reason: 'expired' });
         }
     }
@@ -303,7 +296,7 @@ class FriendChallengeHub {
         if (challenge) {
             this.dispose(challenge);
             if (!FILLER_ID.test(challenge.toUserId)) {
-                const toSocketId = await socketIdFor(challenge.toUserId);
+                const toSocketId = socketIdFor(challenge.toUserId);
                 if (toSocketId) io.to(toSocketId).emit('friend_challenge_cancelled', { reason });
             }
         }

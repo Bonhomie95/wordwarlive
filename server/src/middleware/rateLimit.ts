@@ -1,6 +1,6 @@
 // HTTP rate limiters. These protect the REST surface from brute-force and
 // spam. Real-time gameplay is rate-limited separately in the socket layer
-// (guess submissions via Redis), so these only cover the Express routes.
+// (guess submissions), so these only cover the Express routes.
 //
 // Limits are per-IP. Behind a proxy/load balancer you MUST set
 // `app.set('trust proxy', …)` so req.ip is the real client, not the proxy —

@@ -10,7 +10,6 @@ import { env } from '../src/config/env.ts';
 import { createUser, deleteAccount } from '../src/services/userService.ts';
 import { signSession } from '../src/auth/jwt.ts';
 import { connectMongo, closeMongo } from '../src/db/mongo.ts';
-import { redis } from '../src/db/redis.ts';
 assert.notEqual(env.NODE_ENV, 'production', 'Use a development database only');
 const count = Number(process.env.LOAD_PLAYERS || 20);
 assert.ok(Number.isInteger(count) && count >= 1 && count <= 100, 'LOAD_PLAYERS must be 1–100');
@@ -78,5 +77,5 @@ try {
         await stopped; clearTimeout(timer);
     }
     for (const user of users) await deleteAccount(user.id);
-    await closeMongo(); await redis.quit();
+    await closeMongo();
 }

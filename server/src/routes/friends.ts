@@ -10,7 +10,7 @@
 
 import { Router } from 'express';
 import { requireAuth } from '../auth/middleware.js';
-import { onlineMap } from '../socket/presence.js';
+import { socketIdFor } from '../socket/presence.js';
 import {
     createFriendInviteCode,
     createPrivateMatchCode,
@@ -36,11 +36,9 @@ friendsRouter.post('/friends/redeem', requireAuth, async (req, res) => {
 
 friendsRouter.get('/friends', requireAuth, async (req, res) => {
     const friends = await listFriends(req.session!.userId);
-    // listFriends returns isOnline:false as a placeholder — fill it in from
-    // the shared (Redis-backed) presence map in a single round trip.
-    const presence = await onlineMap(friends.map((f) => f.userId));
+    // listFriends returns isOnline:false as a placeholder.
     res.json({
-        friends: friends.map((f) => ({ ...f, isOnline: presence[f.userId] ?? false })),
+        friends: friends.map((f) => ({ ...f, isOnline: socketIdFor(f.userId) !== null })),
     });
 });
 

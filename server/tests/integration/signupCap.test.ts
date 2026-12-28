@@ -10,9 +10,6 @@ describe.skipIf(!hasDb)('new-account cap per IP', () => {
     let origin: string;
     const ids: string[] = [];
     beforeAll(async () => {
-        const { redis } = await import('../../src/db/redis.js');
-        const keys = await redis.keys('signups:*');
-        if (keys.length) await redis.del(...keys);
         const app = express();
         app.use(express.json());
         app.use('/api/auth', (await import('../../src/routes/auth.js')).authRouter);
@@ -24,9 +21,6 @@ describe.skipIf(!hasDb)('new-account cap per IP', () => {
         if (server) await new Promise<void>((resolve) => server.close(() => resolve()));
         const { deleteAccount } = await import('../../src/services/userService.js');
         for (const id of ids) await deleteAccount(id);
-        const { redis } = await import('../../src/db/redis.js');
-        const keys = await redis.keys('signups:*');
-        if (keys.length) await redis.del(...keys);
     });
     const guest = (deviceId: string) =>
         fetch(`${origin}/anonymous`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ deviceId }) });

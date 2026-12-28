@@ -7,7 +7,6 @@ import { io } from '../../mobile/node_modules/socket.io-client/build/esm/index.j
 import { createUser, deleteAccount } from '../src/services/userService.ts';
 import { signSession } from '../src/auth/jwt.ts';
 import { col, connectMongo, closeMongo } from '../src/db/mongo.ts';
-import { redis } from '../src/db/redis.ts';
 import { env } from '../src/config/env.ts';
 assert.notEqual(env.NODE_ENV, 'production');
 const reservation = createServer();
@@ -157,5 +156,4 @@ try {
     await col('match_checkpoints').deleteMany({ node_id: node });
     for (const u of users) await deleteAccount(u.id);
     await closeMongo();
-    redis.disconnect();
 }

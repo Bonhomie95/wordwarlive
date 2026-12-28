@@ -1,5 +1,5 @@
 import { productEventsRouter } from './routes/productEvents.js';
-// Server entry point. Wires up Express + Socket.io + Postgres + Redis.
+// Server entry point. Wires up Express + Socket.io + MongoDB.
 //
 //   GET  /healthz                  — process liveness probe
 //   *    /api/auth/*                — authentication endpoints
@@ -18,7 +18,6 @@ import { logger } from './utils/logger.js';
 import { loadWordBank } from './game/words.js';
 import { db, connectMongo, closeMongo } from './db/mongo.js';
 import { seed } from './db/seed.js';
-import { redis } from './db/redis.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import { apiLimiter, authLimiter } from './middleware/rateLimit.js';
 import { requestLogger } from './middleware/requestLogger.js';
@@ -52,6 +51,7 @@ import { updateRequired } from './utils/appVersion.js';
 import { createSocketServer } from './socket/server.js';
 import { matchRegistry } from './socket/matchHandler.js';
 import { matchmakingHub } from './socket/matchmaking.js';
+import { onlineCount } from './socket/presence.js';
 import { setShuttingDown } from './socket/drain.js';
 
 async function main() {
@@ -107,26 +107,20 @@ async function main() {
         res.json({ ok: true, env: env.NODE_ENV });
     });
 
-    // Readiness — can we actually serve traffic? Checks MongoDB + Redis.
+    // Readiness — can we actually serve traffic? Checks MongoDB.
     // Orchestrators should gate traffic on this, not /healthz.
     app.get('/readyz', async (_req, res) => {
-        const checks = { db: false, redis: false };
+        const checks = { db: false };
         try {
             await db.command({ ping: 1 });
             checks.db = true;
         } catch (err) {
             logger.warn({ err }, 'Readiness: MongoDB check failed');
         }
-        try {
-            await redis.ping();
-            checks.redis = true;
-        } catch (err) {
-            logger.warn({ err }, 'Readiness: Redis check failed');
-        }
         // Not ready until match ownership is acquired and checkpoints are
         // reloaded (the port opens before that during rolling deploys).
         const recovered = matchRegistry.isRecovered();
-        const ok = checks.db && checks.redis && recovered;
+        const ok = checks.db && recovered;
         res.status(ok ? 200 : 503).json({ ok, checks: { ...checks, recovered } });
     });
 
@@ -177,19 +171,13 @@ async function main() {
                 return res.status(401).json({ error: 'unauthorized' });
             }
         }
-        let onlineCount = 0;
-        try {
-            onlineCount = await redis.hlen('presence:u2s');
-        } catch {
-            // metrics are best-effort
-        }
         res.json({
             nodeId: env.nodeId,
             uptimeSeconds: Math.round(process.uptime()),
             activeMatches: matchRegistry.activeMatchCount(),
             // This node's own ranked queue (queues are per-node).
             queueDepth: matchmakingHub.queue.size,
-            onlineUsers: onlineCount,
+            onlineUsers: onlineCount(),
             memory: process.memoryUsage(),
         });
     });
@@ -267,7 +255,7 @@ async function main() {
         try {
             await new Promise<void>((resolve) => io.close(() => resolve()));
             await matchRegistry.releaseOwnership();
-            await Promise.allSettled([closeMongo(), redis.quit()]);
+            await closeMongo();
         } catch (err) {
             logger.error({ err }, 'Error draining connections on shutdown');
         }

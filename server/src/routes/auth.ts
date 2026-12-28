@@ -17,7 +17,7 @@ import {
 import { requireAuth } from '../auth/middleware.js';
 import { containsProfanity } from '../moderation/blocklist.js';
 import { col } from '../db/mongo.js';
-import { redis } from '../db/redis.js';
+import { hit } from '../utils/hits.js';
 import { hashPassword, verifyPassword } from '../auth/password.js';
 import { signSession } from '../auth/jwt.js';
 import { verifyGoogleIdToken } from '../auth/google.js';
@@ -65,15 +65,8 @@ async function uniqueUsername(base: string): Promise<string> {
 // count; Google/Apple need a real identity). Generous because carrier NAT
 // shares one IP across many phones; add device attestation if farms appear.
 const NEW_ACCOUNTS_PER_IP_HOUR = 30;
-async function newAccountAllowed(ip: string | undefined): Promise<boolean> {
-    const key = `signups:${ip ?? 'unknown'}:${Math.floor(Date.now() / 3_600_000)}`;
-    try {
-        const n = await redis.incr(key);
-        if (n === 1) await redis.expire(key, 3_700);
-        return n <= NEW_ACCOUNTS_PER_IP_HOUR;
-    } catch {
-        return true; // a Redis hiccup must not block sign-up
-    }
+function newAccountAllowed(ip: string | undefined): boolean {
+    return hit(`signups:${ip ?? 'unknown'}`, 3_600_000) <= NEW_ACCOUNTS_PER_IP_HOUR;
 }
 const TOO_MANY_ACCOUNTS = { error: 'Too many new accounts from this network. Please try again later.' };
 
@@ -96,7 +89,7 @@ authRouter.post('/anonymous', async (req, res) => {
 
     let user = await findUserByProviderSubject('anonymous', deviceId);
     if (!user) {
-        if (!(await newAccountAllowed(req.ip))) return res.status(429).json(TOO_MANY_ACCOUNTS);
+        if (!newAccountAllowed(req.ip)) return res.status(429).json(TOO_MANY_ACCOUNTS);
         const username = await uniqueUsername(desiredUsername ?? `player_${deviceId.slice(0, 6)}`);
         if (!isValidUsername(username)) {
             return res.status(400).json({ error: 'Could not derive a valid username' });
@@ -144,7 +137,7 @@ authRouter.post('/email/register', async (req, res) => {
     if (await findUserIdByUsername(username)) {
         return res.status(409).json({ error: 'Username taken' });
     }
-    if (!(await newAccountAllowed(req.ip))) return res.status(429).json(TOO_MANY_ACCOUNTS);
+    if (!newAccountAllowed(req.ip)) return res.status(429).json(TOO_MANY_ACCOUNTS);
 
     const user = await createUser({
         username,

@@ -1,12 +1,12 @@
 import { col, inTransactionScope, registerIndexes } from '../db/mongo.js';
 // Per-match runtime state. The server owns the target word and the clock;
 // clients see only their own letters and the opponent's tile colors. Guesses
-// are rate-limited via Redis so a malicious client can't hammer the engine.
+// are rate-limited so a malicious client can't hammer the engine.
 
 import { randomUUID } from 'node:crypto';
-import { redis } from '../db/redis.js';
 import { env } from '../config/env.js';
 import { logger } from '../utils/logger.js';
+import { hit } from '../utils/hits.js';
 import {
     scoreGuess,
     validateGuess,
@@ -325,12 +325,9 @@ export class MatchRegistry {
     private async createMatch(io: AppIOServer, args: StartArgs): Promise<void> {
         // Co-location guard. The live match runtime is node-local, so BOTH
         // human sockets must be connected to THIS instance. `io.sockets.sockets`
-        // only contains sockets on the local node (the Redis adapter routes
-        // emits cross-node, but inbound events land on whichever node holds the
-        // socket). Ranked matchmaking guarantees this by construction (per-node
-        // queue); friend challenges / private joins can span nodes, so we check
-        // and refuse rather than start a match whose guesses would silently
-        // fail on the other node. See README "Scaling & sticky routing".
+        // only contains sockets on the local node. Ranked matchmaking
+        // guarantees this by construction (per-node queue); we check rather
+        // than start a match whose guesses would silently fail.
         const p1Local = io.sockets.sockets.has(args.p1SocketId);
         const p2Local =
             args.p2IsBot ||
@@ -607,11 +604,7 @@ export class MatchRegistry {
         const valError = validateGuess(guess, target.length, isValidWord);
         if (valError) return { ok: false, error: valError.message, errorCode: valError.code };
 
-        // Rate limit via Redis. SET NX PX with the duration we want between
-        // guesses for this user. If the key exists, it's too soon.
-        const rlKey = `rl:guess:${userId}`;
-        const ok = await redis.set(rlKey, '1', 'PX', env.GUESS_RATE_LIMIT_MS, 'NX');
-        if (ok !== 'OK') return { ok: false, error: 'Slow down', errorCode: 'RATE_LIMITED' };
+        if (hit(`guess:${match.id}:${userId}`, env.GUESS_RATE_LIMIT_MS) > 1) return { ok: false, error: 'Slow down', errorCode: 'RATE_LIMITED' };
 
         const result = scoreGuess(guess, target);
         list.push(result);

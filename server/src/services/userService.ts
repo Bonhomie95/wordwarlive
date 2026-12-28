@@ -1,4 +1,4 @@
-import { redis } from '../db/redis.js';
+import { EventEmitter } from 'node:events';
 import { logger } from '../utils/logger.js';
 import { col, newId, registerIndexes } from '../db/mongo.js';
 import { TIER_BANDS } from '../game/ranks.js';
@@ -302,6 +302,9 @@ export async function getSessionState(
     return u ? { tokenVersion: u.token_version, banned: u.banned === true } : null;
 }
 
+/** 'revoked': this player's sessions just ended. The socket server then drops their live connections. */
+export const sessions = new EventEmitter<{ revoked: [userId: string] }>();
+
 /** Invalidate all outstanding sessions for a user by bumping their token
  *  version. Returns the new version. */
 export async function bumpTokenVersion(userId: string): Promise<number> {
@@ -310,7 +313,7 @@ export async function bumpTokenVersion(userId: string): Promise<number> {
         { $inc: { token_version: 1 }, $set: { updated_at: new Date() } },
         { returnDocument: 'after', projection: { _id: 0, token_version: 1 } }
     );
-    await redis.publish('wordwar:session-revoked', userId).catch((err) => logger.error({ err, userId }, 'Session revocation broadcast failed'));
+    sessions.emit('revoked', userId);
     // Every device is signed out now; the caller re-registers with its new token.
     await removeUserPushTokens(userId).catch((err) => logger.error({ err, userId }, 'Push token cleanup failed'));
     return u?.token_version ?? 0;
@@ -437,5 +440,5 @@ export async function deleteAccount(userId: string): Promise<void> {
         await col(name).deleteMany({ $or: fields.map((f) => ({ [f]: userId })) });
     }
     await users().deleteOne({ id: userId });
-    await redis.publish('wordwar:session-revoked', userId).catch((err) => logger.error({ err, userId }, 'Session revocation broadcast failed'));
+    sessions.emit('revoked', userId);
 }

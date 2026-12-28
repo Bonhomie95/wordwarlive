@@ -8,7 +8,7 @@
 
 import type { Document, Filter } from 'mongodb';
 import { col, newId, registerIndexes, todayStr } from '../db/mongo.js';
-import { redis } from '../db/redis.js';
+import { onlineCount } from '../socket/presence.js';
 import { bumpTokenVersion, deleteAccount } from './userService.js';
 import { grantCoins } from './coinsService.js';
 import { tierFromPoints } from '../game/ranks.js';
@@ -123,15 +123,8 @@ export async function getOverview(): Promise<Record<string, unknown>> {
         ),
     ]);
 
-    let online = 0;
-    try {
-        online = await redis.hlen('presence:u2s');
-    } catch {
-        /* best effort */
-    }
-
     return {
-        players: { total: total_players, bots, banned, admins, premium, newToday: new_today, new7d: new_7d, dau, wau, onlineNow: online },
+        players: { total: total_players, bots, banned, admins, premium, newToday: new_today, new7d: new_7d, dau, wau, onlineNow: onlineCount() },
         matches: { total: mTotal, today: mToday, last7d: mD7 },
         economy: { totalCoins: coinAgg?.total ?? 0, iapTransactions: txns },
         moderation: { openReports },
