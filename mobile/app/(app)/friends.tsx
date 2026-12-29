@@ -16,7 +16,6 @@ import { useCallback, useState } from 'react';
 import {
     ActivityIndicator,
     KeyboardAvoidingView,
-    Modal,
     Platform,
     ScrollView,
     Share,
@@ -25,6 +24,7 @@ import {
     TextInput,
     View,
 } from 'react-native';
+import { Modal } from '../../src/components/ui/Modal';
 import { Pressable } from '../../src/components/ui/Pressable';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';

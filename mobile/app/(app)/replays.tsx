@@ -1,12 +1,12 @@
 import { useCallback, useState } from 'react';
 import {
     FlatList,
-    Modal,
     ScrollView,
     StyleSheet,
     Text,
     View,
 } from 'react-native';
+import { Modal } from '../../src/components/ui/Modal';
 import { Pressable } from '../../src/components/ui/Pressable';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';

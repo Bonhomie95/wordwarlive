@@ -351,6 +351,7 @@ export async function showInterstitial(): Promise<boolean> {
 
 /** A full-screen ad (rewarded or interstitial) is on screen right now. */
 let presenting = false;
+export const adOnScreen = (): boolean => presenting;
 
 function log(msg: string): void {
     const pad = Platform.OS === 'ios' && Platform.isPad ? '-pad' : '';

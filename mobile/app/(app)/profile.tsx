@@ -5,12 +5,12 @@ import { useCallback, useState } from 'react';
 import { useFocusEffect, useRouter } from 'expo-router';
 import {
     FlatList,
-    Modal,
     StyleSheet,
     Text,
     TextInput,
     View,
 } from 'react-native';
+import { Modal } from '../../src/components/ui/Modal';
 import { Pressable } from '../../src/components/ui/Pressable';
 import { Ionicons } from '@expo/vector-icons';
 import { Button } from '../../src/components/ui/Button';

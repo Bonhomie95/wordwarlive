@@ -6,7 +6,8 @@
 // first, and the coins burst and count up once the server has paid them.
 
 import React, { useEffect, useMemo, useState } from 'react';
-import { Modal, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
+import { Modal } from './Modal';
 import { Ionicons } from '@expo/vector-icons';
 import Animated, {
     Easing,

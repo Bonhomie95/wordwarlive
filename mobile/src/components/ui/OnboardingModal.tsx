@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { Modal, ScrollView, Text, View } from 'react-native';
+import { ScrollView, Text, View } from 'react-native';
+import { Modal } from './Modal';
 import { colors } from '../../theme/colors';
 import { Button } from './Button';
 import { Tile } from '../game/Tile';

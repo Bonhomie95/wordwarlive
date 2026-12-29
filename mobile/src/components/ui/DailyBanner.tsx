@@ -10,7 +10,10 @@ import { Ionicons } from '@expo/vector-icons';
 import { usePathname, useRouter } from 'expo-router';
 import Animated, { FadeInUp, FadeOutUp } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { launchFinished } from './LaunchScreen';
+import { popupOpen } from './Modal';
 import { Pressable } from './Pressable';
+import { adOnScreen } from '../../ads';
 import { DAILY_LINES, utcDay } from '../../lib/reminderPlan';
 import { remindersEnabled } from '../../lib/reminders';
 import { track } from '../../observability';
@@ -46,15 +49,19 @@ function Nudge({ from }: { from: number }) {
     useEffect(() => {
         let live = true;
         let timer: ReturnType<typeof setTimeout>;
-        Promise.all([remindersEnabled(), AsyncStorage.getItem(NEXT_KEY)])
+        function show() {
+            // Nobody would see it now (a prize pop-up, a video ad): try again shortly.
+            if (AppState.currentState !== 'active' || popupOpen() || adOnScreen()) {
+                timer = setTimeout(show, 2_000);
+                return;
+            }
+            AsyncStorage.setItem(NEXT_KEY, String(Date.now() + between(2, 5) * HOUR)).catch(() => {});
+            setLine(DAILY_LINES[Math.floor(Math.random() * DAILY_LINES.length)]!);
+            timer = setTimeout(() => setLine(null), SHOW_MS);
+        }
+        Promise.all([remindersEnabled(), AsyncStorage.getItem(NEXT_KEY), launchFinished])
             .then(([on, nextAt]) => {
-                if (!live || !on || Number(nextAt ?? 0) > Date.now()) return;
-                timer = setTimeout(() => {
-                    if (AppState.currentState !== 'active') return;
-                    AsyncStorage.setItem(NEXT_KEY, String(Date.now() + between(2, 5) * HOUR)).catch(() => {});
-                    setLine(DAILY_LINES[Math.floor(Math.random() * DAILY_LINES.length)]!);
-                    timer = setTimeout(() => setLine(null), SHOW_MS);
-                }, between(from, 10_000));
+                if (live && on && Number(nextAt ?? 0) <= Date.now()) timer = setTimeout(show, between(from, 10_000));
             })
             .catch(() => {});
         return () => {

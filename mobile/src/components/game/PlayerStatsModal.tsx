@@ -6,7 +6,8 @@
 // owns the open/close state.
 
 import React from 'react';
-import { Modal, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
+import { Modal } from '../ui/Modal';
 import { Pressable } from '../ui/Pressable';
 import { Ionicons } from '@expo/vector-icons';
 import { makeThemedStyles, colors } from '../../theme/colors';

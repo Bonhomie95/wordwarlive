@@ -4,7 +4,8 @@
 // - OutgoingChallengePill: while your own challenge waits for an answer.
 
 import React, { useEffect, useState } from 'react';
-import { KeyboardAvoidingView, Modal, Platform, StyleSheet, Text, TextInput, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Modal } from './Modal';
 import Animated, {
     Easing,
     cancelAnimation,

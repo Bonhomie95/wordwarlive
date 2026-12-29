@@ -11,7 +11,8 @@
 // Alerts raised while one is open are queued.
 
 import React, { useEffect, useState } from 'react';
-import { Animated, Easing, Modal, StyleSheet, Text, View } from 'react-native';
+import { Animated, Easing, StyleSheet, Text, View } from 'react-native';
+import { Modal } from './Modal';
 import { Pressable } from './Pressable';
 import { Ionicons } from '@expo/vector-icons';
 import { create } from 'zustand';
