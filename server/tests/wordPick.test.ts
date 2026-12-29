@@ -12,15 +12,19 @@ vi.mock('../src/db/mongo.js', () => ({
 const { loadWordBank, pickRandomWord, rankAwareLength } = await import('../src/game/words.js');
 
 /** Every length a rank can get, by trying the whole range of the dice. */
-const lengths = (rank: number, dice: number[]) =>
+const lengths = (rank: number, dice: number[], shortDue = false) =>
     [...new Set(dice.flatMap((first) => [0, 0.34, 0.5, 0.67, 0.99].map((second) => {
         const rolls = [first, second];
-        return rankAwareLength(rank, () => rolls.shift()!);
+        return rankAwareLength(rank, shortDue, () => rolls.shift()!);
     })))].sort((a, b) => a - b);
 
 describe('picking a word', () => {
     it('gives every rank a short word in one game out of four', () => {
         for (const rank of [900, 1250, 1600, 2000, 2500]) expect(lengths(rank, [0, 0.24])).toEqual([4, 5]);
+    });
+
+    it('gives every rank a short word when one is due, whatever the dice say', () => {
+        for (const rank of [900, 1250, 1600, 2000, 2500]) expect(lengths(rank, [0.25, 0.99], true)).toEqual([4, 5]);
     });
 
     it('otherwise follows the rank', () => {

@@ -22,7 +22,7 @@ import {
     applyMatchResult,
 } from '../services/userService.js';
 import { computeRankDelta } from '../game/ranks.js';
-import { persistMatch, recentWords } from '../services/matchService.js';
+import { persistMatch, recentWords, shortWordDue } from '../services/matchService.js';
 import { awardMatchXp } from '../services/battlePassService.js';
 import { grantCoins, matchCoins } from '../services/coinsService.js';
 import { advanceStreakOnMatchComplete } from '../services/streakService.js';
@@ -360,11 +360,13 @@ export class MatchRegistry {
 
         let { p1Word, p2Word } = args;
         if (!p1Word || !p2Word) {
+            const humans = [args.p1IsBot ? [] : p1.id, args.p2IsBot ? [] : p2.id].flat();
             p1Word = p2Word =
                 args.explicitWord ??
                 pickRandomWord(
-                    args.wordLength ?? rankAwareLength(Math.max(p1.rank_points, p2.rank_points)),
-                    await recentWords([p1.id, p2.id])
+                    args.wordLength ??
+                        rankAwareLength(Math.max(p1.rank_points, p2.rank_points), await shortWordDue(humans)),
+                    await recentWords(humans)
                 );
         }
         if (p1Word.length !== p2Word.length) {

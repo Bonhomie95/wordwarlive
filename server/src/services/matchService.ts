@@ -3,6 +3,7 @@
 
 import { col, newId, registerIndexes } from '../db/mongo.js';
 import type { GuessResult, MatchOutcome } from '../game/engine.js';
+import { SHORT_WORD_MAX } from '../game/words.js';
 import { logger } from '../utils/logger.js';
 
 registerIndexes('matches', [
@@ -127,6 +128,14 @@ export async function recentWords(userIds: string[]): Promise<Set<string>> {
         logger.warn({ err }, 'Recent words not read; a word may repeat');
         return new Set();
     }
+}
+
+/** Whether one of these players had no short word in their last two matches,
+ *  so the next one must be short. Also when that can't be read: any word will
+ *  do, and a match always starts. Leave computer players out (no history). */
+export async function shortWordDue(userIds: string[]): Promise<boolean> {
+    const last = await Promise.all(userIds.map((id) => recentMatchDocs(id, 2).catch(() => [])));
+    return last.some((matches) => matches.every((m) => m.word.length > SHORT_WORD_MAX));
 }
 
 export async function listRecentMatches(

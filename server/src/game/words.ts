@@ -125,8 +125,12 @@ export function pickRandomWord(length: number, exclude?: ReadonlySet<string>): s
     return arr[Math.floor(Math.random() * arr.length)]!;
 }
 
+/** The longest word that counts as short. */
+export const SHORT_WORD_MAX = 5;
+
 /** One game in four has a short word at any rank, so 4- and 5-letter words
- *  keep coming up for players who have climbed past them. */
+ *  keep coming up for players who have climbed past them. Chance alone can
+ *  still skip many games, so shortWordDue() makes every third one certain. */
 const SHORT_WORD_SHARE = 0.25;
 
 /**
@@ -137,9 +141,9 @@ const SHORT_WORD_SHARE = 0.25;
  *   - 9-10 letter words give more letter info per guess but are slower
  *     to type and require more strategic thinking.
  */
-export function rankAwareLength(rankPoints: number, random: () => number = Math.random): number {
+export function rankAwareLength(rankPoints: number, shortDue: boolean, random: () => number = Math.random): number {
     let lengths: number[];
-    if (random() < SHORT_WORD_SHARE || rankPoints < 1100) lengths = [4, 5];
+    if (shortDue || random() < SHORT_WORD_SHARE || rankPoints < 1100) lengths = [4, 5];
     else if (rankPoints < 1300) lengths = [5, 6];
     else if (rankPoints < 1500) lengths = [5, 6, 7];
     else if (rankPoints < 1700) lengths = [6, 7, 8];
