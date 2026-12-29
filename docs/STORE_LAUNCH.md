@@ -146,14 +146,28 @@ Identifiers:
   - ✅ **iOS 1.0.7 build 33 live** (32 + iOS keyboard fix for the
     Mystery word fields; released automatically on approval). What's New
     covers 1.0.6 + 1.0.7 in all 78 listings.
-- 2026-12-29 **1.0.15 (Daily Challenge reminders): on main, not submitted yet;
-  waits for the owner's OK to publish.** Next numbers: iOS build 45, Android
-  versionCode 39.
+- ⏳ 2026-12-29 **1.0.15 (Daily Challenge reminders): submitted to both
+  stores**, on the owner's OK. Built from a9097eb (CI green); What's New in
+  all 78 listings (ad1e6e6).
+  - iOS: build 45 (`wordwar-builds/1.0.15/wordwar-1.0.15-45.ipa`, sha256
+    7f2d9627…e9d9, EAS submission 4729b750) on version 8ff18307,
+    reviewSubmission 0ac4cb70: Waiting for Review since 14:48Z. It goes live
+    by itself on approval. The review notes no longer name Redis, describe
+    the reminders, and say that the screen recording is attached to 1.0.2
+    (later versions never carried it).
+  - Android: versionCode 39 (`wordwar-1.0.15-39.aab`, sha256
+    e8385a02…60b5) on the production track with 80 release notes, read back
+    through the API. After Google approves, press **Publish** in Play Console
+    (managed publishing). The release was started on the emulator first: it
+    opens on the welcome screen, also after being closed.
   - App (76fa4a2): a banner that slides in at random on Home, Profile, Ranks
     and the match result, and one phone alert a day at a random time (12:00
     to 22:00 local); both stop once that day's word is solved and follow
-    Settings > Reminders. Tapping either opens the Daily Challenge. Also
-    f86f00b: the app asks for an opponent again after every reconnect.
+    Settings > Reminders. Tapping either opens the Daily Challenge. The
+    banner waits for pop-ups, video ads and the intro (f590684). Also
+    f86f00b: the app asks for an opponent again after every reconnect; tried
+    in the iPhone simulator with the network cut for 3 s and 10 s and with
+    the server restarted, Classic and Mystery: the search went on each time.
   - Checked on the iPhone simulator and the Android emulator against a local
     server: the banner's buttons, solved / new player / switch off / Shop /
     search / match (no banner), the alert with the app open (silent), in the
