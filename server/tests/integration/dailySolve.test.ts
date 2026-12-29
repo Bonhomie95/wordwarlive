@@ -2,8 +2,11 @@
 // when the day closes) and a day can be solved once. Self-skips without
 // MONGODB_URL. Uses today's real challenge word (read straight from the
 // collection) so nothing about the shared challenge is modified.
+// /me says when today's is solved, which is what stops the app's reminders.
 
-import { describe, it, expect, afterAll } from 'vitest';
+import type { AddressInfo } from 'node:net';
+import express from 'express';
+import { describe, it, expect, afterAll, onTestFinished } from 'vitest';
 import { hasDb, mongo, useDb } from './db.js';
 
 describe.skipIf(!hasDb)('daily solve (integration)', () => {
@@ -21,7 +24,7 @@ describe.skipIf(!hasDb)('daily solve (integration)', () => {
         const { col } = await mongo();
         const { createUser } = await import('../../src/services/userService.js');
         const { getCoinBalance } = await import('../../src/services/coinsService.js');
-        const { getOrCreateTodaysChallenge, submitGuess, getMyAttempt } =
+        const { ensureAttemptStarted, getOrCreateTodaysChallenge, submitGuess, getMyAttempt } =
             await import('../../src/services/dailyChallengeService.js');
         const { loadWordBank } = await import('../../src/game/words.js');
         await loadWordBank();
@@ -33,12 +36,25 @@ describe.skipIf(!hasDb)('daily solve (integration)', () => {
         });
         userId = u.id;
 
+        const { usersRouter } = await import('../../src/routes/users.js');
+        const { signSession } = await import('../../src/auth/jwt.js');
+        const server = express().use(usersRouter).listen(0);
+        onTestFinished(() => { server.close(); });
+        const headers = { authorization: `Bearer ${signSession({ userId: u.id, username: u.username, provider: 'anonymous', tokenVersion: 0 })}` };
+        const solvedOn = async () => {
+            const res = await fetch(`http://127.0.0.1:${(server.address() as AddressInfo).port}/me`, { headers });
+            return ((await res.json()) as { dailySolvedOn: string | null }).dailySolvedOn;
+        };
+
         const { challengeDate } = await getOrCreateTodaysChallenge();
         const row = await col<{ word: string }>('daily_challenges').findOne({ challenge_date: challengeDate });
         const word = row!.word;
 
         const before = await getCoinBalance(u.id);
+        await ensureAttemptStarted(u.id);
+        expect(await solvedOn()).toBeNull(); // opened, not solved
         const r = await submitGuess(u.id, word);
+        expect(await solvedOn()).toBe(challengeDate);
         expect(r.ok).toBe(true);
         if (!r.ok) return;
         expect(r.solved).toBe(true);

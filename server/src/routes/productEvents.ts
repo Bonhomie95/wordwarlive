@@ -26,6 +26,8 @@ const schema = z.object({
         'share_tap',
         'review_prompt',
         'notify_prompt',
+        // 1.0.15: Daily Challenge opened from the in-app banner or a phone alert.
+        'daily_reminder',
     ]),
     offer: z.string().max(100).default(''),
 });

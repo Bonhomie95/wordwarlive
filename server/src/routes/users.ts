@@ -14,6 +14,7 @@ import { containsProfanity } from '../moderation/blocklist.js';
 import { COIN_AD_DAILY_LIMIT } from '../services/adsService.js';
 import { STREAK_SHIELD_MAX } from '../services/boostsService.js';
 import { getCosmetic } from '../services/cosmeticsService.js';
+import { getMyAttempt } from '../services/dailyChallengeService.js';
 import { applyResetIfNeeded, getCurrentSeason, seasonView } from '../services/rankSeasonService.js';
 import { effectiveStreak, MILESTONES, nextMilestone, streakVideoBonus } from '../services/streakService.js';
 
@@ -35,6 +36,7 @@ async function shapeMe(u: NonNullable<Awaited<ReturnType<typeof findUserById>>>)
     const found = await Promise.all(equippedIds.map((id) => getCosmetic(id)));
     for (const cos of found) if (cos) renderDataById[cos.id] = cos.render_data;
     const streak = effectiveStreak(u.play_streak, u.last_play_date, u.streak_shields);
+    const daily = await getMyAttempt(u.id);
 
     return {
         id: u.id,
@@ -100,6 +102,8 @@ async function shapeMe(u: NonNullable<Awaited<ReturnType<typeof findUserById>>>)
             /** Extra coins the Daily Bonus video pays for this streak right now. */
             videoBonus: streakVideoBonus(streak),
         },
+        /** Today (UTC) once today's Daily Challenge is solved: the app stops reminding. */
+        dailySolvedOn: daily?.solved ? todayUtcDate() : null,
         /** The ranked season: its name and end, plus the one-time notice. */
         season: seasonView(await getCurrentSeason(), u),
     };
