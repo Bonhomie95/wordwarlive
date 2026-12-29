@@ -32,7 +32,6 @@ import { appAlert } from '../../src/components/ui/AppAlert';
 import { rewardToast } from '../../src/components/ui/RewardToast';
 import { waitForCredit } from '../../src/lib/rewardCredit';
 import { NotifyCard } from '../../src/components/ui/NotifyCard';
-import { rescheduleReminders } from '../../src/lib/reminders';
 import { RewardCelebration } from '../../src/components/ui/RewardCelebration';
 import { SeasonNotice, seasonDaysLeft } from '../../src/components/ui/SeasonNotice';
 import { launchFinished } from '../../src/components/ui/LaunchScreen';
@@ -77,15 +76,6 @@ export default function Home() {
         preloadRewarded('daily_bonus', userId);
     }, [userId, lastDailyAdAt, dailyLocallyClaimed]);
 
-    // Rebuild the local reminders (streak, weekly close, Daily Bonus, come
-    // back) from the latest profile every time home comes into view.
-    useFocusEffect(
-        useCallback(() => {
-            const me = useAuthStore.getState().user;
-            if (me && 'streak' in me) void rescheduleReminders(me as MeResponse);
-        }, [])
-    );
-
     // Keep one interstitial loaded in the background, so it's ready the moment
     // a game that's due one ends (no waiting, no skipped ad).
     const noAds = !!user && 'ads' in user && user.ads.removed;
@@ -106,15 +96,22 @@ export default function Home() {
         useCallback(() => {
             if (!token || resultsShowing.current) return;
             setNoPrizes(false); // a new check: the season notice waits for it again
+            // Gone from Home by then (a tapped reminder opens the Daily Challenge,
+            // which is timed): nothing pops up there, the next visit asks again.
+            let here = true;
             launchFinished
                 .then(() => rewardsApi.pending())
                 .then(({ rewards }) => {
+                    if (!here) return;
                     if (!rewards.length) return setNoPrizes(true);
                     if (resultsShowing.current) return;
                     resultsShowing.current = true;
                     setResults(rewards);
                 })
-                .catch(() => setNoPrizes(true));
+                .catch(() => here && setNoPrizes(true));
+            return () => {
+                here = false;
+            };
         }, [token])
     );
 

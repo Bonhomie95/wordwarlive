@@ -114,6 +114,8 @@ export interface MeResponse {
         /** Extra coins the Daily Bonus video pays for this streak right now. */
         videoBonus?: number;
     };
+    /** Today (YYYY-MM-DD UTC) once today's Daily Challenge is solved, else null. */
+    dailySolvedOn?: string | null;
     /** The ranked season, null between seasons (absent before 2026-12-22 servers). */
     season?: RankSeasonInfo | null;
 }

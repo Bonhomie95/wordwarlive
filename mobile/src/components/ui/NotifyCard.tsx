@@ -69,8 +69,8 @@ export const NotifyCard: React.FC<{ me: MeResponse }> = ({ me }) => {
                 </Text>
             </View>
             <Text style={styles.body} allowFontScaling={false}>
-                Get a heads-up when leaderboard results are in, when a friend challenges you, and before your
-                streak runs out.
+                Get a heads-up when leaderboard results are in, when a friend challenges you, when the Daily
+                Challenge is waiting, and before your streak runs out.
             </Text>
             <View style={styles.row}>
                 <Button label="Turn on" icon="notifications-outline" onPress={onEnable} style={styles.btn} />

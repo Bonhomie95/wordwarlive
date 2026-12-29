@@ -106,6 +106,7 @@ const styles = makeThemedStyles(() =>
         },
         head: {
             flexDirection: 'row',
+            flexWrap: 'wrap',
             alignItems: 'center',
             gap: 6,
             paddingHorizontal: spacing.md,

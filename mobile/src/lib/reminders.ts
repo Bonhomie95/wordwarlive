@@ -1,9 +1,10 @@
 // Local reminder notifications: scheduled on the phone, so they work on both
-// platforms without push keys. Rebuilt every time the app opens, so they
-// always match the player's current state, and capped so they never spam:
-//   · at most one reminder per local day, never 22:00–08:00 local
-//   · priority: streak about to end > weekly board closing > Daily Bonus
-//     ready > come back after 3 days away
+// platforms without push keys. Rebuilt whenever the profile is refreshed, so
+// they always match the player's current state, and capped so they never spam:
+//   · the Daily Challenge once a day until it is solved, at a random time
+//   · at most one other per local day, by priority: streak about to end >
+//     weekly board closing > Daily Bonus ready > come back after 3 days away
+//   · never 22:00–08:00 local, and silent while the app is open
 // Off with Settings → Reminders. Cleared on sign-out.
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -32,7 +33,11 @@ export async function setRemindersEnabled(on: boolean, me?: MeResponse | null): 
     else await cancelReminders();
 }
 
+/** The plan the phone holds now, so an unchanged one isn't scheduled again. */
+let scheduled = '';
+
 export async function cancelReminders(): Promise<void> {
+    scheduled = '';
     try {
         const all = await Notifications.getAllScheduledNotificationsAsync();
         await Promise.all(all.filter((n) => n.identifier.startsWith(ID_PREFIX)).map((n) => Notifications.cancelScheduledNotificationAsync(n.identifier)));
@@ -50,13 +55,17 @@ export async function rescheduleReminders(me: MeResponse): Promise<void> {
         if (Platform.OS === 'android') {
             await Notifications.setNotificationChannelAsync(CHANNEL, { name: 'Reminders', importance: Notifications.AndroidImportance.DEFAULT });
         }
-        await cancelReminders();
         const plan = planReminders(Date.now(), {
+            userId: me.id,
+            dailySolvedOn: me.dailySolvedOn,
             playStreak: me.streak.playStreak,
             lastPlayDate: me.streak.lastPlayDate,
             lastDailyAdAt: me.ads.lastDailyAdAt,
             next: me.streak.nextMilestone,
         });
+        const key = JSON.stringify(plan);
+        if (key === scheduled) return;
+        await cancelReminders();
         if (__DEV__) console.log('[reminders]', plan.map((r) => `${r.id}@${new Date(r.at).toString().slice(0, 21)}`).join(' | '));
         for (const r of plan) {
             await Notifications.scheduleNotificationAsync({
@@ -65,6 +74,7 @@ export async function rescheduleReminders(me: MeResponse): Promise<void> {
                 trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: r.at, channelId: CHANNEL },
             });
         }
+        scheduled = key;
     } catch {
         // best-effort: a reminder must never break the app
     }

@@ -272,7 +272,7 @@ export default function SettingsScreen() {
                 ) : null}
                 <ToggleRow
                     label="Reminders"
-                    description="At most one a day: your streak, the weekly leaderboard closing, your Daily Bonus, or a nudge after 3 days away."
+                    description="The Daily Challenge until you solve it, and at most one more a day: your streak, the weekly leaderboard closing, your Daily Bonus, or a nudge after 3 days away."
                     value={reminders}
                     onValueChange={onReminders}
                 />

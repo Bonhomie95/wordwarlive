@@ -41,6 +41,7 @@ const SERVER_EVENTS = [
     'shop_view', 'offer_view', 'purchase_attempt', 'purchase_completed',
     'tutorial_started', 'tutorial_completed', 'tutorial_skipped',
     'rank_ladder_view', 'stats_view', 'share_tap', 'review_prompt', 'notify_prompt',
+    'daily_reminder',
 ];
 
 /** Record a product analytics event. Always safe to call. */

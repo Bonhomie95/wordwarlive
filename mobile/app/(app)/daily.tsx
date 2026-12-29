@@ -209,6 +209,7 @@ export default function DailyChallengeScreen() {
             if (r.solved) {
                 notify(NotificationType.Success);
                 playSound('win');
+                refreshMe().catch(() => {}); // solved: today's reminders stop
             }
             // Reset input row.
             setBoard(new Array(meta.wordLength).fill(null));

@@ -12,6 +12,9 @@ export interface Reminder {
 }
 
 export interface ReminderState {
+    userId: string;
+    /** YYYY-MM-DD (UTC) once that day's Daily Challenge is solved, else null. */
+    dailySolvedOn?: string | null;
     playStreak: number;
     /** YYYY-MM-DD (UTC) of the last finished match, or null. */
     lastPlayDate: string | null;
@@ -21,7 +24,19 @@ export interface ReminderState {
     next?: { day: number; coins: number } | null;
 }
 
-const utcDay = (t: number) => new Date(t).toISOString().slice(0, 10);
+/** What a Daily Challenge reminder says, on the phone and in the app. */
+export const DAILY_LINES = [
+    { title: 'Daily Challenge', body: "Today's word is waiting. How few guesses do you need?" },
+    { title: "Solved today's word yet?", body: 'The Daily Challenge gets a new one at midnight UTC.' },
+    { title: 'The daily board is open', body: 'Fewest guesses wins. The top 100 win coins.' },
+    { title: 'Time for a quick word?', body: "No rival: the Daily Challenge is just you and today's word." },
+];
+
+/** Looks random, but is always the same for the same text (FNV-1a). */
+const hash = (text: string) =>
+    [...text].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261);
+
+export const utcDay = (t: number) => new Date(t).toISOString().slice(0, 10);
 const nextUtcMidnight = (t: number) => {
     const d = new Date(t);
     return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + 1);
@@ -104,6 +119,20 @@ export function planReminders(now: number, s: ReminderState): Reminder[] {
         if (taken.has(day)) continue;
         taken.add(day);
         plan.push(r);
+    }
+
+    // 5. The Daily Challenge, once a day for a week ahead until that day's is
+    //    solved: at a random time from 12:00 to 20:30, 2 h away from any other
+    //    reminder. Random per player and date, so a new plan keeps the time.
+    for (let i = 0; i < 7; i++) {
+        const noon = localAt(now, i, 12);
+        const n = hash(`${localDay(noon)}|${s.userId}`);
+        let at = noon + (n % 511) * 60_000;
+        const near = plan.find((r) => Math.abs(r.at - at) < 2 * HOUR);
+        if (near) at = near.at + (new Date(near.at).getHours() < 18 ? 2 : -2) * HOUR;
+        if (at < now + 10 * 60_000 || utcDay(at) === s.dailySolvedOn) continue;
+        const line = DAILY_LINES[n % DAILY_LINES.length]!;
+        plan.push({ id: `daily-${i}`, at, title: `🧩 ${line.title}`, body: line.body });
     }
     return plan;
 }

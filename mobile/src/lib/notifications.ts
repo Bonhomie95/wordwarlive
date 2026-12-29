@@ -20,14 +20,13 @@ let currentToken: string | null = null;
  *  launch never registered (offline, or still in flight). */
 const TOKEN_KEY = 'wordwar.pushToken';
 
-// Foreground presentation: show the banner even while the app is open.
+// Foreground presentation: show the banner even while the app is open, except
+// our own reminders, which only call the player back (and could land mid-match).
 Notifications.setNotificationHandler({
-    handleNotification: async () => ({
-        shouldShowBanner: true,
-        shouldShowList: true,
-        shouldPlaySound: true,
-        shouldSetBadge: false,
-    }),
+    handleNotification: async (n) => {
+        const show = n.request.content.data?.type !== 'reminder';
+        return { shouldShowBanner: show, shouldShowList: show, shouldPlaySound: show, shouldSetBadge: false };
+    },
 });
 
 function canUsePush(): boolean {
@@ -90,15 +89,18 @@ export async function unregisterPush(): Promise<void> {
     await pushApi.unregister(token).catch(() => {});
 }
 
-/** Wire tap-handling: when the user taps a friend-challenge push, hand the
- *  challenge id to the provided callback so the app can surface the prompt.
+/** Wire tap-handling: hands the tapped notification's data to the callback.
  *  Returns an unsubscribe function. */
 export function onNotificationResponse(
     handler: (data: Record<string, unknown>) => void
 ): () => void {
-    const sub = Notifications.addNotificationResponseReceivedListener((resp) => {
-        const data = resp.notification.request.content.data ?? {};
-        handler(data as Record<string, unknown>);
-    });
+    const handle = (resp: Notifications.NotificationResponse) => {
+        Notifications.clearLastNotificationResponse();
+        handler((resp.notification.request.content.data ?? {}) as Record<string, unknown>);
+    };
+    // A tap that opened the closed app came in before anything was listening.
+    const opened = Notifications.getLastNotificationResponse();
+    if (opened) handle(opened);
+    const sub = Notifications.addNotificationResponseReceivedListener(handle);
     return () => sub.remove();
 }

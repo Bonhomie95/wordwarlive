@@ -2,13 +2,14 @@
 // post-game screen sit OUTSIDE the tabs (they're full-screen stacks) so
 // the tab bar doesn't hide while the player is queued or playing.
 //
-// Two invisible helpers are mounted here so they're always alive:
+// Three helpers are mounted here so they're always alive:
 //   - MatchAutoRouter   - sends the player to the match screen the moment
 //                         a match is found, from ANY tab. This is what
 //                         makes friend challenges drop you straight into
 //                         the VS splash, exactly like ranked matchmaking.
 //   - ChallengeListener - shows the incoming friend-challenge prompt and
 //                         any challenge-result notice, from any tab.
+//   - DailyBanner       - now and then, a nudge to play the Daily Challenge.
 
 import { useEffect, useRef } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -18,6 +19,7 @@ import { tapFeedback } from '../../src/components/ui/Pressable';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { BannerAdView } from '../../src/components/ui/BannerAdView';
+import { DailyBanner } from '../../src/components/ui/DailyBanner';
 import { useGameStore } from '../../src/store/gameStore';
 import { useAuthStore } from '../../src/store/authStore';
 import { colors, makeThemedStyles, useThemeStore } from '../../src/theme/colors';
@@ -180,6 +182,7 @@ export default function AppTabsLayout() {
             </View>
             {/* Banner sits between content and tab bar. Hidden when ads_removed. */}
             <BannerAdView />
+            <DailyBanner />
         </View>
     );
 }

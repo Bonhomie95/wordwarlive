@@ -25,7 +25,7 @@ import { authAccountApi, usersApi } from "../api/resources";
 import type { AuthProvider, MeResponse, PublicUser } from "../types/index";
 import { disconnectSocket, setSocketAuthErrorHandler } from "../socket/client";
 import { registerForPush, unregisterPush } from "../lib/notifications";
-import { cancelReminders } from "../lib/reminders";
+import { cancelReminders, rescheduleReminders } from "../lib/reminders";
 
 const DEVICE_KEY = "wordwar.deviceId";
 /** Last-known profile, cached so cold starts render instantly (and offline)
@@ -340,8 +340,10 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     if (!get().token) return;
     try {
       const me = await usersApi.me();
+      if (!get().token) return; // signed out meanwhile
       cacheUser(me);
       set({ user: me });
+      void rescheduleReminders(me);
     } catch {
       // ignore — keep the cached user
     }
