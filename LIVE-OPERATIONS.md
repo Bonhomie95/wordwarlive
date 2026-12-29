@@ -4,7 +4,7 @@
 
 Admin → Synthetic activity controls the population ceiling, Daily/ranked arrival intervals, per-player ranked daily cap, difficulty and real-participation target. Only super-admins can change these settings; each change requires a reason and creates an audit entry.
 
-Settings take effect the next UTC day. A day is materialized once into PostgreSQL with its configuration and algorithm version. Player identities are persisted independently. Existing daily schedules and published scores are not recalculated when tuning changes. Existing baseline history has been backfilled from the prior generator.
+Settings take effect the next UTC day. A day is materialized once into MongoDB with its configuration and algorithm version. Player identities are persisted independently. Existing daily schedules and published scores are not recalculated when tuning changes. Existing baseline history has been backfilled from the prior generator.
 
 Emergency pause preserves every completed result and cancels the remaining scheduled results. It also prevents new fallback match opponents; live matches finish normally. Resuming enables fallback matchmaking immediately and new leaderboard schedules from the next UTC day. The current day's cancelled activity does not suddenly catch up.
 
@@ -12,9 +12,9 @@ The next day's filler population is `floor(population ceiling × max(0, 1 − re
 
 ## Recovery
 
-An active match's targets, guesses, reveals, hint usage, lock expiry and terminal intent are stored in PostgreSQL. Timer handles and socket IDs are excluded. Recovery runs before the server accepts traffic. Targets remain server-only.
+An active match's targets, guesses, reveals, hint usage, lock expiry and terminal intent are stored in MongoDB. Timer handles and socket IDs are excluded. Recovery runs before the server accepts traffic. Targets remain server-only.
 
-Use a unique **stable NODE_ID** for each server instance and sticky routing. A PostgreSQL advisory lock prevents simultaneous instances from owning the same node. Hostname is the development fallback. Recovery is for restarting that logical node, not automatic migration to an unrelated node. The database must survive the app-server restart. Allow at least two pool connections because ownership retains one connection.
+Use a unique **stable NODE_ID** for each server instance and sticky routing. A lease in MongoDB (`node_leases`, renewed while the server runs) prevents simultaneous instances from owning the same node. Hostname is the development fallback. Recovery is for restarting that logical node, not automatic migration to an unrelated node. The database must survive the app-server restart.
 
 Match time continues during an outage. An expired match settles from its saved guesses. A returning app refreshes match state on reconnect and foregrounding, including discovering a match after a cold app start.
 

@@ -146,7 +146,23 @@ Identifiers:
   - ✅ **iOS 1.0.7 build 33 live** (32 + iOS keyboard fix for the
     Mystery word fields; released automatically on approval). What's New
     covers 1.0.6 + 1.0.7 in all 78 listings.
-- ⏳ 2026-12-24 **iOS 1.0.14 resubmitted with build 44.** Apple rejected
+- 2026-12-29 **1.0.15 (Daily Challenge reminders): on main, not submitted yet;
+  waits for the owner's OK to publish.** Next numbers: iOS build 45, Android
+  versionCode 39.
+  - App (76fa4a2): a banner that slides in at random on Home, Profile, Ranks
+    and the match result, and one phone alert a day at a random time (12:00
+    to 22:00 local); both stop once that day's word is solved and follow
+    Settings > Reminders. Tapping either opens the Daily Challenge. Also
+    f86f00b: the app asks for an opponent again after every reconnect.
+  - Checked on the iPhone simulator and the Android emulator against a local
+    server: the banner's buttons, solved / new player / switch off / Shop /
+    search / match (no banner), the alert with the app open (silent), in the
+    background, closed and during a match, and a normal start afterwards.
+  - Server, live for every version since 2026-12-29T09:15Z: `/me` sends
+    `dailySolvedOn` (e5163ed); nobody plays three matches in a row without a
+    4-5 letter word (c3f7823).
+- ✅ 2026-12-29 **iOS 1.0.14 (build 44) live**, released automatically on
+  approval at 06:00Z; resubmitted 2026-12-24. Apple rejected
   build 43 on 2026-12-23 (guideline 5.1.1(iv), reviewed on an iPad Air):
   Apple's tracking prompt appeared after "Do not consent" on Google's GDPR
   form. Fixed in eda5ab3: the app asks for tracking only where GDPR doesn't
@@ -155,9 +171,8 @@ Identifiers:
   cab89d7 (season notice timing). Built from eda5ab3 (CI green) into
   `wordwar-builds/1.0.14/wordwar-1.0.14-44.ipa` (sha256 79c176dc…dcaa0, EAS
   submission 634634d0). Same version 35012f14 and reviewSubmission 60603d96,
-  waiting for review since 09:54Z; releases automatically on approval. iOS
-  1.0.13 stays live until then. Android 1.0.14 (38) went live on 2026-12-23
-  and never shows this prompt, so it needed no new build.
+  in review from 2026-12-24 09:54Z. Android 1.0.14 (38) went live on
+  2026-12-23 and never shows this prompt, so it needed no new build.
   - Review notes, section 5, now say which prompt shows in which region and
     how to see both answers. Keep that true when the consent flow changes.
   - Checked in the simulator with the live AdMob messages, forcing the
@@ -165,7 +180,8 @@ Identifiers:
     fix doesn't, also after a relaunch), Europe "Consent" (one prompt), both
     changes of mind in the privacy options form, a US state and elsewhere
     ("About ads in WordWar", then the prompt).
-- ⏳ 2026-12-22 **1.0.14 (ranked seasons) submitted to both stores.** Built
+- ✅ 2026-12-22 **1.0.14 (ranked seasons) submitted to both stores** (Android
+  live 2026-12-23, iOS 2026-12-29 with build 44, see above). Built
   from 2f195a7 (CI green) into
   `/Users/bonhomie/Documents/DEV/mobile/wordwar-builds/1.0.14/`: iOS build 43
   `wordwar-1.0.14-43.ipa` (sha256 a190ef13…85a7, EAS submission 301aae99)
