@@ -146,8 +146,8 @@ Identifiers:
   - ✅ **iOS 1.0.7 build 33 live** (32 + iOS keyboard fix for the
     Mystery word fields; released automatically on approval). What's New
     covers 1.0.6 + 1.0.7 in all 78 listings.
-- ⏳ 2026-12-29 **1.0.15 (Daily Challenge reminders): submitted to both
-  stores**, on the owner's OK. Built from a9097eb (CI green); What's New in
+- ⏳ 2026-12-29 **1.0.15 (Daily Challenge reminders): live on Android, iOS
+  submitted**, on the owner's OK. Built from a9097eb (CI green); What's New in
   all 78 listings (ad1e6e6).
   - iOS: build 45 (`wordwar-builds/1.0.15/wordwar-1.0.15-45.ipa`, sha256
     7f2d9627…e9d9, EAS submission 4729b750) on version 8ff18307,
@@ -155,11 +155,12 @@ Identifiers:
     by itself on approval. The review notes no longer name Redis, describe
     the reminders, and say that the screen recording is attached to 1.0.2
     (later versions never carried it).
-  - Android: versionCode 39 (`wordwar-1.0.15-39.aab`, sha256
-    e8385a02…60b5) on the production track with 80 release notes, read back
-    through the API. After Google approves, press **Publish** in Play Console
-    (managed publishing). The release was started on the emulator first: it
-    opens on the welcome screen, also after being closed.
+  - ✅ **Android live:** versionCode 39 (`wordwar-1.0.15-39.aab`, sha256
+    e8385a02…60b5) with 80 release notes, sent 14:58Z. Google approved it
+    within about two hours; published 17:02Z at full rollout (managed
+    publishing), and the public page showed it a minute later. The release was
+    started on the emulator first: it opens on the welcome screen, also after
+    being closed.
   - App (76fa4a2): a banner that slides in at random on Home, Profile, Ranks
     and the match result, and one phone alert a day at a random time (12:00
     to 22:00 local); both stop once that day's word is solved and follow
